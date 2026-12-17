@@ -83,18 +83,18 @@
     {
       "id": "fiverr",
       "name": "Fiverr",
-      "url": "https://www.threads.com/@labib_taz",
-      "handle": "labib_taz",
-      "enabled": true,
-      "avatar": "/uploads/whatsapp-image-2026-09-19-at-3-13-22-pm-mxrul80v.webp"
+      "url": "",
+      "handle": "",
+      "enabled": false,
+      "avatar": ""
     },
     {
       "id": "threads",
       "name": "Threads",
-      "url": "",
-      "handle": "",
+      "url": "https://www.threads.com/@labib_taz",
+      "handle": "labib_taz",
       "enabled": true,
-      "avatar": ""
+      "avatar": "/uploads/whatsapp-image-2026-09-19-at-3-13-22-pm-mxruloje.webp"
     }
   ],
   "skills": [
