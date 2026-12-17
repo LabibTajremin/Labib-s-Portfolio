@@ -27,6 +27,7 @@ export type SocialId =
   | "whatsapp"
   | "upwork"
   | "fiverr"
+  | "threads"
   | "website";
 
 export interface SocialLink {
