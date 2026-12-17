@@ -52,9 +52,10 @@ export function Hero() {
                   alt={profile.name}
                   fill
                   priority
-                  sizes="340px"
+                  sizes="(min-width: 640px) 340px, 260px"
+                  quality={90}
                   unoptimized={profile.photo.startsWith("http")}
-                  className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                  className="object-cover object-[50%_25%] transition-transform duration-700 group-hover:scale-[1.04]"
                 />
               ) : (
                 <div className="grid h-full place-items-center">

@@ -212,7 +212,7 @@ export function AdminApp() {
 
           {tab === "projects" && <ProjectsEditor projects={projects} onChange={setProjects as React.Dispatch<React.SetStateAction<Project[]>>} />}
           <div className="mx-auto max-w-4xl">
-            {tab === "profile" && <ProfileEditor site={site} onChange={setSite as React.Dispatch<React.SetStateAction<SiteContent>>} />}
+            {tab === "profile" && <ProfileEditor site={site} publishedPhoto={loaded?.site.profile.photo ?? ""} onChange={setSite as React.Dispatch<React.SetStateAction<SiteContent>>} />}
             {tab === "skills" && <SkillsEditor site={site} onChange={setSite as React.Dispatch<React.SetStateAction<SiteContent>>} />}
             {tab === "socials" && <SocialsEditor site={site} onChange={setSite as React.Dispatch<React.SetStateAction<SiteContent>>} />}
             {tab === "services" && <ServicesEditor site={site} onChange={setSite as React.Dispatch<React.SetStateAction<SiteContent>>} />}

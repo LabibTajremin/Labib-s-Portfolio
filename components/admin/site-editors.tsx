@@ -1,11 +1,95 @@
 "use client";
 
-import { ArrowDown, ArrowUp, Plus, Trash2 } from "lucide-react";
-import { Area, Card, ImageField, Lines, Tags, Text, Toggle } from "@/components/admin/fields";
+import { useRef, useState } from "react";
+import { ArrowDown, ArrowUp, ImagePlus, Loader2, Plus, Trash2, Undo2 } from "lucide-react";
+import { AdminImg, Area, Card, ImageField, Lines, Tags, Text, Toggle, useAdmin } from "@/components/admin/fields";
+import { cn } from "@/lib/utils";
+import { initials } from "@/lib/initials";
 import type { SiteContent, SocialId } from "@/types";
 import { SocialIcon } from "@/components/site/socials";
 
 type Props = { site: SiteContent; onChange: React.Dispatch<React.SetStateAction<SiteContent>> };
+
+/** The hero card as it appears on the site, for previewing the avatar. */
+function HeroCardPreview({ src, name, title, caption, tone }: { src: string; name: string; title: string; caption: string; tone: "live" | "new" }) {
+  return (
+    <figure className="w-full max-w-[220px]">
+      <figcaption className="mb-2 flex items-center gap-2 text-xs font-medium">
+        <span className={cn("h-2 w-2 rounded-full", tone === "live" ? "bg-accent" : "bg-amber-500")} />
+        {caption}
+      </figcaption>
+      <div className="relative aspect-[4/5] overflow-hidden rounded-[1.4rem] border border-line bg-surface">
+        {src ? (
+          <AdminImg src={src} alt={name} className="h-full w-full object-cover object-[50%_25%]" />
+        ) : (
+          <div className="grid h-full place-items-center font-serif text-6xl text-accent">{initials(name)}</div>
+        )}
+        <div className="absolute inset-x-2 bottom-2 rounded-xl border border-line bg-bg/95 px-3 py-2">
+          <p className="truncate text-xs font-medium">{name}</p>
+          <p className="truncate text-[11px] font-normal text-muted">{title}</p>
+        </div>
+      </div>
+    </figure>
+  );
+}
+
+/** Avatar / profile photo: shows what is live now and, while changing it, the new one side by side. */
+function AvatarField({ value, published, name, title, onChange }: { value: string; published: string; name: string; title: string; onChange: (src: string) => void }) {
+  const { upload } = useAdmin();
+  const ref = useRef<HTMLInputElement>(null);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState("");
+  const changed = value !== published;
+  return (
+    <div className="rounded-xl border border-line p-4">
+      <p className="text-sm font-medium">Avatar (hero card)</p>
+      <p className="mt-0.5 text-xs text-muted">Square or portrait image, at least 1000 px. It is cropped to the card the same way as below.</p>
+      <div className="mt-4 flex flex-wrap items-start gap-5">
+        <HeroCardPreview src={published} name={name} title={title} caption="Live on the site now" tone="live" />
+        {changed && <HeroCardPreview src={value} name={name} title={title} caption="New, not published yet" tone="new" />}
+      </div>
+      <div className="mt-4 flex flex-wrap gap-2">
+        <button type="button" onClick={() => ref.current?.click()} disabled={busy} className="inline-flex items-center gap-1.5 rounded-full bg-fg px-3.5 py-1.5 text-sm text-bg hover:bg-accent">
+          {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <ImagePlus className="h-4 w-4" />}
+          {busy ? "Uploading…" : value ? "Change avatar" : "Upload avatar"}
+        </button>
+        {changed && (
+          <button type="button" onClick={() => onChange(published)} className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-sm hover:border-fg">
+            <Undo2 className="h-4 w-4" /> Keep the current one
+          </button>
+        )}
+        {value && (
+          <button type="button" onClick={() => onChange("")} className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-sm text-muted hover:border-red-500 hover:text-red-600">
+            <Trash2 className="h-4 w-4" /> Remove (show initials)
+          </button>
+        )}
+      </div>
+      {changed && <p className="mt-2 text-xs text-amber-700 dark:text-amber-400">Click “Save &amp; publish” at the top to put the new avatar live.</p>}
+      {err && <p className="mt-2 text-xs text-red-600">{err}</p>}
+      <input
+        ref={ref}
+        type="file"
+        accept="image/png,image/jpeg,image/webp"
+        className="hidden"
+        onChange={async (e) => {
+          const f = e.target.files?.[0];
+          e.target.value = "";
+          if (!f) return;
+          setBusy(true);
+          setErr("");
+          try {
+            const r = await upload(f, "uploads", 1400);
+            onChange(r.src);
+          } catch (x) {
+            setErr((x as Error).message);
+          } finally {
+            setBusy(false);
+          }
+        }}
+      />
+    </div>
+  );
+}
 
 function ListControls({ i, n, onMove, onRemove }: { i: number; n: number; onMove: (to: number) => void; onRemove: () => void }) {
   return (
@@ -38,13 +122,19 @@ function AddButton({ onClick, children }: { onClick: () => void; children: React
   );
 }
 
-export function ProfileEditor({ site, onChange }: Props) {
+export function ProfileEditor({ site, onChange, publishedPhoto = "" }: Props & { publishedPhoto?: string }) {
   const p = site.profile;
   const set = (patch: Partial<typeof p>) => onChange({ ...site, profile: { ...p, ...patch } });
   return (
     <div className="space-y-6">
       <Card title="Profile" description="Your name, the hero text and contact details.">
-        <ImageField label="Profile photo" value={p.photo} onChange={(v) => onChange((s) => ({ ...s, profile: { ...s.profile, photo: v } }))} maxDim={900} hint="Shown in the hero. Without a photo your initials are shown." />
+        <AvatarField
+          value={p.photo}
+          published={publishedPhoto}
+          name={p.name}
+          title={`${p.title} \u00b7 ${p.location}`}
+          onChange={(v) => onChange((s) => ({ ...s, profile: { ...s.profile, photo: v } }))}
+        />
         <div className="grid gap-4 md:grid-cols-2">
           <Text label="Name" value={p.name} onChange={(v) => set({ name: v })} />
           <Text label="Title" value={p.title} onChange={(v) => set({ title: v })} />
