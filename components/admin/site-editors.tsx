@@ -243,6 +243,7 @@ export function SkillsEditor({ site, onChange }: Props) {
     onChange((s) => ({ ...s, skills: s.skills.map((c, j) => (j === i ? { ...c, ...patch } : c)) }));
   return (
     <div className="space-y-6">
+      <SlideTiming site={site} onChange={onChange} />
       <p className="text-sm text-muted">
         The skills band under the hero. Categories become tabs; each has groups of names. Names only, no versions or levels.
       </p>
@@ -427,37 +428,54 @@ export function ExperienceEditor({ site, onChange }: Props) {
   );
 }
 
-/** Seconds between slides on the home page. */
-export function SettingsEditor({ site, onChange }: Props) {
+/** Seconds between slides on the home page, shown at the top of the Skills tab. */
+function SlideTiming({ site, onChange }: Props) {
+  type Key = "skillsInterval" | "testimonialsInterval";
+  const MIN = 3;
+  const MAX = 120;
   const cur = site.settings ?? {};
-  const set = (key: "skillsInterval" | "testimonialsInterval", v: string) => {
-    const n = Number(v);
-    onChange((st) => ({ ...st, settings: { ...st.settings, [key]: v === "" ? undefined : n } }));
+  const value = (key: Key) => cur[key] ?? DEFAULT_INTERVALS[key];
+  const put = (key: Key, n: number | undefined) =>
+    onChange((st) => ({ ...st, settings: { ...st.settings, [key]: n } }));
+  const step = (key: Key, d: number) => put(key, Math.min(MAX, Math.max(MIN, Math.round(value(key)) + d)));
+  const btn =
+    "grid h-10 w-10 place-items-center text-lg text-fg transition-colors hover:bg-surface disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent";
+  const field = (key: Key, label: string, hint: string) => {
+    const v = value(key);
+    return (
+      <div>
+        <span id={`${key}-label`} className="block text-sm font-medium">{label}</span>
+        <span className="mt-1.5 flex items-center gap-3">
+          <span className="inline-flex items-center overflow-hidden rounded-lg border border-field bg-elevated">
+            <button type="button" className={btn} onClick={() => step(key, -1)} disabled={v <= MIN} aria-label={`${label}: one second less`}>
+              −
+            </button>
+            <input
+              type="number"
+              min={MIN}
+              max={MAX}
+              step={1}
+              inputMode="numeric"
+              aria-labelledby={`${key}-label`}
+              value={cur[key] ?? DEFAULT_INTERVALS[key]}
+              onChange={(e) => put(key, e.target.value === "" ? undefined : Number(e.target.value))}
+              className="h-10 w-16 border-x border-field bg-transparent text-center text-[15px] text-fg [appearance:textfield] focus:outline-none [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+            />
+            <button type="button" className={btn} onClick={() => step(key, 1)} disabled={v >= MAX} aria-label={`${label}: one second more`}>
+              +
+            </button>
+          </span>
+          <span className="text-sm text-muted">seconds</span>
+        </span>
+        <span className="mt-1 block text-xs text-muted">{hint}</span>
+      </div>
+    );
   };
-  const field = (key: "skillsInterval" | "testimonialsInterval", label: string, hint: string, fallback: number) => (
-    <label className="block text-sm font-medium">
-      {label}
-      <span className="mt-1.5 flex items-center gap-2">
-        <input
-          type="number"
-          min={3}
-          max={120}
-          step={1}
-          inputMode="numeric"
-          value={cur[key] ?? fallback}
-          onChange={(e) => set(key, e.target.value)}
-          className="w-28 rounded-lg border border-field bg-elevated px-3 py-2 text-[15px] font-normal text-fg focus:border-accent focus:outline-none"
-        />
-        <span className="text-sm font-normal text-muted">seconds</span>
-      </span>
-      <span className="mt-1 block text-xs font-normal text-muted">{hint}</span>
-    </label>
-  );
   return (
-    <Card title="Slide timing" description="How long each slide stays before the next one comes in. Any whole number from 3 to 120 seconds.">
+    <Card title="Slide timing" description="How long each slide stays before the next one comes in (3 to 120 seconds).">
       <div className="grid gap-6 md:grid-cols-2">
-        {field("skillsInterval", "Capabilities (Engineering, Cloud & DevOps…)", "The skills band under the hero. Default 10.", DEFAULT_INTERVALS.skillsInterval)}
-        {field("testimonialsInterval", "Client feedback", "The three-card row of client reviews. Default 30.", DEFAULT_INTERVALS.testimonialsInterval)}
+        {field("skillsInterval", "Skills band", `The Engineering / Cloud & DevOps… tabs under the hero. Default ${DEFAULT_INTERVALS.skillsInterval}.`)}
+        {field("testimonialsInterval", "Client feedback", `The three-card row of client reviews. Default ${DEFAULT_INTERVALS.testimonialsInterval}.`)}
       </div>
     </Card>
   );

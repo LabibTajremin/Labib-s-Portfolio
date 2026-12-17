@@ -1,7 +1,40 @@
 import Image from "next/image";
-import { ArrowUpRight, AtSign, Briefcase, Facebook, Github, Globe, Instagram, Linkedin, MessageCircle, Twitter, Youtube } from "lucide-react";
+import { ArrowUpRight, AtSign, Facebook, Github, Globe, Instagram, Linkedin, MessageCircle, Twitter, Youtube } from "lucide-react";
 import type { SocialId, SocialLink } from "@/types";
 import { cn } from "@/lib/utils";
+
+type IconProps = { className?: string };
+const svgProps = {
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 2,
+  strokeLinecap: "round" as const,
+  strokeLinejoin: "round" as const
+};
+
+/** Upwork: the lowercase "up" mark, drawn in the same stroke style as lucide. */
+function UpworkIcon({ className }: IconProps) {
+  return (
+    <svg {...svgProps} className={className}>
+      <path d="M2.5 7v4.5a3.25 3.25 0 0 0 6.5 0V7" />
+      <path d="M12.5 20V7" />
+      <circle cx="16.25" cy="10.75" r="3.75" />
+    </svg>
+  );
+}
+
+/** Fiverr: the "fi" mark, drawn in the same stroke style as lucide. */
+function FiverrIcon({ className }: IconProps) {
+  return (
+    <svg {...svgProps} className={className}>
+      <path d="M7 20V9a3 3 0 0 1 3-3h1.5" />
+      <path d="M4.5 11.5H12" />
+      <circle cx="17" cy="7" r="1" fill="currentColor" stroke="none" />
+      <path d="M17 11.5V20" />
+    </svg>
+  );
+}
 
 const ICONS: Record<SocialId, React.ComponentType<{ className?: string }>> = {
   linkedin: Linkedin,
@@ -12,8 +45,8 @@ const ICONS: Record<SocialId, React.ComponentType<{ className?: string }>> = {
   threads: AtSign,
   youtube: Youtube,
   whatsapp: MessageCircle,
-  upwork: Briefcase,
-  fiverr: Briefcase,
+  upwork: UpworkIcon,
+  fiverr: FiverrIcon,
   website: Globe
 };
 
