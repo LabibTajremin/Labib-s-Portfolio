@@ -8,7 +8,8 @@ import { Experience } from "@/components/home/experience";
 import { Contact } from "@/components/home/contact";
 import { ClientVoices, type Voice } from "@/components/home/client-voices";
 import { shownTestimonials } from "@/components/site/testimonials";
-import { projects } from "@/lib/content";
+import { projects, site } from "@/lib/content";
+import { intervals } from "@/lib/settings";
 
 export default function HomePage() {
   const voices: Voice[] = projects.flatMap((p) =>
@@ -23,7 +24,7 @@ export default function HomePage() {
         <About />
         <Services />
         <Experience />
-        <ClientVoices items={voices} />
+        <ClientVoices items={voices} interval={intervals(site).testimonials} />
         <Contact />
       </main>
       <Footer />

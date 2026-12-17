@@ -161,8 +161,15 @@ export interface ProcessStep {
   description: string;
 }
 
+/** Timing for the auto-advancing parts of the home page, in seconds. */
+export interface SiteSettings {
+  skillsInterval?: number;
+  testimonialsInterval?: number;
+}
+
 export interface SiteContent {
   profile: Profile;
+  settings?: SiteSettings;
   socials: SocialLink[];
   skills: SkillCategory[];
   services: Service[];

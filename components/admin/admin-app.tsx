@@ -6,7 +6,7 @@ import { Check, ExternalLink, Loader2, LogOut, RotateCcw, Save } from "lucide-re
 import { AdminContext, type AdminCtx, compressImage } from "@/components/admin/fields";
 import { readPdf, readVideo } from "@/components/admin/image-utils";
 import { ProjectsEditor } from "@/components/admin/projects-editor";
-import { ExperienceEditor, ProfileEditor, ServicesEditor, SkillsEditor, SocialsEditor } from "@/components/admin/site-editors";
+import { ExperienceEditor, ProfileEditor, ServicesEditor, SettingsEditor, SkillsEditor, SocialsEditor } from "@/components/admin/site-editors";
 import type { Project, SiteContent } from "@/types";
 import { cn } from "@/lib/utils";
 
@@ -19,7 +19,8 @@ const TABS = [
   { id: "skills", label: "Skills" },
   { id: "socials", label: "Social links" },
   { id: "services", label: "Services" },
-  { id: "experience", label: "Experience" }
+  { id: "experience", label: "Experience" },
+  { id: "settings", label: "Slide timing" }
 ] as const;
 type Tab = (typeof TABS)[number]["id"];
 
@@ -215,6 +216,7 @@ export function AdminApp() {
           <div className="mx-auto max-w-4xl">
             {tab === "profile" && <ProfileEditor site={site} publishedPhoto={loaded?.site.profile.photo ?? ""} publishedResume={loaded?.site.profile.resume ?? ""} onChange={setSite as React.Dispatch<React.SetStateAction<SiteContent>>} />}
             {tab === "skills" && <SkillsEditor site={site} onChange={setSite as React.Dispatch<React.SetStateAction<SiteContent>>} />}
+            {tab === "settings" && <SettingsEditor site={site} onChange={setSite as React.Dispatch<React.SetStateAction<SiteContent>>} />}
             {tab === "socials" && <SocialsEditor site={site} onChange={setSite as React.Dispatch<React.SetStateAction<SiteContent>>} />}
             {tab === "services" && <ServicesEditor site={site} onChange={setSite as React.Dispatch<React.SetStateAction<SiteContent>>} />}
             {tab === "experience" && <ExperienceEditor site={site} onChange={setSite as React.Dispatch<React.SetStateAction<SiteContent>>} />}

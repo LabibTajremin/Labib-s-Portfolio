@@ -3,6 +3,7 @@ import { ButtonLink } from "@/components/site/button";
 import { SocialRow } from "@/components/site/socials";
 import { initials, profile, site, visibleSocials } from "@/lib/content";
 import { Skills } from "@/components/home/skills";
+import { intervals } from "@/lib/settings";
 
 function Words({ text }: { text: string }) {
   return (
@@ -84,7 +85,7 @@ export function Hero() {
         ))}
       </div>
 
-      <Skills skills={site.skills} />
+      <Skills skills={site.skills} interval={intervals(site).skills} />
     </section>
   );
 }
