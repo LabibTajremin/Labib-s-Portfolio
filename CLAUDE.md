@@ -29,10 +29,17 @@ fetches to prove this — it's a policy block, not a flaky failure.
   auto-builds a preview. No Vercel CLI/account link is set up in this repo
   (attempts to connect the Vercel MCP tool were declined) — don't re-prompt
   for that unless Labib brings it up again.
-- `components/project-previews.tsx` holds the animated "screenshot-style"
-  preview cards shown on project cards / the detail modal / featured cards.
-  They are stylized recreations, not literal screenshots — when Labib says a
-  preview looks poor/fake, he wants it to look closer to the real app's UI.
+- Dec 2026 redesign: quiet editorial look (#F6F4EF / #141413 / teal #0E5E5E,
+  Newsreader + Inter). No gradients, glows, glassmorphism, emoji, skill
+  levels or unprovable numbers. Case studies live at /work/<slug>.
+- `components/project-previews.tsx` holds illustrative "screenshot-style"
+  previews. Labib can't share real client dashboards (security), so these
+  stay, and every one is captioned "Illustrative preview, not an actual
+  screenshot" (`components/site/project-media.tsx`). Real screenshots go in
+  `public/projects/<slug>/` + the project's `screenshots` field — PAO's come
+  from its repo's docs/screenshots (UI-test fixtures, sample data).
+- Figma: the design file is a generic "John Doe" portfolio on purpose — Labib
+  doesn't want his details in Figma. Put real details only in code.
 - `data/projects.ts` order is intentional: client-appeal first (live demo,
   high polish SaaS work), then production systems by complexity, then
   archived/older projects last. Keep new entries consistent with that.

@@ -1,46 +1,39 @@
-import {
-  Layers,
-  Code,
-  Cloud,
-  Plug,
-  Building2
-} from "lucide-react";
-import type { Service } from "@/types";
+import type { ProcessStep, Service } from "@/types";
 
 export const services: Service[] = [
   {
     id: "saas",
-    title: "SaaS Architecture & Multi-Tenant Systems",
+    title: "Multi-tenant SaaS",
     description:
-      "Designing and implementing multi-tenant, multi-database SaaS platforms with secure data isolation, role-based permissions, compliance-ready identity management (Okta), and reliable synchronization at scale.",
-    icon: Layers
+      "One codebase, many customers. Each customer\u2019s data is kept apart in the database, not just in the code."
+    // TODO(Labib): startingPrice: "From $…"
   },
   {
-    id: "fullstack",
-    title: "Full-Stack Development",
+    id: "marketplace",
+    title: "Marketplace and delivery apps",
     description:
-      "End-to-end product development with .NET, React, and Angular — from database design through robust APIs to polished, responsive user interfaces. Proven ability to ship 12+ features per quarter in Agile environments.",
-    icon: Code
+      "Customer, provider and admin apps on one API, with nearby search and a clear job flow."
+    // TODO(Labib): startingPrice
   },
   {
-    id: "cloud",
-    title: "Cloud Infrastructure & DevOps",
+    id: "ecommerce",
+    title: "E-commerce stores",
     description:
-      "Azure-native deployments, microservices architectures, CI/CD pipelines via Azure DevOps, and infrastructure automation that reduces deployment time by 60% while maintaining high availability and scalability.",
-    icon: Cloud
+      "Fast mobile-first shops with local payments, couriers and an admin your staff can use on a phone."
+    // TODO(Labib): startingPrice
   },
   {
-    id: "api",
-    title: "API Development & Integration",
+    id: "ai",
+    title: "AI chatbots and automation",
     description:
-      "Building robust REST APIs, integrating third-party services, implementing reliable sync engines, and managing real-time data flows. Experience integrating 12+ external APIs with 99.5% uptime.",
-    icon: Plug
-  },
-  {
-    id: "enterprise",
-    title: "Enterprise Solutions",
-    description:
-      "Custom CRM, HR systems, document management, clinical/regulated applications, and rapid delivery using low-code platforms (OutSystems, MuleSoft) to accelerate time-to-market by 40%.",
-    icon: Building2
+      "Assistants that answer from your own documents, and small tools that remove repetitive work."
+    // TODO(Labib): startingPrice
   }
+];
+
+export const process: ProcessStep[] = [
+  { title: "Scope in plain language", description: "We agree on what \u201cdone\u201d means before any code is written." },
+  { title: "Build in small steps you can test", description: "You get a working preview early and often, not one big reveal." },
+  { title: "Tests and a handover note", description: "Automated tests, plus a written guide for running and changing it." },
+  { title: "Support after launch", description: "I stay around to fix issues and build the next part." }
 ];

@@ -4,114 +4,105 @@
 
 @layer base {
   :root {
-    --background: 240 30% 97%;
-    --foreground: 235 35% 10%;
-
-    --card: 0 0% 100%;
-    --card-foreground: 235 35% 10%;
-
-    --primary: 249 80% 64%;
-    --primary-foreground: 0 0% 100%;
-
-    --secondary: 240 6% 92%;
-    --secondary-foreground: 235 30% 18%;
-
-    --muted: 240 6% 94%;
-    --muted-foreground: 235 12% 40%;
-
-    --accent: 240 6% 92%;
-    --accent-foreground: 235 30% 18%;
-
-    --border: 235 15% 88%;
-    --input: 235 15% 88%;
-    --ring: 249 80% 64%;
-
-    --brand-violet: 249 80% 64%;
-    --brand-cyan: 188 92% 42%;
-    --brand-pink: 332 78% 56%;
-
-    --radius: 0.75rem;
+    --bg: 246 244 239;
+    --surface: 237 234 227;
+    --fg: 20 20 19;
+    --muted: 107 105 100;
+    --line: 222 218 208;
+    --accent: 14 94 94;
+    --on-accent: 246 244 239;
+    color-scheme: light;
   }
 
   .dark {
-    --background: 240 25% 4%;
-    --foreground: 235 25% 92%;
-
-    --card: 240 25% 7%;
-    --card-foreground: 235 25% 92%;
-
-    --primary: 252 100% 75%;
-    --primary-foreground: 240 25% 4%;
-
-    --secondary: 240 20% 12%;
-    --secondary-foreground: 235 25% 92%;
-
-    --muted: 240 20% 12%;
-    --muted-foreground: 235 12% 65%;
-
-    --accent: 240 20% 12%;
-    --accent-foreground: 235 25% 92%;
-
-    --border: 240 20% 16%;
-    --input: 240 20% 16%;
-    --ring: 252 100% 75%;
-
-    --brand-violet: 252 100% 75%;
-    --brand-cyan: 188 95% 55%;
-    --brand-pink: 332 90% 70%;
+    --bg: 18 18 17;
+    --surface: 27 27 25;
+    --fg: 236 234 228;
+    --muted: 154 151 143;
+    --line: 44 43 40;
+    --accent: 111 184 178;
+    --on-accent: 18 18 17;
+    color-scheme: dark;
   }
 
   * {
-    @apply border-border;
+    @apply border-line;
   }
+
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
   body {
-    @apply bg-background text-foreground font-sans antialiased;
-    font-feature-settings: "rlig" 1, "calt" 1;
+    @apply bg-bg text-fg font-sans antialiased;
+    font-feature-settings: "ss01", "cv11";
   }
+
   ::selection {
-    @apply bg-primary text-primary-foreground;
+    @apply bg-accent text-on-accent;
   }
-  ::-webkit-scrollbar {
-    width: 10px;
-    height: 10px;
-  }
-  ::-webkit-scrollbar-track {
-    @apply bg-background;
-  }
-  ::-webkit-scrollbar-thumb {
-    @apply bg-muted rounded-full border-2 border-background;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    @apply bg-primary;
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-bg;
   }
 }
 
 @layer components {
-  .gradient-text {
-    @apply bg-gradient-brand bg-clip-text text-transparent;
+  .container-page {
+    @apply mx-auto w-full max-w-[1200px] px-6 md:px-10;
   }
-  .glass {
-    @apply bg-card/60 backdrop-blur-xl border border-border;
+
+  .eyebrow {
+    @apply text-xs font-medium uppercase tracking-[0.08em] text-muted;
   }
-  .glow {
-    box-shadow:
-      0 20px 60px -20px hsl(var(--primary) / 0.35),
-      0 0 0 1px hsl(var(--border));
+
+  .display-xl {
+    @apply font-serif text-[2.5rem] leading-[1.08] tracking-[-0.02em] md:text-[4.5rem] md:leading-[1.05];
   }
-  .grid-pattern {
-    background-image:
-      linear-gradient(hsl(var(--border)) 1px, transparent 1px),
-      linear-gradient(90deg, hsl(var(--border)) 1px, transparent 1px);
-    background-size: 60px 60px;
-    mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
-    -webkit-mask-image: radial-gradient(
-      ellipse at center,
-      black 30%,
-      transparent 75%
-    );
+
+  .display-l {
+    @apply font-serif text-[2rem] leading-[1.12] tracking-[-0.015em] md:text-5xl md:leading-[1.1];
+  }
+
+  .display-m {
+    @apply font-serif text-[1.625rem] leading-[1.2] tracking-[-0.01em] md:text-[2rem];
+  }
+
+  .display-s {
+    @apply font-serif text-xl leading-[1.25] md:text-2xl;
+  }
+
+  .link-accent {
+    @apply text-accent underline-offset-4 hover:underline;
+  }
+}
+
+@layer utilities {
+  .js .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .js .reveal.is-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .js .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
   }
 }
