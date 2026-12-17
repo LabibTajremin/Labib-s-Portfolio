@@ -89,8 +89,8 @@ export function Skills({ skills }: { skills: SkillCategory[] }) {
           <h2 id="skills-title" className="eyebrow">
             Capabilities
           </h2>
-          <p className="display-m mt-3 max-w-[18ch]">One partner for the whole build.</p>
-          <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-muted">From the first screen to the server it runs on, and the security around it.</p>
+          <p className="display-m mt-3 max-w-[18ch]">Full-stack, from the first screen to the server.</p>
+          <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-muted">Front end, back end, cloud, data and security, with the habits a team can rely on.</p>
 
           <div
             role="tablist"
@@ -139,7 +139,7 @@ export function Skills({ skills }: { skills: SkillCategory[] }) {
                   <span
                     className={cn(
                       "relative w-7 font-serif text-lg tabular-nums transition-colors duration-300",
-                      on ? "text-accent" : "text-muted/80 group-hover:text-fg"
+                      on ? "text-accent" : "text-muted group-hover:text-fg"
                     )}
                   >
                     {String(i + 1).padStart(2, "0")}

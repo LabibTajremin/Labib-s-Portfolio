@@ -198,7 +198,7 @@ export default function CaseStudyPage({ params }: Params) {
               </span>
             </Link>
             <ButtonLink href="/#contact" arrow>
-              Book a call
+              Get in touch
             </ButtonLink>
           </div>
         </nav>

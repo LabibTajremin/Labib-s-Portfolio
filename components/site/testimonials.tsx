@@ -25,7 +25,7 @@ export function Testimonials({ items }: { items?: Testimonial[] }) {
     <section aria-labelledby="testimonials-title" className="container-page pt-16 md:pt-24">
       <FadeUp>
         <h2 id="testimonials-title" className="eyebrow">
-          What {list.length > 1 ? "clients" : "the client"} say
+          {list.length > 1 ? "What clients say" : "What the client says"}
         </h2>
       </FadeUp>
       <div className={cn("mt-8 grid gap-6", list.length > 1 && "lg:grid-cols-2")}>

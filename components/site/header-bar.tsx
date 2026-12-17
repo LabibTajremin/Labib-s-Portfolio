@@ -39,7 +39,7 @@ export function HeaderBar({ name }: { name: string }) {
           ))}
           <ThemeToggle />
           <ButtonLink href="/#contact" className="px-4 py-2.5" arrow>
-            Book a call
+            Get in touch
           </ButtonLink>
         </nav>
 

@@ -84,9 +84,9 @@ export function ProjectsBrowser({ projects }: { projects: Project[] }) {
                   </span>
                 </div>
                 <p className="mt-2 text-[15px] leading-relaxed text-muted">{p.summary}</p>
-                <p className="mt-3 text-sm font-medium text-accent">{p.stack.slice(0, 3).join(" \u00b7 ")}</p>
+                <p className="mt-3 text-sm text-muted">{p.stack.slice(0, 3).join(" \u00b7 ")}</p>
               </Link>
-              <div className="mt-4 flex flex-wrap items-center gap-2">
+              <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
                 <ProjectDetails project={p} />
                 {liveLinksOf(p).map((l) => (
                   <a
@@ -94,7 +94,7 @@ export function ProjectsBrowser({ projects }: { projects: Project[] }) {
                     href={l.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-sm text-muted transition-colors hover:text-fg"
+                    className="inline-flex items-center gap-1 py-1.5 text-sm text-muted transition-colors hover:text-fg"
                   >
                     {l.host}
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />

@@ -6,8 +6,14 @@ import { About } from "@/components/home/about";
 import { Services } from "@/components/home/services";
 import { Experience } from "@/components/home/experience";
 import { Contact } from "@/components/home/contact";
+import { ClientVoices, type Voice } from "@/components/home/client-voices";
+import { shownTestimonials } from "@/components/site/testimonials";
+import { projects } from "@/lib/content";
 
 export default function HomePage() {
+  const voices: Voice[] = projects.flatMap((p) =>
+    shownTestimonials(p.testimonials).map((t) => ({ ...t, projectId: p.id, projectTitle: p.title }))
+  );
   return (
     <>
       <Header />
@@ -17,6 +23,7 @@ export default function HomePage() {
         <About />
         <Services />
         <Experience />
+        <ClientVoices items={voices} />
         <Contact />
       </main>
       <Footer />
