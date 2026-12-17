@@ -6,9 +6,9 @@ export function About() {
   const study = site.education[0];
   const facts = [
     { k: "Based in", v: profile.location },
-    now && { k: "Currently", v: `${now.role}, ${now.company}` },
-    study && { k: "Studied", v: `${study.degree}, ${study.school}` }
-  ].filter(Boolean) as { k: string; v: string }[];
+    now && { k: "Currently", v: now.role, sub: now.company },
+    study && { k: "Studied", v: study.degree, sub: study.school }
+  ].filter(Boolean) as { k: string; v: string; sub?: string }[];
   const [lead, ...rest] = profile.about;
 
   return (
@@ -19,14 +19,17 @@ export function About() {
             <h2 id="about-title" className="eyebrow">
               About
             </h2>
-            <p className="display-m mt-3 max-w-[16ch]">Software that keeps working after launch.</p>
+            <p className="display-m mt-3 max-w-[16ch] [text-wrap:balance]">Who I am and how I work.</p>
           </FadeUp>
           <FadeUp delay={0.1}>
             <dl className="mt-10 max-w-sm">
               {facts.map((f) => (
                 <div key={f.k} className="grid grid-cols-[96px_1fr] gap-4 border-t border-line py-3.5 text-[15px] last:border-b">
                   <dt className="text-muted">{f.k}</dt>
-                  <dd className="text-fg">{f.v}</dd>
+                  <dd>
+                    <span className="block text-fg">{f.v}</span>
+                    {f.sub && <span className="mt-1 block text-muted">{f.sub}</span>}
+                  </dd>
                 </div>
               ))}
             </dl>

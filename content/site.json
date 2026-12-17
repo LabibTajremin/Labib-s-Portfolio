@@ -5,9 +5,9 @@
     "headline": "I build software that teams and businesses rely on.",
     "intro": "Software engineer with five years in product teams, currently at VivaSoft. Outside the day job I build for clients too: web platforms, online stores, POS and fintech systems, HR tools and mobile apps, designed, built, secured and supported after launch.",
     "about": [
-      "I’m a software engineer in Dhaka with five years of building production software, most of it inside product teams. At VivaSoft I’m part of the team behind a multi-tenant SaaS platform on .NET and Azure, where every client’s data lives in its own database.",
-      "The work I enjoy most is the part that keeps software healthy after launch: clear architecture, careful reviews, security that is designed in rather than bolted on, and code the next engineer can pick up without a walkthrough.",
-      "Alongside my full-time role I build and look after a few products for clients, from online stores and POS to studio websites and HR tools. It keeps me close to the people who use what I ship, and I bring that back to the team."
+      "I’m a software engineer from Dhaka, and I’ve spent the last five years writing production code, mostly as part of product teams. Right now I’m at VivaSoft, working on a multi-tenant SaaS platform built on .NET and Azure, where each customer gets their own database.",
+      "What I like most is building things that are easy to live with later. I care about a sensible structure, honest code reviews and getting security right from the start, so whoever opens the code after me doesn’t need me to explain it.",
+      "I also take on client work on the side. Over the years that has meant online stores, POS systems, studio websites and an HR tool or two. Talking to the people who actually use what I build has made me better at my day job too."
     ],
     "location": "Dhaka, Bangladesh",
     "email": "ltajremin@gmail.com",
