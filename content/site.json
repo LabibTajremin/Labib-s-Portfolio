@@ -35,8 +35,8 @@
     {
       "id": "facebook",
       "name": "Facebook",
-      "url": "",
-      "handle": "",
+      "url": "https://www.facebook.com/share/18UJPFbsqr/",
+      "handle": "Labib Tajremin Tonmoy",
       "enabled": true,
       "avatar": ""
     },
@@ -51,9 +51,9 @@
     {
       "id": "instagram",
       "name": "Instagram",
-      "url": "",
-      "handle": "",
-      "enabled": false,
+      "url": "https://www.instagram.com/labib_taz?fqnt=NTNyOGtuaDdwYXZp",
+      "handle": "LabibTaz",
+      "enabled": true,
       "avatar": ""
     },
     {
@@ -67,9 +67,9 @@
     {
       "id": "whatsapp",
       "name": "WhatsApp",
-      "url": "",
-      "handle": "",
-      "enabled": false,
+      "url": "https://wa.me/8801911294876",
+      "handle": "@labib_taz",
+      "enabled": true,
       "avatar": ""
     },
     {
@@ -77,7 +77,7 @@
       "name": "Upwork",
       "url": "",
       "handle": "",
-      "enabled": true,
+      "enabled": false,
       "avatar": ""
     },
     {
@@ -85,117 +85,8 @@
       "name": "Fiverr",
       "url": "",
       "handle": "",
-      "enabled": true,
+      "enabled": false,
       "avatar": ""
-    }
-  ],
-  "services": [
-    {
-      "id": "websites",
-      "title": "Business websites",
-      "description": "Studio, company and portfolio sites that load fast, rank well and that your team can update without a developer."
-    },
-    {
-      "id": "ecommerce",
-      "title": "Online stores",
-      "description": "Mobile-first shops with Cash on Delivery, bKash and Nagad, courier booking and an admin you can run from a phone."
-    },
-    {
-      "id": "pos",
-      "title": "POS and retail systems",
-      "description": "Counter sales, stock, suppliers, expenses and real profit reports, connected to your online store."
-    },
-    {
-      "id": "saas",
-      "title": "SaaS and custom web apps",
-      "description": "One codebase serving many customers, with each customer’s data isolated in the database, not just in the code."
-    },
-    {
-      "id": "fintech",
-      "title": "Fintech and secure systems",
-      "description": "Payment integrations, role-based access, audit logs and data isolation for software that handles money and private data."
-    },
-    {
-      "id": "hr",
-      "title": "HR, payroll and business tools",
-      "description": "Leave, attendance, salary and tax, plus integrations and data sync that keep your systems in step."
-    },
-    {
-      "id": "mobile",
-      "title": "Mobile apps and marketplaces",
-      "description": "Android and iOS apps in Flutter, with customer, provider and admin apps on one secure API."
-    },
-    {
-      "id": "ai",
-      "title": "AI assistants and automation",
-      "description": "Chat assistants that answer from your own documents, and tools that remove hours of repetitive work."
-    }
-  ],
-  "process": [
-    {
-      "title": "Scope in plain language",
-      "description": "We agree on goals, features and what “done” means before any code is written."
-    },
-    {
-      "title": "Weekly working previews",
-      "description": "You see real progress early and often, and can change direction before it costs more."
-    },
-    {
-      "title": "Tested, secure, documented",
-      "description": "Automated tests, security checks and a written guide for running and changing it."
-    },
-    {
-      "title": "Launch and support",
-      "description": "I handle hosting and go-live, then stay on to fix issues and build what comes next."
-    }
-  ],
-  "experience": [
-    {
-      "id": "vivasoft",
-      "role": "Software Engineer L-II",
-      "company": "VivaSoft Ltd",
-      "period": "2023 — now",
-      "summary": "A multi-tenant, multi-database SaaS platform on .NET and Azure, with scheduled and on-demand data sync.",
-      "stack": [
-        ".NET (C#)",
-        "React",
-        "Azure Functions",
-        "Azure DevOps",
-        "SQL Server"
-      ]
-    },
-    {
-      "id": "relisource",
-      "role": "Software Engineer",
-      "company": "ReliSource",
-      "period": "2021 — 2023",
-      "summary": "Enterprise applications in OutSystems and ASP.NET Core: lease origination, document sharing and clinical trials.",
-      "stack": [
-        "OutSystems",
-        "ASP.NET Core",
-        "Angular",
-        "SQL Server"
-      ]
-    },
-    {
-      "id": "adipster",
-      "role": "Software Engineer",
-      "company": "Adipster Tech",
-      "period": "2020 — 2021",
-      "summary": ".NET web applications and SQL Server database work.",
-      "stack": [
-        ".NET",
-        "C#",
-        "SQL Server"
-      ]
-    }
-  ],
-  "education": [
-    {
-      "degree": "BSc in Computer Science & Engineering",
-      "school": "United International University",
-      "period": "2016 — 2020",
-      "grade": "CGPA 3.87"
     }
   ],
   "skills": [
@@ -377,6 +268,115 @@
           ]
         }
       ]
+    }
+  ],
+  "services": [
+    {
+      "id": "websites",
+      "title": "Business websites",
+      "description": "Studio, company and portfolio sites that load fast, rank well and that your team can update without a developer."
+    },
+    {
+      "id": "ecommerce",
+      "title": "Online stores",
+      "description": "Mobile-first shops with Cash on Delivery, bKash and Nagad, courier booking and an admin you can run from a phone."
+    },
+    {
+      "id": "pos",
+      "title": "POS and retail systems",
+      "description": "Counter sales, stock, suppliers, expenses and real profit reports, connected to your online store."
+    },
+    {
+      "id": "saas",
+      "title": "SaaS and custom web apps",
+      "description": "One codebase serving many customers, with each customer’s data isolated in the database, not just in the code."
+    },
+    {
+      "id": "fintech",
+      "title": "Fintech and secure systems",
+      "description": "Payment integrations, role-based access, audit logs and data isolation for software that handles money and private data."
+    },
+    {
+      "id": "hr",
+      "title": "HR, payroll and business tools",
+      "description": "Leave, attendance, salary and tax, plus integrations and data sync that keep your systems in step."
+    },
+    {
+      "id": "mobile",
+      "title": "Mobile apps and marketplaces",
+      "description": "Android and iOS apps in Flutter, with customer, provider and admin apps on one secure API."
+    },
+    {
+      "id": "ai",
+      "title": "AI assistants and automation",
+      "description": "Chat assistants that answer from your own documents, and tools that remove hours of repetitive work."
+    }
+  ],
+  "process": [
+    {
+      "title": "Scope in plain language",
+      "description": "We agree on goals, features and what “done” means before any code is written."
+    },
+    {
+      "title": "Weekly working previews",
+      "description": "You see real progress early and often, and can change direction before it costs more."
+    },
+    {
+      "title": "Tested, secure, documented",
+      "description": "Automated tests, security checks and a written guide for running and changing it."
+    },
+    {
+      "title": "Launch and support",
+      "description": "I handle hosting and go-live, then stay on to fix issues and build what comes next."
+    }
+  ],
+  "experience": [
+    {
+      "id": "vivasoft",
+      "role": "Software Engineer L-II",
+      "company": "VivaSoft Ltd",
+      "period": "2023 — now",
+      "summary": "A multi-tenant, multi-database SaaS platform on .NET and Azure, with scheduled and on-demand data sync.",
+      "stack": [
+        ".NET (C#)",
+        "React",
+        "Azure Functions",
+        "Azure DevOps",
+        "SQL Server"
+      ]
+    },
+    {
+      "id": "relisource",
+      "role": "Software Engineer",
+      "company": "ReliSource",
+      "period": "2021 — 2023",
+      "summary": "Enterprise applications in OutSystems and ASP.NET Core: lease origination, document sharing and clinical trials.",
+      "stack": [
+        "OutSystems",
+        "ASP.NET Core",
+        "Angular",
+        "SQL Server"
+      ]
+    },
+    {
+      "id": "adipster",
+      "role": "Software Engineer",
+      "company": "Adipster Tech",
+      "period": "2020 — 2021",
+      "summary": ".NET web applications and SQL Server database work.",
+      "stack": [
+        ".NET",
+        "C#",
+        "SQL Server"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "BSc in Computer Science & Engineering",
+      "school": "United International University",
+      "period": "2016 — 2020",
+      "grade": "CGPA 3.87"
     }
   ]
 }

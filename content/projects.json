@@ -17,21 +17,13 @@
     "featured": true,
     "previewUrl": "shop.rootlogic.example",
     "repoUrl": "https://github.com/LabibTajremin/Root-Logic-Commerce",
-    "caseStudy": {
-      "problem": "Most small shops in Bangladesh sell through Facebook posts and phone calls. Orders get lost in chat, fake orders waste courier money, and nobody knows the real profit after returns. They need a proper store that speaks their customers’ language and an admin simple enough to run from a phone.",
-      "builtTitle": "Everything a shop needs, in one system.",
-      "built": [
-        "A fast, installable storefront with five themes, a drag-and-drop home page, typo-tolerant search, variants, reviews, combos, flash sales and landing pages.",
-        "Checkout built for local buyers: delivery zones by district, coupons, gift cards and reward points, Cash on Delivery, and bKash, Nagad or SSLCommerz in full or as an advance.",
-        "A mobile-first admin in English and Bangla for orders, returns, counter sales, stock, suppliers, expenses, staff and reports.",
-        "One-click courier booking with Steadfast, Pathao and RedX, and automatic tracking updates.",
-        "Order guard and a profit calculator: limits on duplicate orders, courier success-rate rules and a blocklist, plus true margin per order after delivery and returns.",
-        "An optional AI shop assistant that answers questions and takes orders in chat. It never changes anything without a yes from the owner."
-      ],
-      "statusTitle": "Live, and growing with its clients.",
-      "status": "Running for attaraloy.com, where the platform has gained many new features since launch, with more on the roadmap. Built test-first: 100% merged test coverage across unit, integration and browser tests, zero accessibility violations in end-to-end runs, and a Lighthouse mobile score above 95."
-    },
     "liveUrl": "https://www.attaraloy.com",
+    "liveLinks": [
+      {
+        "label": "Attaraloy",
+        "url": "https://www.attaraloy.com"
+      }
+    ],
     "screenshots": [
       {
         "src": "/projects/root-logic-commerce/01-d0.webp",
@@ -100,6 +92,20 @@
       }
     ],
     "screenshotNote": "Screens from the demo store, with sample products and orders.",
+    "caseStudy": {
+      "problem": "Most small shops in Bangladesh sell through Facebook posts and phone calls. Orders get lost in chat, fake orders waste courier money, and nobody knows the real profit after returns. They need a proper store that speaks their customers’ language and an admin simple enough to run from a phone.",
+      "builtTitle": "Everything a shop needs, in one system.",
+      "built": [
+        "A fast, installable storefront with five themes, a drag-and-drop home page, typo-tolerant search, variants, reviews, combos, flash sales and landing pages.",
+        "Checkout built for local buyers: delivery zones by district, coupons, gift cards and reward points, Cash on Delivery, and bKash, Nagad or SSLCommerz in full or as an advance.",
+        "A mobile-first admin in English and Bangla for orders, returns, counter sales, stock, suppliers, expenses, staff and reports.",
+        "One-click courier booking with Steadfast, Pathao and RedX, and automatic tracking updates.",
+        "Order guard and a profit calculator: limits on duplicate orders, courier success-rate rules and a blocklist, plus true margin per order after delivery and returns.",
+        "An optional AI shop assistant that answers questions and takes orders in chat. It never changes anything without a yes from the owner."
+      ],
+      "statusTitle": "Live, and growing with its clients.",
+      "status": "Running for attaraloy.com, where the platform has gained many new features since launch, with more on the roadmap. Built test-first: 100% merged test coverage across unit, integration and browser tests, zero accessibility violations in end-to-end runs, and a Lighthouse mobile score above 95."
+    },
     "testimonials": [
       {
         "quote": "We run our whole shop on Root Logic Commerce, from the storefront to orders, couriers and stock in the admin panel, and we are very happy with it. Since we started, many new features have been added, and every update makes daily work easier. We are excited for what comes next.",
@@ -109,12 +115,6 @@
         "url": "https://www.attaraloy.com",
         "rating": 4,
         "approved": true
-      }
-    ],
-    "liveLinks": [
-      {
-        "label": "Attaraloy",
-        "url": "https://www.attaraloy.com"
       }
     ]
   },
@@ -268,6 +268,16 @@
     "featured": true,
     "repoUrl": "https://github.com/LabibTajremin/Studio_profile_Wordpress",
     "liveUrl": "https://maapkathi.com",
+    "liveLinks": [
+      {
+        "label": "Maapkathi",
+        "url": "https://maapkathi.com"
+      },
+      {
+        "label": "Bhumimatra",
+        "url": "https://bhumimatra.com"
+      }
+    ],
     "screenshots": [
       {
         "src": "/projects/studio-profile/maapkathi-01-maapkathi_com.webp",
@@ -366,26 +376,6 @@
       }
     ],
     "screenshotNote": "Screens from the live client sites, maapkathi.com and bhumimatra.com.",
-    "testimonials": [
-      {
-        "quote": "Our website finally feels like our studio: the work comes first, and it looks great on a phone. With the admin panel we add new projects, photos and text ourselves, without calling a developer. Labib was clear about timelines and easy to work with from the first draft to launch.",
-        "author": "",
-        "role": "",
-        "company": "Maapkathi",
-        "url": "https://maapkathi.com",
-        "rating": 5,
-        "approved": true
-      },
-      {
-        "quote": "We wanted a website that feels as considered as our interiors, and Studio Profile delivered it quickly. Our team manages every project page from the admin panel, and the site was set up on our own hosting. Communication was clear throughout.",
-        "author": "",
-        "role": "",
-        "company": "Bhumimatra",
-        "url": "https://bhumimatra.com",
-        "rating": 4,
-        "approved": true
-      }
-    ],
     "caseStudy": {
       "problem": "An architecture studio is judged on its portfolio. Studios need a site that shows each project like a magazine spread, loads fast on a phone, and lets the team publish new work themselves, on affordable hosting they already pay for.",
       "builtTitle": "A product, not a one-off site.",
@@ -404,14 +394,24 @@
       "statusTitle": "Live for two studios.",
       "status": "Running at maapkathi.com and bhumimatra.com on Hostinger, with automated PHPUnit and Playwright tests behind every change."
     },
-    "liveLinks": [
+    "testimonials": [
       {
-        "label": "Maapkathi",
-        "url": "https://maapkathi.com"
+        "quote": "Our website finally feels like our studio: the work comes first, and it looks great on a phone. With the admin panel we add new projects, photos and text ourselves, without calling a developer. Labib was clear about timelines and easy to work with from the first draft to launch.",
+        "author": "",
+        "role": "",
+        "company": "Maapkathi",
+        "url": "https://maapkathi.com",
+        "rating": 5,
+        "approved": true
       },
       {
-        "label": "Bhumimatra",
-        "url": "https://bhumimatra.com"
+        "quote": "We wanted a website that feels as considered as our interiors, and Studio Profile delivered it quickly. Our team manages every project page from the admin panel, and the site was set up on our own hosting. Communication was clear throughout.",
+        "author": "",
+        "role": "",
+        "company": "Bhumimatra",
+        "url": "https://bhumimatra.com",
+        "rating": 4,
+        "approved": true
       }
     ]
   },
@@ -434,16 +434,6 @@
     "previewUrl": "lab-platform-chi.vercel.app",
     "repoUrl": "https://github.com/LabibTajremin/Multi_Tenant_Lab_Platform",
     "liveUrl": "https://lab-platform-chi.vercel.app",
-    "caseStudy": {
-      "problem": "Research labs need a professional site — research, people, publications, news, funding, gallery — that non-technical members can keep up to date, without each lab paying for its own custom build.",
-      "builtTitle": "One codebase, one deployment per lab, one shared database.",
-      "built": [
-        "Every lab runs its own deployment of the same Next.js codebase; every row in the shared Postgres database is scoped by tenant.",
-        "Tenant resolved from the deployment’s TENANT_ID, with Postgres row-level security as a second line of defence.",
-        "Clean architecture: the domain layer has zero framework imports; every route calls a use case, never the database directly.",
-        "A simple admin with Admin and Editor roles, a review workflow, branding and SEO settings, and searchable publications."
-      ]
-    },
     "screenshots": [
       {
         "src": "/projects/academic-lab-platform/01-d0.webp",
@@ -495,7 +485,17 @@
         "device": "phone"
       }
     ],
-    "screenshotNote": "Screens from a demo lab with sample content."
+    "screenshotNote": "Screens from a demo lab with sample content.",
+    "caseStudy": {
+      "problem": "Research labs need a professional site — research, people, publications, news, funding, gallery — that non-technical members can keep up to date, without each lab paying for its own custom build.",
+      "builtTitle": "One codebase, one deployment per lab, one shared database.",
+      "built": [
+        "Every lab runs its own deployment of the same Next.js codebase; every row in the shared Postgres database is scoped by tenant.",
+        "Tenant resolved from the deployment’s TENANT_ID, with Postgres row-level security as a second line of defence.",
+        "Clean architecture: the domain layer has zero framework imports; every route calls a use case, never the database directly.",
+        "A simple admin with Admin and Editor roles, a review workflow, branding and SEO settings, and searchable publications."
+      ]
+    }
   },
   {
     "id": "ecommerce-saas",
