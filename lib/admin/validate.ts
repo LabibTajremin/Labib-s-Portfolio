@@ -83,13 +83,15 @@ export function validateSite(input: unknown): SiteContent {
       company: str(x.company, "Company", 120),
       period: str(x.period, "Period", 60),
       summary: str(x.summary, "Summary", 600),
-      stack: strArr(x.stack, "Stack")
+      stack: strArr(x.stack, "Stack"),
+      logo: opt(url(x.logo, "Logo"))
     })),
     education: (s.education ?? []).map((x) => ({
       degree: str(x.degree, "Degree", 200),
       school: str(x.school, "School", 200),
       period: str(x.period, "Period", 60),
-      grade: str(x.grade, "Grade", 60)
+      grade: str(x.grade, "Grade", 60),
+      logo: opt(url(x.logo, "Logo"))
     }))
   };
 }

@@ -383,6 +383,8 @@ export function ServicesEditor({ site, onChange }: Props) {
   );
 }
 
+const LOGO_HINT = "Shown very faintly behind this row on the home page when someone hovers it. A PNG with a transparent background works best.";
+
 export function ExperienceEditor({ site, onChange }: Props) {
   return (
     <div className="space-y-6">
@@ -402,6 +404,7 @@ export function ExperienceEditor({ site, onChange }: Props) {
                 </div>
                 <Area label="Summary" value={e.summary} onChange={(v) => set({ summary: v })} rows={2} />
                 <Tags label="Stack" value={e.stack} onChange={(v) => set({ stack: v })} />
+                <ImageField label="Logo" value={e.logo ?? ""} onChange={(v) => set({ logo: v || undefined })} contain maxDim={800} hint={LOGO_HINT} />
               </div>
               <ListControls i={i} n={site.experience.length} onMove={(to) => onChange({ ...site, experience: moveItem(site.experience, i, to) })} onRemove={() => onChange({ ...site, experience: site.experience.filter((_, j) => j !== i) })} />
             </div>
@@ -418,6 +421,9 @@ export function ExperienceEditor({ site, onChange }: Props) {
                 <Text label="School" value={e.school} onChange={(v) => set({ school: v })} />
                 <Text label="Period" value={e.period} onChange={(v) => set({ period: v })} />
                 <Text label="Grade" value={e.grade} onChange={(v) => set({ grade: v })} />
+                <div className="md:col-span-2">
+                  <ImageField label="Logo" value={e.logo ?? ""} onChange={(v) => set({ logo: v || undefined })} contain maxDim={800} hint={LOGO_HINT} />
+                </div>
               </div>
               <ListControls i={i} n={site.education.length} onMove={(to) => onChange({ ...site, education: moveItem(site.education, i, to) })} onRemove={() => onChange({ ...site, education: site.education.filter((_, j) => j !== i) })} />
             </div>

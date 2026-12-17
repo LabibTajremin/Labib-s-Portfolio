@@ -139,6 +139,8 @@ export interface ExperienceItem {
   /** One line for the timeline. */
   summary: string;
   stack: string[];
+  /** Company logo, shown faintly behind the row on hover. */
+  logo?: string;
 }
 
 export interface EducationItem {
@@ -146,6 +148,8 @@ export interface EducationItem {
   school: string;
   period: string;
   grade: string;
+  /** School logo, shown faintly behind the row on hover. */
+  logo?: string;
 }
 
 export interface Service {

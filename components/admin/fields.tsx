@@ -169,6 +169,7 @@ export function ImageField({
   folder = "uploads",
   maxDim = 600,
   round,
+  contain,
   hint
 }: {
   label: string;
@@ -177,6 +178,8 @@ export function ImageField({
   folder?: string;
   maxDim?: number;
   round?: boolean;
+  /** Show the whole image (logos) instead of cropping it. */
+  contain?: boolean;
   hint?: string;
 }) {
   const { upload } = useAdmin();
@@ -188,7 +191,7 @@ export function ImageField({
       {label}
       <div className="mt-1.5 flex items-center gap-3">
         <div className={cn("grid h-16 w-16 shrink-0 place-items-center overflow-hidden border border-line bg-surface", round ? "rounded-full" : "rounded-xl")}>
-          {value ? <AdminImg src={value} className="h-full w-full object-cover" /> : <ImagePlus className="h-5 w-5 text-muted" />}
+          {value ? <AdminImg src={value} className={cn("h-full w-full", contain ? "object-contain p-1.5" : "object-cover")} /> : <ImagePlus className="h-5 w-5 text-muted" />}
         </div>
         <div className="flex flex-wrap gap-2">
           <button type="button" onClick={() => ref.current?.click()} className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-sm hover:border-fg" disabled={busy}>
