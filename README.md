@@ -10,13 +10,14 @@ near-black, one deep-teal accent; Newsreader for headings, Inter for text; light
 
 | Path | What |
 |---|---|
-| `data/` | All content — the single source of truth. Components only render it. |
-| `data/projects.ts` | Projects. `tier`: `selected` (big rows + case study), `more` (cards + case study), `other` (small list). |
-| `app/work/[slug]/` | Case study page and its Open Graph image, one per Selected/More project. |
+| `content/site.json` | Profile, socials, stack, services, process, experience, education. Edited from `/admin`. |
+| `content/projects.json` | Projects, in display order. `featured: true` puts one on Home (3–4 is ideal); every project is on `/work`. |
+| `app/work/page.tsx` | All projects, with filters. `app/work/[slug]/` is each project's page and OG image. |
+| `app/admin/`, `components/admin/` | The admin panel. `app/api/admin/*` saves through `lib/admin/storage.ts`. |
 | `components/home/` | Home page sections. |
-| `components/site/` | Header, footer, buttons, fade-up, project media (screenshots or illustrative preview). |
+| `components/site/` | Header, footer, buttons, reveals, socials, coverflow `gallery.tsx`, project media. |
 | `components/project-previews.tsx` | Illustrative previews for client work whose real screens can't be shown. |
-| `public/projects/<slug>/` | Real screenshots, when they can be shown. Add them to the project's `screenshots` in `data/projects.ts`. |
+| `public/projects/<slug>/` | Screenshots (uploaded from the admin panel, or added by hand + listed in `screenshots`). |
 
 Every illustrative preview carries a caption saying it is not an actual screenshot.
 
@@ -28,8 +29,30 @@ npm run dev
 npm run lint && npx tsc --noEmit && npm run build
 ```
 
-## Open TODOs (search the code for `TODO(Labib)`)
+## Admin panel (`/admin`)
 
-- Upwork and Fiverr URLs in `data/socialLinks.ts` (hidden until filled in).
-- Starting prices in `data/services.ts` (shows "Price on request" until filled in).
+Edit everything on the site, add projects, choose which ones are featured, upload
+gallery images, profile photo and social profile pictures, and turn social links on/off.
+
+**How saving works:** "Save & publish" makes one commit to this repo (the JSON files plus
+any new images, and removes images you deleted). Vercel sees the commit and redeploys, so
+changes are live in about 1–2 minutes. Images are resized and compressed in the browser first.
+
+**Setup (Vercel → Project → Settings → Environment Variables, Production):**
+
+| Variable | Value |
+|---|---|
+| `ADMIN_PASSWORD` | A long password. Without it the admin panel is disabled. |
+| `SESSION_SECRET` | Any long random string (signs the login cookie). |
+| `GITHUB_TOKEN` | Fine-grained token: this repository only, **Contents: Read and write**. |
+| `GITHUB_BRANCH` | Optional, default `main`. |
+| `GITHUB_REPO` | Optional, default `LabibTajremin/Labib-s-Portfolio`. |
+
+Redeploy once after adding them. Locally, `ADMIN_PASSWORD=… npm run dev` without a
+`GITHUB_TOKEN` saves straight to the files on disk.
+
+## Open TODOs
+
+- Upwork, Fiverr and Facebook URLs, and profile pictures for the social cards (admin → Social links).
+- Starting prices (admin → Services; shows "Price on request" until filled in).
 - Key decisions and status for the case studies other than PAO.

@@ -1,0 +1,206 @@
+{
+  "profile": {
+    "name": "Labib Tajremin",
+    "title": "Software Engineer",
+    "headline": "I build SaaS products and marketplace apps that keep each customer’s data safe and separate.",
+    "intro": "Software engineer, 5 years in .NET. Currently at VivaSoft. Available for freelance projects.",
+    "about": [
+      "I’m a software engineer in Dhaka. At VivaSoft I build a multi-tenant SaaS platform in .NET and Azure, where each client’s data lives in its own database and stays in sync with outside systems.",
+      "Outside work I build products end to end for clients: the API, the web and mobile apps, the tests and a handover note so your team can run it without me."
+    ],
+    "location": "Dhaka, Bangladesh",
+    "email": "ltajremin@gmail.com",
+    "phone": "+880 1911 294876",
+    "availability": "Available for freelance projects",
+    "photo": ""
+  },
+  "socials": [
+    {
+      "id": "linkedin",
+      "name": "LinkedIn",
+      "url": "https://www.linkedin.com/in/labib-tajremin",
+      "handle": "labib-tajremin",
+      "enabled": true,
+      "avatar": ""
+    },
+    {
+      "id": "github",
+      "name": "GitHub",
+      "url": "https://github.com/LabibTajremin",
+      "handle": "LabibTajremin",
+      "enabled": true,
+      "avatar": "https://github.com/LabibTajremin.png"
+    },
+    {
+      "id": "facebook",
+      "name": "Facebook",
+      "url": "",
+      "handle": "",
+      "enabled": true,
+      "avatar": ""
+    },
+    {
+      "id": "x",
+      "name": "X (Twitter)",
+      "url": "",
+      "handle": "",
+      "enabled": false,
+      "avatar": ""
+    },
+    {
+      "id": "instagram",
+      "name": "Instagram",
+      "url": "",
+      "handle": "",
+      "enabled": false,
+      "avatar": ""
+    },
+    {
+      "id": "youtube",
+      "name": "YouTube",
+      "url": "",
+      "handle": "",
+      "enabled": false,
+      "avatar": ""
+    },
+    {
+      "id": "whatsapp",
+      "name": "WhatsApp",
+      "url": "",
+      "handle": "",
+      "enabled": false,
+      "avatar": ""
+    },
+    {
+      "id": "upwork",
+      "name": "Upwork",
+      "url": "",
+      "handle": "",
+      "enabled": true,
+      "avatar": ""
+    },
+    {
+      "id": "fiverr",
+      "name": "Fiverr",
+      "url": "",
+      "handle": "",
+      "enabled": true,
+      "avatar": ""
+    }
+  ],
+  "stack": [
+    {
+      "area": "Backend",
+      "line": ".NET / C#, ASP.NET Core, Go, FastAPI, REST and OpenAPI"
+    },
+    {
+      "area": "Frontend",
+      "line": "React, Next.js, Angular, TypeScript, Tailwind"
+    },
+    {
+      "area": "Mobile",
+      "line": "Flutter for Android, iOS and web admin consoles"
+    },
+    {
+      "area": "Data",
+      "line": "PostgreSQL (row-level security, PostGIS), SQL Server, Redis"
+    },
+    {
+      "area": "Cloud",
+      "line": "Azure Functions and DevOps, Docker, Vercel, S3-compatible storage"
+    },
+    {
+      "area": "AI",
+      "line": "LLM chat assistants, document extraction, small automation tools"
+    }
+  ],
+  "services": [
+    {
+      "id": "saas",
+      "title": "Multi-tenant SaaS",
+      "description": "One codebase, many customers. Each customer’s data is kept apart in the database, not just in the code."
+    },
+    {
+      "id": "marketplace",
+      "title": "Marketplace and delivery apps",
+      "description": "Customer, provider and admin apps on one API, with nearby search and a clear job flow."
+    },
+    {
+      "id": "ecommerce",
+      "title": "E-commerce stores",
+      "description": "Fast mobile-first shops with local payments, couriers and an admin your staff can use on a phone."
+    },
+    {
+      "id": "ai",
+      "title": "AI chatbots and automation",
+      "description": "Assistants that answer from your own documents, and small tools that remove repetitive work."
+    }
+  ],
+  "process": [
+    {
+      "title": "Scope in plain language",
+      "description": "We agree on what “done” means before any code is written."
+    },
+    {
+      "title": "Build in small steps you can test",
+      "description": "You get a working preview early and often, not one big reveal."
+    },
+    {
+      "title": "Tests and a handover note",
+      "description": "Automated tests, plus a written guide for running and changing it."
+    },
+    {
+      "title": "Support after launch",
+      "description": "I stay around to fix issues and build the next part."
+    }
+  ],
+  "experience": [
+    {
+      "id": "vivasoft",
+      "role": "Software Engineer L-II",
+      "company": "VivaSoft Ltd",
+      "period": "2023 — now",
+      "summary": "Multi-tenant, multi-database SaaS in .NET and Azure, with scheduled and on-demand data sync.",
+      "stack": [
+        ".NET (C#)",
+        "React",
+        "Azure Functions",
+        "Azure DevOps",
+        "SQL Server"
+      ]
+    },
+    {
+      "id": "relisource",
+      "role": "Software Engineer",
+      "company": "ReliSource",
+      "period": "2021 — 2023",
+      "summary": "Enterprise apps in OutSystems and ASP.NET: lease origination, document sharing, clinical trials.",
+      "stack": [
+        "OutSystems",
+        "ASP.NET Core",
+        "Angular",
+        "SQL Server"
+      ]
+    },
+    {
+      "id": "adipster",
+      "role": "Software Engineer",
+      "company": "Adipster Tech",
+      "period": "2020 — 2021",
+      "summary": ".NET web applications and database work.",
+      "stack": [
+        ".NET",
+        "C#",
+        "SQL Server"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "BSc in Computer Science & Engineering",
+      "school": "United International University",
+      "period": "2016 — 2020",
+      "grade": "CGPA 3.87"
+    }
+  ]
+}

@@ -1,8 +1,5 @@
-export interface PersonalInfo {
+export interface Profile {
   name: string;
-  firstName: string;
-  lastName: string;
-  initials: string;
   title: string;
   /** Hero heading: one plain sentence. */
   headline: string;
@@ -14,13 +11,31 @@ export interface PersonalInfo {
   email: string;
   phone: string;
   availability: string;
+  /** Profile photo (path under /public or https URL). Empty = monogram. */
+  photo: string;
 }
 
+export type SocialId =
+  | "linkedin"
+  | "github"
+  | "facebook"
+  | "x"
+  | "instagram"
+  | "youtube"
+  | "whatsapp"
+  | "upwork"
+  | "fiverr"
+  | "website";
+
 export interface SocialLink {
+  id: SocialId;
   name: string;
-  /** Leave empty until the real URL is known; empty links are not rendered. */
   url: string;
-  username: string;
+  handle: string;
+  /** Off = hidden on the site even if the URL is set. */
+  enabled: boolean;
+  /** Profile picture shown next to the link (uploaded in the admin panel). */
+  avatar: string;
 }
 
 export interface StackArea {
@@ -28,13 +43,6 @@ export interface StackArea {
   /** One short line, no proficiency levels. */
   line: string;
 }
-
-/**
- * selected — large rows at the top of Home, with a case study page
- * more     — compact cards under Selected work, with a case study page
- * other    — a small text list; links to repo/demo only
- */
-export type ProjectTier = "selected" | "more" | "other";
 
 /** Who the work was for. Drives labels such as "Built at a company". */
 export type ProjectContext = "own" | "client" | "company";
@@ -57,12 +65,12 @@ export interface CaseStudy {
 }
 
 export interface Screenshot {
-  /** Path under /public, e.g. /projects/pao/admin-dashboard.png */
+  /** Path under /public (e.g. /projects/pao/admin-dashboard.png) or https URL. */
   src: string;
   alt: string;
   width: number;
   height: number;
-  /** Frame to show it in. */
+  /** Frame hint: wide screens vs. phone screens. */
   device: "browser" | "phone";
 }
 
@@ -77,7 +85,8 @@ export interface Project {
   year: string;
   role: string;
   stack: string[];
-  tier: ProjectTier;
+  /** Shown on Home (pick 3–4 in the admin panel). Every project is listed on /work. */
+  featured: boolean;
   context: ProjectContext;
   /** Address shown in the illustrative preview's browser bar. */
   previewUrl?: string;
@@ -118,4 +127,14 @@ export interface Service {
 export interface ProcessStep {
   title: string;
   description: string;
+}
+
+export interface SiteContent {
+  profile: Profile;
+  socials: SocialLink[];
+  stack: StackArea[];
+  services: Service[];
+  process: ProcessStep[];
+  experience: ExperienceItem[];
+  education: EducationItem[];
 }

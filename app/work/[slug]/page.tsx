@@ -6,8 +6,9 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Header } from "@/components/site/header";
 import { Footer } from "@/components/site/footer";
 import { ButtonLink } from "@/components/site/button";
-import { ProjectCover, ProjectGallery } from "@/components/site/project-media";
-import { caseStudyProjects, getProject } from "@/data/projects";
+import { FadeUp } from "@/components/site/fade-up";
+import { ProjectMedia } from "@/components/site/project-media";
+import { contextLabel, getProject, nextProject, projects } from "@/lib/content";
 import type { ArchitectureDiagram, Project } from "@/types";
 
 type Params = { params: { slug: string } };
@@ -15,7 +16,7 @@ type Params = { params: { slug: string } };
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return caseStudyProjects.map((p) => ({ slug: p.id }));
+  return projects.map((p) => ({ slug: p.id }));
 }
 
 export function generateMetadata({ params }: Params): Metadata {
@@ -33,13 +34,13 @@ export function generateMetadata({ params }: Params): Metadata {
 
 function Block({ label, title, children }: { label: string; title?: string; children?: React.ReactNode }) {
   return (
-    <section className="grid gap-6 border-t border-line pt-8 lg:grid-cols-12 lg:gap-16">
+    <FadeUp as="section" className="grid gap-6 border-t border-line pt-8 lg:grid-cols-12 lg:gap-16">
       <h2 className="eyebrow lg:col-span-3">{label}</h2>
       <div className="max-w-[68ch] lg:col-span-9">
         {title && <p className="display-m">{title}</p>}
         <div className={title ? "mt-5" : undefined}>{children}</div>
       </div>
-    </section>
+    </FadeUp>
   );
 }
 
@@ -123,11 +124,9 @@ function MetaRow({ p }: { p: Project }) {
 
 export default function CaseStudyPage({ params }: Params) {
   const p = getProject(params.slug);
-  if (!p || p.tier === "other") notFound();
+  if (!p) notFound();
   const cs = p.caseStudy ?? {};
-  const idx = caseStudyProjects.findIndex((x) => x.id === p.id);
-  const next = caseStudyProjects[(idx + 1) % caseStudyProjects.length];
-  const hasShots = Boolean(p.screenshots?.length);
+  const next = nextProject(p.id);
 
   return (
     <>
@@ -135,17 +134,25 @@ export default function CaseStudyPage({ params }: Params) {
       <main id="main">
         <article>
           <header className="container-page pb-12 pt-12 md:pb-16 md:pt-20">
-            <Link href="/#work" className="inline-flex items-center gap-1.5 text-sm font-medium text-muted hover:text-fg">
-              <ArrowLeft className="h-4 w-4" aria-hidden /> All work
+            <Link href="/work" className="group inline-flex items-center gap-1.5 text-sm font-medium text-muted hover:text-fg">
+              <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" aria-hidden /> All projects
             </Link>
-            <p className="eyebrow mt-10">{p.kind}</p>
-            <h1 className="display-xl mt-3">{p.title}</h1>
-            <p className="mt-6 max-w-[40ch] font-serif text-xl leading-snug text-muted md:text-2xl">{p.summary}</p>
+            <p className="eyebrow rise-in mt-10">
+              {p.kind} &middot; {contextLabel[p.context]}
+            </p>
+            <h1 className="display-xl rise-in mt-3" style={{ "--d": "0.08s" } as React.CSSProperties}>
+              {p.title}
+            </h1>
+            <p className="rise-in mt-6 max-w-[40ch] font-serif text-xl leading-snug text-muted md:text-2xl" style={{ "--d": "0.16s" } as React.CSSProperties}>
+              {p.summary}
+            </p>
             <MetaRow p={p} />
           </header>
 
           <div className="container-page">
-            <ProjectCover project={p} priority />
+            <FadeUp variant="scale" className="group">
+              <ProjectMedia project={p} priority />
+            </FadeUp>
           </div>
 
           <div className="container-page space-y-16 py-16 md:space-y-24 md:py-24">
@@ -174,12 +181,6 @@ export default function CaseStudyPage({ params }: Params) {
                 {cs.status && <p className="text-base leading-relaxed text-muted md:text-lg">{cs.status}</p>}
               </Block>
             )}
-            {hasShots && (
-              <section className="border-t border-line pt-8">
-                <h2 className="eyebrow mb-8">Screenshots</h2>
-                <ProjectGallery project={p} />
-              </section>
-            )}
           </div>
         </article>
 
@@ -187,12 +188,14 @@ export default function CaseStudyPage({ params }: Params) {
           <div className="flex flex-col gap-6 border-t border-line pt-8 md:flex-row md:items-end md:justify-between">
             <Link href={`/work/${next.id}`} className="group">
               <span className="eyebrow">Next project</span>
-              <span className="display-l mt-2 flex items-center gap-3 group-hover:text-accent">
+              <span className="display-l mt-2 flex items-center gap-3 transition-colors group-hover:text-accent">
                 {next.title}
-                <ArrowRight className="h-7 w-7" aria-hidden />
+                <ArrowRight className="h-7 w-7 transition-transform duration-300 group-hover:translate-x-2" aria-hidden />
               </span>
             </Link>
-            <ButtonLink href="/#contact">Book a call</ButtonLink>
+            <ButtonLink href="/#contact" arrow>
+              Book a call
+            </ButtonLink>
           </div>
         </nav>
       </main>
