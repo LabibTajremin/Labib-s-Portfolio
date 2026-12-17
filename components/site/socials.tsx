@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowUpRight, Briefcase, Facebook, Github, Globe, Instagram, Linkedin, MessageCircle, Twitter, Youtube } from "lucide-react";
+import { ArrowUpRight, AtSign, Briefcase, Facebook, Github, Globe, Instagram, Linkedin, MessageCircle, Twitter, Youtube } from "lucide-react";
 import type { SocialId, SocialLink } from "@/types";
 import { cn } from "@/lib/utils";
 
@@ -9,6 +9,7 @@ const ICONS: Record<SocialId, React.ComponentType<{ className?: string }>> = {
   facebook: Facebook,
   x: Twitter,
   instagram: Instagram,
+  threads: AtSign,
   youtube: Youtube,
   whatsapp: MessageCircle,
   upwork: Briefcase,

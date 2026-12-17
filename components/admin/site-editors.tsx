@@ -290,7 +290,7 @@ export function SkillsEditor({ site, onChange }: Props) {
   );
 }
 
-const SOCIAL_IDS: SocialId[] = ["linkedin", "github", "facebook", "x", "instagram", "youtube", "whatsapp", "upwork", "fiverr", "website"];
+const SOCIAL_IDS: SocialId[] = ["linkedin", "github", "facebook", "x", "instagram", "threads", "youtube", "whatsapp", "upwork", "fiverr", "website"];
 
 export function SocialsEditor({ site, onChange }: Props) {
   const set = (i: number, patch: Partial<SiteContent["socials"][number]>) =>
