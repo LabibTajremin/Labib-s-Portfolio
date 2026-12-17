@@ -10,18 +10,18 @@ export function Services() {
             <h2 id="services-title" className="eyebrow">
               Services
             </h2>
-            <p className="display-l mt-3 max-w-[22ch]">What I can build for you.</p>
+            <p className="display-l mt-3 max-w-[22ch]">What I build.</p>
           </FadeUp>
           <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {site.services.map((s, i) => (
               <FadeUp as="li" key={s.id} delay={i * 0.08}>
                 <div className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-elevated p-6 transition duration-500 hover:-translate-y-2 hover:border-accent/50 hover:shadow-[0_24px_50px_-30px_rgb(var(--shadow)/0.5)]">
-                  <span className="font-serif text-4xl text-highlight transition-colors duration-500 group-hover:text-accent">
+                  <span className="font-serif text-4xl text-accent">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <h3 className="display-s mt-6">{s.title}</h3>
                   <p className="mt-3 flex-1 text-[15px] leading-relaxed text-muted">{s.description}</p>
-                  <p className="mt-6 border-t border-line pt-4 text-sm font-medium">{s.startingPrice || "Price on request"}</p>
+                  {s.startingPrice && <p className="mt-6 border-t border-line pt-4 text-sm font-medium">{s.startingPrice}</p>}
                   <span aria-hidden className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-accent transition-transform duration-500 group-hover:scale-x-100" />
                 </div>
               </FadeUp>

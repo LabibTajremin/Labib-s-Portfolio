@@ -1,14 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { Mail, Phone } from "lucide-react";
+import { ChevronDown, Mail, Phone } from "lucide-react";
 import { FadeUp } from "@/components/site/fade-up";
 import type { Profile, SocialLink } from "@/types";
 
-const BUDGETS = ["Under $1k", "$1k \u2013 $5k", "$5k \u2013 $15k", "$15k+", "Not sure yet"];
+const TOPICS = ["A role on your team", "A project you need built", "Something else"];
 
 const field =
-  "mt-2 w-full rounded-lg border border-field bg-elevated px-3.5 py-3 text-[15px] text-fg placeholder:text-muted focus:border-accent focus:outline-none";
+  "mt-2 w-full rounded-lg border border-field bg-elevated px-3.5 py-3 text-[15px] font-normal text-fg placeholder:text-muted focus:border-accent focus:outline-none";
 
 export function ContactForm({ profile, socials, cards }: { profile: Profile; socials: SocialLink[]; cards: React.ReactNode }) {
   const [sent, setSent] = useState(false);
@@ -18,10 +18,10 @@ export function ContactForm({ profile, socials, cards }: { profile: Profile; soc
     const data = new FormData(e.currentTarget);
     const name = String(data.get("name") ?? "");
     const email = String(data.get("email") ?? "");
-    const project = String(data.get("project") ?? "");
-    const budget = String(data.get("budget") ?? "");
-    const subject = encodeURIComponent(`Project enquiry from ${name}`);
-    const body = encodeURIComponent(`${project}\n\nBudget: ${budget}\n\n\u2014 ${name} <${email}>`);
+    const message = String(data.get("message") ?? "");
+    const topic = String(data.get("topic") ?? "") || "Hello";
+    const subject = encodeURIComponent(`${topic} \u2014 ${name}`);
+    const body = encodeURIComponent(`${message}\n\n\u2014 ${name} <${email}>`);
     window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
     setSent(true);
   }
@@ -31,9 +31,11 @@ export function ContactForm({ profile, socials, cards }: { profile: Profile; soc
       <div className="container-page grid gap-14 py-20 md:py-28 lg:grid-cols-12 lg:gap-16">
         <FadeUp variant="left" className="lg:col-span-6">
           <h2 id="contact-title" className="display-xl max-w-[12ch]">
-            Tell me what you&rsquo;re building.
+            Let&rsquo;s talk.
           </h2>
-          <p className="mt-6 text-lg text-muted">{profile.availability}. I usually reply within a day.</p>
+          <p className="mt-6 max-w-md text-lg leading-relaxed text-muted">
+            A role on your team or a project you need built, I&rsquo;m happy to hear about either. {profile.availability}, and I usually reply within a day.
+          </p>
           <div className="mt-8 flex flex-col gap-2 text-[15px]">
             <a href={`mailto:${profile.email}`} className="group inline-flex items-center gap-2 font-medium text-accent">
               <Mail className="h-4 w-4" aria-hidden />
@@ -62,19 +64,22 @@ export function ContactForm({ profile, socials, cards }: { profile: Profile; soc
             </label>
           </div>
           <label className="block text-sm font-medium">
-            What are you building?
-            <textarea name="project" required rows={5} className={field} />
+            What&rsquo;s it about?
+            <span className="relative block">
+              <select name="topic" defaultValue="" required className={`${field} cursor-pointer appearance-none pr-10 invalid:text-muted`}>
+                <option value="" disabled>
+                  Choose one
+                </option>
+                {TOPICS.map((t) => (
+                  <option key={t}>{t}</option>
+                ))}
+              </select>
+              <ChevronDown aria-hidden className="pointer-events-none absolute right-3.5 top-1/2 mt-1 h-4 w-4 -translate-y-1/2 text-muted" />
+            </span>
           </label>
           <label className="block text-sm font-medium">
-            Budget range
-            <select name="budget" defaultValue="" className={field}>
-              <option value="" disabled>
-                Choose one
-              </option>
-              {BUDGETS.map((b) => (
-                <option key={b}>{b}</option>
-              ))}
-            </select>
+            Message
+            <textarea name="message" required rows={5} className={`${field} resize-y`} />
           </label>
           <button type="submit" className="rounded-full bg-fg px-6 py-3 text-sm font-medium text-bg transition duration-300 hover:-translate-y-0.5 hover:bg-accent active:scale-[0.97]">
             Send message

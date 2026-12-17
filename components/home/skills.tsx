@@ -139,7 +139,7 @@ export function Skills({ skills }: { skills: SkillCategory[] }) {
                   <span
                     className={cn(
                       "relative w-7 font-serif text-lg tabular-nums transition-colors duration-300",
-                      on ? "text-accent" : "text-muted/80 group-hover:text-fg"
+                      on ? "text-accent" : "text-muted group-hover:text-fg"
                     )}
                   >
                     {String(i + 1).padStart(2, "0")}
