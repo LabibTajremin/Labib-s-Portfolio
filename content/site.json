@@ -73,12 +73,20 @@
       "avatar": "/uploads/488457921-28946143091697617-736515541643-mxrscfd0.webp"
     },
     {
+      "id": "threads",
+      "name": "Threads",
+      "url": "https://www.threads.com/@labib_taz",
+      "handle": "labib_taz",
+      "enabled": true,
+      "avatar": "/uploads/whatsapp-image-2026-09-19-at-3-13-22-pm-mxruloje.webp"
+    },
+    {
       "id": "upwork",
       "name": "Upwork",
-      "url": "",
-      "handle": "",
-      "enabled": false,
-      "avatar": ""
+      "url": "https://www.upwork.com/freelancers/~017a0efaa5c50568bb?mp_source=share",
+      "handle": "Labib T.",
+      "enabled": true,
+      "avatar": "/uploads/asdasdasdasd-mxrvb08i.webp"
     },
     {
       "id": "fiverr",
@@ -87,14 +95,6 @@
       "handle": "",
       "enabled": false,
       "avatar": ""
-    },
-    {
-      "id": "threads",
-      "name": "Threads",
-      "url": "https://www.threads.com/@labib_taz",
-      "handle": "labib_taz",
-      "enabled": true,
-      "avatar": "/uploads/whatsapp-image-2026-09-19-at-3-13-22-pm-mxruloje.webp"
     }
   ],
   "skills": [
