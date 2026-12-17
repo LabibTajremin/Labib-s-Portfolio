@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { caseStudyProjects, getProject } from "@/data/projects";
+import { getProject, projects } from "@/lib/content";
 import { siteConfig } from "@/lib/utils";
 
 export const size = { width: 1200, height: 630 };
@@ -7,7 +7,7 @@ export const contentType = "image/png";
 export const alt = "Case study";
 
 export function generateStaticParams() {
-  return caseStudyProjects.map((p) => ({ slug: p.id }));
+  return projects.map((p) => ({ slug: p.id }));
 }
 
 export default function OgImage({ params }: { params: { slug: string } }) {

@@ -12,6 +12,7 @@ import {
 } from "@/components/project-previews";
 import type { Project, Screenshot } from "@/types";
 import { cn } from "@/lib/utils";
+import { Gallery } from "@/components/site/gallery";
 
 /** Illustrative previews, used until real screenshots can be shown. */
 const previews: Record<string, () => JSX.Element> = {
@@ -31,106 +32,83 @@ export function illustrativeNote(project: Project) {
     : "Illustrative preview, not an actual screenshot. This is client work, so the real dashboards stay private for security reasons.";
 }
 
-export function hasMedia(project: Project) {
-  return Boolean(project.screenshots?.length || previews[project.id]);
-}
-
-function BrowserFrame({ shot, priority, sizes }: { shot: Screenshot; priority?: boolean; sizes: string }) {
+/** Typographic stand-in for projects with no screenshots or preview yet. */
+function Placeholder({ project }: { project: Project }) {
   return (
-    <div className="overflow-hidden rounded-xl border border-line bg-surface">
-      <div className="flex items-center gap-1.5 border-b border-line px-3 py-2" aria-hidden>
-        <span className="h-2 w-2 rounded-full bg-line" />
-        <span className="h-2 w-2 rounded-full bg-line" />
-        <span className="h-2 w-2 rounded-full bg-line" />
-      </div>
-      <Image src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} sizes={sizes} priority={priority} className="h-auto w-full" />
+    <div className="group/ph relative flex aspect-[16/11] flex-col justify-between overflow-hidden rounded-3xl border border-line bg-surface p-6 md:p-10">
+      <span className="eyebrow">{project.kind}</span>
+      <span className="line-clamp-3 break-words font-serif text-4xl leading-[1.02] tracking-tight transition-transform duration-700 group-hover/ph:-translate-y-1 md:text-5xl">
+        {project.title}
+      </span>
+      <ul className="flex flex-wrap gap-2">
+        {project.stack.slice(0, 5).map((s) => (
+          <li key={s} className="rounded-full border border-line bg-bg px-2.5 py-1 text-[13px] text-muted">
+            {s}
+          </li>
+        ))}
+      </ul>
+      <span
+        aria-hidden
+        className="absolute -right-10 -top-10 h-40 w-40 rounded-full border border-accent/30 transition-transform duration-700 group-hover/ph:scale-125"
+      />
     </div>
   );
 }
 
-function PhoneFrame({ shot, sizes, className }: { shot: Screenshot; sizes: string; className?: string }) {
-  return (
-    <div className={cn("overflow-hidden rounded-[1.75rem] border-[6px] border-fg/90 bg-fg/90", className)}>
-      <Image src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} sizes={sizes} className="h-auto w-full rounded-[1.25rem]" />
-    </div>
-  );
-}
-
-/** Cover image for a project row/card: real screenshots if any, else the illustrative preview. */
-export function ProjectCover({
+/**
+ * Media for a project: the coverflow gallery when real screenshots exist,
+ * otherwise the illustrative preview (captioned), otherwise a typographic card.
+ */
+export function ProjectMedia({
   project,
-  compact = false,
-  priority = false
+  priority = false,
+  compact = false
 }: {
   project: Project;
-  compact?: boolean;
   priority?: boolean;
+  compact?: boolean;
 }) {
   const shots = project.screenshots ?? [];
-  if (shots.length) {
-    const browser = shots.find((s) => s.device === "browser");
-    const phone = shots.find((s) => s.device === "phone");
+  if (shots.length && !compact) {
     return (
       <figure>
-        <div className="group relative rounded-2xl bg-surface p-4 md:p-8">
-          {browser && (
-            <div className="transition-transform duration-500 group-hover:-translate-y-1">
-              <BrowserFrame shot={browser} priority={priority} sizes="(min-width: 1024px) 560px, 92vw" />
-            </div>
-          )}
-          {phone && !compact && (
-            <PhoneFrame shot={phone} sizes="140px" className="absolute -bottom-4 right-4 w-[26%] max-w-[150px] md:right-8" />
-          )}
-        </div>
-        {project.screenshotNote && (
-          <figcaption className="mt-6 text-[13px] leading-snug text-muted">{project.screenshotNote}</figcaption>
-        )}
+        <Gallery images={shots} label={project.title} priority={priority} />
+        {project.screenshotNote && <figcaption className="mt-3 text-center text-[13px] leading-snug text-muted">{project.screenshotNote}</figcaption>}
       </figure>
+    );
+  }
+  if (shots.length) {
+    const s = shots.find((x) => x.device === "browser") ?? shots[0]!;
+    return (
+      <div className="relative aspect-[16/11] overflow-hidden rounded-3xl border border-line bg-surface">
+        <Image
+          src={s.src}
+          alt={s.alt}
+          fill
+          sizes="(min-width: 1024px) 380px, 90vw"
+          className={cn("transition-transform duration-700 group-hover:scale-[1.04]", s.device === "phone" ? "object-contain py-4" : "object-cover object-top")}
+        />
+      </div>
     );
   }
 
   const Preview = previews[project.id];
-  if (!Preview) return null;
+  if (!Preview) return <Placeholder project={project} />;
   return (
     <figure>
       <div
         className={cn(
-          "relative overflow-hidden rounded-2xl border border-line",
+          "relative overflow-hidden rounded-3xl border border-line",
           compact ? "aspect-[16/11]" : "aspect-[4/3] lg:aspect-[16/12]"
         )}
         role="img"
         aria-label={`Illustrative preview of ${project.title}`}
       >
-        <div className="pointer-events-none absolute inset-0 select-none" aria-hidden>
+        <div className="pointer-events-none absolute inset-0 select-none transition-transform duration-700 group-hover:scale-[1.03]" aria-hidden>
           <Preview />
         </div>
       </div>
       <figcaption className="mt-3 text-[13px] leading-snug text-muted">{illustrativeNote(project)}</figcaption>
-    </figure>
-  );
-}
-
-/** Screenshot gallery for a case study page. */
-export function ProjectGallery({ project }: { project: Project }) {
-  const shots = project.screenshots ?? [];
-  if (!shots.length) return null;
-  const browsers = shots.filter((s) => s.device === "browser");
-  const phones = shots.filter((s) => s.device === "phone");
-  return (
-    <figure className="space-y-6">
-      {browsers.map((s) => (
-        <div key={s.src} className="rounded-2xl bg-surface p-4 md:p-10">
-          <BrowserFrame shot={s} sizes="(min-width: 1200px) 1100px, 92vw" />
-        </div>
-      ))}
-      {phones.length > 0 && (
-        <div className="grid grid-cols-2 gap-4 rounded-2xl bg-surface p-4 md:grid-cols-4 md:gap-8 md:p-10">
-          {phones.map((s) => (
-            <PhoneFrame key={s.src} shot={s} sizes="(min-width: 768px) 240px, 45vw" />
-          ))}
-        </div>
-      )}
-      {project.screenshotNote && <figcaption className="text-[13px] text-muted">{project.screenshotNote}</figcaption>}
     </figure>
   );
 }

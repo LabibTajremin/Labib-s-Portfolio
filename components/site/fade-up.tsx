@@ -3,21 +3,27 @@
 import { useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
 
+type Variant = "up" | "left" | "right" | "scale";
+
 /**
- * The only scroll motion on the site: a short fade-up, played once.
- * Content is visible by default; the hidden start state only applies once JS
- * has run (html.js), and is skipped entirely for prefers-reduced-motion.
+ * Scroll reveal, played once. Content is visible by default; the hidden start
+ * state only applies once JS has run (html.js) and is skipped for
+ * prefers-reduced-motion.
  */
 export function FadeUp({
   children,
   className,
-  delay = 0
+  delay = 0,
+  variant = "up",
+  as: Tag = "div"
 }: {
   children: React.ReactNode;
   className?: string;
   delay?: number;
+  variant?: Variant;
+  as?: "div" | "li" | "section";
 }) {
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const el = ref.current;
@@ -42,8 +48,13 @@ export function FadeUp({
   }, []);
 
   return (
-    <div ref={ref} className={cn("reveal", className)} style={delay ? { transitionDelay: `${delay}s` } : undefined}>
+    <Tag
+      ref={ref as React.Ref<HTMLDivElement & HTMLLIElement>}
+      className={cn("reveal", className)}
+      data-v={variant === "up" ? undefined : variant}
+      style={delay ? ({ "--d": `${delay}s` } as React.CSSProperties) : undefined}
+    >
       {children}
-    </div>
+    </Tag>
   );
 }

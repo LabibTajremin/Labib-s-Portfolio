@@ -1,0 +1,127 @@
+import type { Project, SiteContent } from "@/types";
+
+// Light validation so a bad save can't break the build. Throws a readable message.
+
+const str = (v: unknown, field: string, max = 5000): string => {
+  if (v === undefined || v === null) return "";
+  if (typeof v !== "string") throw new Error(`${field} must be text`);
+  if (v.length > max) throw new Error(`${field} is too long`);
+  return v.trim();
+};
+const strArr = (v: unknown, field: string): string[] => {
+  if (v === undefined || v === null) return [];
+  if (!Array.isArray(v)) throw new Error(`${field} must be a list`);
+  return v.map((x, i) => str(x, `${field}[${i}]`)).filter(Boolean);
+};
+const url = (v: unknown, field: string) => {
+  const s = str(v, field, 600);
+  if (s && !/^(https?:\/\/|mailto:|tel:|\/)/i.test(s)) throw new Error(`${field} must start with https://, mailto:, tel: or /`);
+  return s;
+};
+const opt = (s: string) => (s ? s : undefined);
+
+export const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+export function validateSite(input: unknown): SiteContent {
+  const s = input as SiteContent;
+  if (!s || typeof s !== "object" || !s.profile) throw new Error("Missing profile");
+  const p = s.profile;
+  return {
+    profile: {
+      name: str(p.name, "Name", 120) || (() => { throw new Error("Name is required"); })(),
+      title: str(p.title, "Title", 200),
+      headline: str(p.headline, "Headline", 400),
+      intro: str(p.intro, "Intro", 600),
+      about: strArr(p.about, "About"),
+      location: str(p.location, "Location", 200),
+      email: str(p.email, "Email", 200),
+      phone: str(p.phone, "Phone", 60),
+      availability: str(p.availability, "Availability", 200),
+      photo: url(p.photo, "Photo")
+    },
+    socials: (s.socials ?? []).map((l, i) => ({
+      id: l.id,
+      name: str(l.name, `Social ${i + 1} name`, 60),
+      url: url(l.url, `${l.name} URL`),
+      handle: str(l.handle, `${l.name} handle`, 120),
+      enabled: Boolean(l.enabled),
+      avatar: url(l.avatar, `${l.name} picture`)
+    })),
+    stack: (s.stack ?? []).map((x, i) => ({ area: str(x.area, `Stack ${i + 1} area`, 80), line: str(x.line, `Stack ${i + 1}`, 400) })),
+    services: (s.services ?? []).map((x, i) => ({
+      id: str(x.id, `Service ${i + 1} id`, 80) || `service-${i + 1}`,
+      title: str(x.title, `Service ${i + 1} title`, 120),
+      description: str(x.description, `Service ${i + 1} description`, 800),
+      startingPrice: opt(str(x.startingPrice, `Service ${i + 1} price`, 60))
+    })),
+    process: (s.process ?? []).map((x, i) => ({ title: str(x.title, `Step ${i + 1} title`, 120), description: str(x.description, `Step ${i + 1}`, 600) })),
+    experience: (s.experience ?? []).map((x, i) => ({
+      id: str(x.id, `Experience ${i + 1} id`, 80) || `exp-${i + 1}`,
+      role: str(x.role, "Role", 120),
+      company: str(x.company, "Company", 120),
+      period: str(x.period, "Period", 60),
+      summary: str(x.summary, "Summary", 600),
+      stack: strArr(x.stack, "Stack")
+    })),
+    education: (s.education ?? []).map((x) => ({
+      degree: str(x.degree, "Degree", 200),
+      school: str(x.school, "School", 200),
+      period: str(x.period, "Period", 60),
+      grade: str(x.grade, "Grade", 60)
+    }))
+  };
+}
+
+export function validateProjects(input: unknown): Project[] {
+  if (!Array.isArray(input)) throw new Error("Projects must be a list");
+  const seen = new Set<string>();
+  return input.map((raw, i) => {
+    const p = raw as Project;
+    const label = p?.title ? `“${p.title}”` : `Project ${i + 1}`;
+    const id = str(p.id, `${label} slug`, 80);
+    if (!SLUG.test(id)) throw new Error(`${label}: the slug may only use a–z, 0–9 and dashes`);
+    if (seen.has(id)) throw new Error(`Two projects use the slug “${id}”`);
+    seen.add(id);
+    if (!str(p.title, `${label} title`)) throw new Error(`${label}: title is required`);
+    if (!["own", "client", "company"].includes(p.context)) throw new Error(`${label}: pick who it was for`);
+    const cs = p.caseStudy ?? {};
+    const caseStudy = {
+      problem: opt(str(cs.problem, "Problem")),
+      builtTitle: opt(str(cs.builtTitle, "Built title", 200)),
+      built: strArr(cs.built, "What I built"),
+      architecture: cs.architecture,
+      decisions: strArr(cs.decisions, "Key decisions"),
+      statusTitle: opt(str(cs.statusTitle, "Status title", 200)),
+      status: opt(str(cs.status, "Status"))
+    };
+    const cleanCs = Object.fromEntries(
+      Object.entries(caseStudy).filter(([, v]) => (Array.isArray(v) ? v.length : v !== undefined))
+    );
+    const out: Project = {
+      id,
+      title: str(p.title, "Title", 120),
+      summary: str(p.summary, "Summary", 600),
+      kind: str(p.kind, "Kind", 80),
+      year: str(p.year, "Year", 20),
+      role: str(p.role, "Role", 120),
+      stack: strArr(p.stack, "Stack"),
+      context: p.context,
+      featured: Boolean(p.featured),
+      previewUrl: opt(str(p.previewUrl, "Preview URL", 200)),
+      repoUrl: opt(url(p.repoUrl, `${label} repo URL`)),
+      liveUrl: opt(url(p.liveUrl, `${label} live URL`)),
+      screenshots: (p.screenshots ?? []).map((s, j) => ({
+        src: url(s.src, `${label} image ${j + 1}`) || (() => { throw new Error(`${label}: image ${j + 1} has no file`); })(),
+        alt: str(s.alt, "Alt text", 300) || `${p.title} screenshot ${j + 1}`,
+        width: Math.max(1, Math.round(Number(s.width) || 1600)),
+        height: Math.max(1, Math.round(Number(s.height) || 1000)),
+        device: s.device === "phone" ? "phone" : "browser"
+      })),
+      screenshotNote: opt(str(p.screenshotNote, "Screenshot note", 400)),
+      caseStudy: Object.keys(cleanCs).length ? cleanCs : undefined
+    };
+    if (!out.screenshots!.length) delete out.screenshots;
+    (Object.keys(out) as (keyof Project)[]).forEach((k) => out[k] === undefined && delete out[k]);
+    return out;
+  });
+}

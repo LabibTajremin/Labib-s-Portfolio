@@ -40,6 +40,13 @@ fetches to prove this — it's a policy block, not a flaky failure.
   from its repo's docs/screenshots (UI-test fixtures, sample data).
 - Figma: the design file is a generic "John Doe" portfolio on purpose — Labib
   doesn't want his details in Figma. Put real details only in code.
-- `data/projects.ts` order is intentional: client-appeal first (live demo,
+- Content lives in `content/site.json` + `content/projects.json` (not `data/`),
+  edited by Labib through `/admin`, which commits to `main` via the GitHub API
+  (env: ADMIN_USERNAME, ADMIN_PASSWORD, SESSION_SECRET, GITHUB_TOKEN — never
+  commit the credentials; the repo is public). Expect commits to `main`
+  titled "Update site content from the admin panel" — pull before editing content.
+- `featured: true` = shown on Home (Labib picks 3–4 in admin); all projects
+  are on `/work`. GitHub auto-import of repos was deferred by Labib — later.
+- `content/projects.json` order is intentional: client-appeal first (live demo,
   high polish SaaS work), then production systems by complexity, then
   archived/older projects last. Keep new entries consistent with that.

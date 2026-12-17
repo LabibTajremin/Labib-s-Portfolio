@@ -1,0 +1,213 @@
+"use client";
+
+import { ArrowDown, ArrowUp, Plus, Trash2 } from "lucide-react";
+import { Area, Card, ImageField, Lines, Tags, Text, Toggle } from "@/components/admin/fields";
+import type { SiteContent, SocialId } from "@/types";
+import { SocialIcon } from "@/components/site/socials";
+
+type Props = { site: SiteContent; onChange: React.Dispatch<React.SetStateAction<SiteContent>> };
+
+function ListControls({ i, n, onMove, onRemove }: { i: number; n: number; onMove: (to: number) => void; onRemove: () => void }) {
+  return (
+    <span className="flex shrink-0">
+      <button type="button" aria-label="Move up" disabled={i === 0} onClick={() => onMove(i - 1)} className="grid h-8 w-8 place-items-center rounded hover:bg-surface disabled:opacity-30">
+        <ArrowUp className="h-4 w-4" />
+      </button>
+      <button type="button" aria-label="Move down" disabled={i === n - 1} onClick={() => onMove(i + 1)} className="grid h-8 w-8 place-items-center rounded hover:bg-surface disabled:opacity-30">
+        <ArrowDown className="h-4 w-4" />
+      </button>
+      <button type="button" aria-label="Remove" onClick={onRemove} className="grid h-8 w-8 place-items-center rounded text-red-600 hover:bg-surface">
+        <Trash2 className="h-4 w-4" />
+      </button>
+    </span>
+  );
+}
+
+function moveItem<T>(arr: T[], from: number, to: number) {
+  const a = arr.slice();
+  const [x] = a.splice(from, 1);
+  a.splice(to, 0, x!);
+  return a;
+}
+
+function AddButton({ onClick, children }: { onClick: () => void; children: React.ReactNode }) {
+  return (
+    <button type="button" onClick={onClick} className="inline-flex items-center gap-1 rounded-full border border-line px-3 py-1.5 text-sm hover:border-fg">
+      <Plus className="h-4 w-4" /> {children}
+    </button>
+  );
+}
+
+export function ProfileEditor({ site, onChange }: Props) {
+  const p = site.profile;
+  const set = (patch: Partial<typeof p>) => onChange({ ...site, profile: { ...p, ...patch } });
+  return (
+    <div className="space-y-6">
+      <Card title="Profile" description="Your name, the hero text and contact details.">
+        <ImageField label="Profile photo" value={p.photo} onChange={(v) => onChange((s) => ({ ...s, profile: { ...s.profile, photo: v } }))} maxDim={900} hint="Shown in the hero. Without a photo your initials are shown." />
+        <div className="grid gap-4 md:grid-cols-2">
+          <Text label="Name" value={p.name} onChange={(v) => set({ name: v })} />
+          <Text label="Title" value={p.title} onChange={(v) => set({ title: v })} />
+        </div>
+        <Area label="Hero headline" value={p.headline} onChange={(v) => set({ headline: v })} rows={2} />
+        <Area label="Hero intro" value={p.intro} onChange={(v) => set({ intro: v })} rows={2} />
+        <Text label="Availability badge" value={p.availability} onChange={(v) => set({ availability: v })} />
+        <div className="grid gap-4 md:grid-cols-3">
+          <Text label="Location" value={p.location} onChange={(v) => set({ location: v })} />
+          <Text label="Email" value={p.email} onChange={(v) => set({ email: v })} />
+          <Text label="Phone" value={p.phone} onChange={(v) => set({ phone: v })} hint="Leave empty to hide it on the site." />
+        </div>
+      </Card>
+      <Card title="About" description="Short first-person paragraphs.">
+        <Lines label="Paragraphs" value={p.about} onChange={(v) => set({ about: v })} rows={6} hint="One paragraph per line." />
+      </Card>
+      <Card title="Stack" description="The list under About." actions={<AddButton onClick={() => onChange({ ...site, stack: [...site.stack, { area: "", line: "" }] })}>Add</AddButton>}>
+        {site.stack.map((s, i) => (
+          <div key={i} className="flex items-end gap-3">
+            <div className="grid flex-1 gap-3 md:grid-cols-[180px_1fr]">
+              <Text label="Area" value={s.area} onChange={(v) => onChange({ ...site, stack: site.stack.map((x, j) => (j === i ? { ...x, area: v } : x)) })} />
+              <Text label="Tools" value={s.line} onChange={(v) => onChange({ ...site, stack: site.stack.map((x, j) => (j === i ? { ...x, line: v } : x)) })} />
+            </div>
+            <ListControls i={i} n={site.stack.length} onMove={(to) => onChange({ ...site, stack: moveItem(site.stack, i, to) })} onRemove={() => onChange({ ...site, stack: site.stack.filter((_, j) => j !== i) })} />
+          </div>
+        ))}
+      </Card>
+    </div>
+  );
+}
+
+const SOCIAL_IDS: SocialId[] = ["linkedin", "github", "facebook", "x", "instagram", "youtube", "whatsapp", "upwork", "fiverr", "website"];
+
+export function SocialsEditor({ site, onChange }: Props) {
+  const set = (i: number, patch: Partial<SiteContent["socials"][number]>) =>
+    onChange({ ...site, socials: site.socials.map((x, j) => (j === i ? { ...x, ...patch } : x)) });
+  const missing = SOCIAL_IDS.filter((id) => !site.socials.some((s) => s.id === id));
+  return (
+    <Card
+      title="Social links"
+      description="Turn a link on to show it on the site (hero, contact cards and footer). A link only shows when it is on and has a URL. Upload your profile picture for each network; it appears on the contact cards."
+      actions={
+        missing.length > 0 && (
+          <select
+            className="rounded-full border border-line bg-bg px-3 py-1.5 text-sm"
+            value=""
+            onChange={(e) => {
+              const id = e.target.value as SocialId;
+              if (!id) return;
+              const name = id === "x" ? "X (Twitter)" : id[0]!.toUpperCase() + id.slice(1);
+              onChange({ ...site, socials: [...site.socials, { id, name, url: "", handle: "", enabled: true, avatar: "" }] });
+            }}
+          >
+            <option value="">+ Add network</option>
+            {missing.map((id) => (
+              <option key={id} value={id}>
+                {id}
+              </option>
+            ))}
+          </select>
+        )
+      }
+    >
+      {site.socials.map((s, i) => (
+        <div key={s.id} className="rounded-xl border border-line p-4">
+          <div className="mb-3 flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2">
+              <SocialIcon id={s.id} className="h-5 w-5" />
+              <span className="font-medium">{s.name}</span>
+              {s.enabled && !s.url && <span className="text-xs text-red-600">On, but no URL — hidden</span>}
+            </div>
+            <div className="flex items-center gap-3">
+              <Toggle label={s.enabled ? "Shown" : "Hidden"} checked={s.enabled} onChange={(v) => set(i, { enabled: v })} />
+              <ListControls i={i} n={site.socials.length} onMove={(to) => onChange({ ...site, socials: moveItem(site.socials, i, to) })} onRemove={() => onChange({ ...site, socials: site.socials.filter((_, j) => j !== i) })} />
+            </div>
+          </div>
+          <div className="grid gap-4 md:grid-cols-[auto_1fr_1fr] md:items-start">
+            <ImageField label="Profile picture" value={s.avatar} onChange={(v) => onChange((cur) => ({ ...cur, socials: cur.socials.map((x) => (x.id === s.id ? { ...x, avatar: v } : x)) }))} round maxDim={400} />
+            <Text label="URL" placeholder="https://…" value={s.url} onChange={(v) => set(i, { url: v })} />
+            <Text label="Handle / username" value={s.handle} onChange={(v) => set(i, { handle: v })} />
+          </div>
+        </div>
+      ))}
+    </Card>
+  );
+}
+
+export function ServicesEditor({ site, onChange }: Props) {
+  return (
+    <div className="space-y-6">
+      <Card
+        title="Services"
+        actions={<AddButton onClick={() => onChange({ ...site, services: [...site.services, { id: `service-${Date.now().toString(36)}`, title: "", description: "" }] })}>Add service</AddButton>}
+      >
+        {site.services.map((s, i) => (
+          <div key={s.id} className="flex gap-3 rounded-xl border border-line p-4">
+            <div className="flex-1 space-y-3">
+              <div className="grid gap-3 md:grid-cols-2">
+                <Text label="Title" value={s.title} onChange={(v) => onChange({ ...site, services: site.services.map((x, j) => (j === i ? { ...x, title: v } : x)) })} />
+                <Text label="Starting price" placeholder="Empty = “Price on request”" value={s.startingPrice} onChange={(v) => onChange({ ...site, services: site.services.map((x, j) => (j === i ? { ...x, startingPrice: v } : x)) })} />
+              </div>
+              <Area label="Description" value={s.description} onChange={(v) => onChange({ ...site, services: site.services.map((x, j) => (j === i ? { ...x, description: v } : x)) })} rows={2} />
+            </div>
+            <ListControls i={i} n={site.services.length} onMove={(to) => onChange({ ...site, services: moveItem(site.services, i, to) })} onRemove={() => onChange({ ...site, services: site.services.filter((_, j) => j !== i) })} />
+          </div>
+        ))}
+      </Card>
+      <Card title="How I work" actions={<AddButton onClick={() => onChange({ ...site, process: [...site.process, { title: "", description: "" }] })}>Add step</AddButton>}>
+        {site.process.map((s, i) => (
+          <div key={i} className="flex gap-3 rounded-xl border border-line p-4">
+            <div className="flex-1 space-y-3">
+              <Text label={`Step ${i + 1}`} value={s.title} onChange={(v) => onChange({ ...site, process: site.process.map((x, j) => (j === i ? { ...x, title: v } : x)) })} />
+              <Area label="Description" value={s.description} onChange={(v) => onChange({ ...site, process: site.process.map((x, j) => (j === i ? { ...x, description: v } : x)) })} rows={2} />
+            </div>
+            <ListControls i={i} n={site.process.length} onMove={(to) => onChange({ ...site, process: moveItem(site.process, i, to) })} onRemove={() => onChange({ ...site, process: site.process.filter((_, j) => j !== i) })} />
+          </div>
+        ))}
+      </Card>
+    </div>
+  );
+}
+
+export function ExperienceEditor({ site, onChange }: Props) {
+  return (
+    <div className="space-y-6">
+      <Card
+        title="Experience"
+        actions={<AddButton onClick={() => onChange({ ...site, experience: [{ id: `exp-${Date.now().toString(36)}`, role: "", company: "", period: "", summary: "", stack: [] }, ...site.experience] })}>Add job</AddButton>}
+      >
+        {site.experience.map((e, i) => {
+          const set = (patch: Partial<typeof e>) => onChange({ ...site, experience: site.experience.map((x, j) => (j === i ? { ...x, ...patch } : x)) });
+          return (
+            <div key={e.id} className="flex gap-3 rounded-xl border border-line p-4">
+              <div className="flex-1 space-y-3">
+                <div className="grid gap-3 md:grid-cols-3">
+                  <Text label="Company" value={e.company} onChange={(v) => set({ company: v })} />
+                  <Text label="Role" value={e.role} onChange={(v) => set({ role: v })} />
+                  <Text label="Period" placeholder="2022 – now" value={e.period} onChange={(v) => set({ period: v })} />
+                </div>
+                <Area label="Summary" value={e.summary} onChange={(v) => set({ summary: v })} rows={2} />
+                <Tags label="Stack" value={e.stack} onChange={(v) => set({ stack: v })} />
+              </div>
+              <ListControls i={i} n={site.experience.length} onMove={(to) => onChange({ ...site, experience: moveItem(site.experience, i, to) })} onRemove={() => onChange({ ...site, experience: site.experience.filter((_, j) => j !== i) })} />
+            </div>
+          );
+        })}
+      </Card>
+      <Card title="Education" actions={<AddButton onClick={() => onChange({ ...site, education: [...site.education, { degree: "", school: "", period: "", grade: "" }] })}>Add</AddButton>}>
+        {site.education.map((e, i) => {
+          const set = (patch: Partial<typeof e>) => onChange({ ...site, education: site.education.map((x, j) => (j === i ? { ...x, ...patch } : x)) });
+          return (
+            <div key={i} className="flex gap-3 rounded-xl border border-line p-4">
+              <div className="grid flex-1 gap-3 md:grid-cols-2">
+                <Text label="Degree" value={e.degree} onChange={(v) => set({ degree: v })} />
+                <Text label="School" value={e.school} onChange={(v) => set({ school: v })} />
+                <Text label="Period" value={e.period} onChange={(v) => set({ period: v })} />
+                <Text label="Grade" value={e.grade} onChange={(v) => set({ grade: v })} />
+              </div>
+              <ListControls i={i} n={site.education.length} onMove={(to) => onChange({ ...site, education: moveItem(site.education, i, to) })} onRemove={() => onChange({ ...site, education: site.education.filter((_, j) => j !== i) })} />
+            </div>
+          );
+        })}
+      </Card>
+    </div>
+  );
+}

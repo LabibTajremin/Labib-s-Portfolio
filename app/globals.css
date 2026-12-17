@@ -85,24 +85,68 @@
 }
 
 @layer utilities {
+  /* Scroll reveals. Content is visible without JS; html.js enables the start state. */
   .js .reveal {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(28px);
     transition:
-      opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
-      transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: var(--d, 0s);
+  }
+  .js .reveal[data-v="left"] { transform: translateX(-36px); }
+  .js .reveal[data-v="right"] { transform: translateX(36px); }
+  .js .reveal[data-v="scale"] { transform: scale(0.94); }
+  .js .reveal.is-in { opacity: 1; transform: none; }
+
+  /* Hero headline: words rise one after another. */
+  .rise-word {
+    display: inline-block;
+    animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(var(--i) * 55ms + 80ms);
+  }
+  .rise-in {
+    animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: var(--d, 0s);
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(0.6em); }
+    to { opacity: 1; transform: none; }
   }
 
-  .js .reveal.is-in {
-    opacity: 1;
-    transform: none;
+  /* Endless horizontal ticker. */
+  .marquee { mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  .marquee-track { animation: marquee var(--speed, 40s) linear infinite; }
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
+
+  /* Underline that draws in from the left on hover. */
+  .draw-line {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    transition: background-size 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .draw-line:hover, .group:hover .draw-line { background-size: 100% 1px; }
+
+  .pulse-dot { position: relative; }
+  .pulse-dot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background: inherit;
+    animation: ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+  @keyframes ping {
+    75%, 100% { transform: scale(2.4); opacity: 0; }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .js .reveal {
-      opacity: 1;
-      transform: none;
-      transition: none;
-    }
+    .js .reveal, .js .reveal[data-v] { opacity: 1; transform: none; transition: none; }
+    .rise-word, .rise-in, .marquee-track, .pulse-dot::after { animation: none; }
   }
 }

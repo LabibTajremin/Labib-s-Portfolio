@@ -1,29 +1,26 @@
-import { personalInfo } from "@/data/personalInfo";
-import { visibleSocialLinks } from "@/data/socialLinks";
+import Link from "next/link";
+import { SocialRow } from "@/components/site/socials";
+import { profile, visibleSocials } from "@/lib/content";
 
 export function Footer() {
   return (
     <footer className="border-t border-line">
-      <div className="container-page flex flex-col gap-4 py-8 text-sm text-muted md:flex-row md:items-center md:justify-between">
-        <p>
-          &copy; {new Date().getFullYear()} {personalInfo.name} &middot; {personalInfo.location}
-        </p>
-        <ul className="flex flex-wrap gap-x-6 gap-y-2">
-          {visibleSocialLinks
-            .filter((l) => l.name !== "Email")
-            .map((l) => (
-              <li key={l.name}>
-                <a href={l.url} target="_blank" rel="noopener noreferrer" className="hover:text-fg">
-                  {l.name}
-                </a>
-              </li>
-            ))}
-          <li>
-            <a href="/resume.pdf" className="hover:text-fg">
-              Résumé (PDF)
-            </a>
-          </li>
-        </ul>
+      <div className="container-page flex flex-col gap-6 py-10 text-sm text-muted md:flex-row md:items-center md:justify-between">
+        <div>
+          <p className="font-serif text-xl text-fg">{profile.name}</p>
+          <p className="mt-1">
+            &copy; {new Date().getFullYear()} &middot; {profile.location}
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center gap-6">
+          <Link href="/work" className="draw-line hover:text-fg">
+            All projects
+          </Link>
+          <a href="/resume.pdf" className="draw-line hover:text-fg">
+            Résumé (PDF)
+          </a>
+          <SocialRow links={visibleSocials} />
+        </div>
       </div>
     </footer>
   );
