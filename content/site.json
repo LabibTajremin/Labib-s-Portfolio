@@ -1,17 +1,18 @@
 {
   "profile": {
     "name": "Labib Tajremin",
-    "title": "Software Engineer",
-    "headline": "I build SaaS products and marketplace apps that keep each customer’s data safe and separate.",
-    "intro": "Software engineer, 5 years in .NET. Currently at VivaSoft. Available for freelance projects.",
+    "title": "Software engineer and entrepreneur",
+    "headline": "I build the software your business runs on.",
+    "intro": "Websites, online stores, POS and fintech systems, HR tools, SaaS products and mobile apps, designed, built, secured and supported by one accountable partner. Five years of shipping production software.",
     "about": [
-      "I’m a software engineer in Dhaka. At VivaSoft I build a multi-tenant SaaS platform in .NET and Azure, where each client’s data lives in its own database and stays in sync with outside systems.",
-      "Outside work I build products end to end for clients: the API, the web and mobile apps, the tests and a handover note so your team can run it without me."
+      "I’m a software engineer and entrepreneur based in Dhaka, with five years of building production software. At VivaSoft I work on a multi-tenant SaaS platform on Azure, where every client’s data lives in its own database.",
+      "For my own clients I take products from idea to launch: online stores and POS, studio websites, marketplaces, HR and finance tools. I handle the design, the code, the security, the hosting and the handover, and I stay on after launch.",
+      "You work with me directly, from the first call to go-live: a clear scope, honest timelines and a working preview every week."
     ],
     "location": "Dhaka, Bangladesh",
     "email": "ltajremin@gmail.com",
     "phone": "+880 1911 294876",
-    "availability": "Available for freelance projects",
+    "availability": "Taking on new projects",
     "photo": ""
   },
   "socials": [
@@ -88,70 +89,64 @@
       "avatar": ""
     }
   ],
-  "stack": [
-    {
-      "area": "Backend",
-      "line": ".NET / C#, ASP.NET Core, Go, FastAPI, REST and OpenAPI"
-    },
-    {
-      "area": "Frontend",
-      "line": "React, Next.js, Angular, TypeScript, Tailwind"
-    },
-    {
-      "area": "Mobile",
-      "line": "Flutter for Android, iOS and web admin consoles"
-    },
-    {
-      "area": "Data",
-      "line": "PostgreSQL (row-level security, PostGIS), SQL Server, Redis"
-    },
-    {
-      "area": "Cloud",
-      "line": "Azure Functions and DevOps, Docker, Vercel, S3-compatible storage"
-    },
-    {
-      "area": "AI",
-      "line": "LLM chat assistants, document extraction, small automation tools"
-    }
-  ],
   "services": [
     {
-      "id": "saas",
-      "title": "Multi-tenant SaaS",
-      "description": "One codebase, many customers. Each customer’s data is kept apart in the database, not just in the code."
-    },
-    {
-      "id": "marketplace",
-      "title": "Marketplace and delivery apps",
-      "description": "Customer, provider and admin apps on one API, with nearby search and a clear job flow."
+      "id": "websites",
+      "title": "Business websites",
+      "description": "Studio, company and portfolio sites that load fast, rank well and that your team can update without a developer."
     },
     {
       "id": "ecommerce",
-      "title": "E-commerce stores",
-      "description": "Fast mobile-first shops with local payments, couriers and an admin your staff can use on a phone."
+      "title": "Online stores",
+      "description": "Mobile-first shops with Cash on Delivery, bKash and Nagad, courier booking and an admin you can run from a phone."
+    },
+    {
+      "id": "pos",
+      "title": "POS and retail systems",
+      "description": "Counter sales, stock, suppliers, expenses and real profit reports, connected to your online store."
+    },
+    {
+      "id": "saas",
+      "title": "SaaS and custom web apps",
+      "description": "One codebase serving many customers, with each customer’s data isolated in the database, not just in the code."
+    },
+    {
+      "id": "fintech",
+      "title": "Fintech and secure systems",
+      "description": "Payment integrations, role-based access, audit logs and data isolation for software that handles money and private data."
+    },
+    {
+      "id": "hr",
+      "title": "HR, payroll and business tools",
+      "description": "Leave, attendance, salary and tax, plus integrations and data sync that keep your systems in step."
+    },
+    {
+      "id": "mobile",
+      "title": "Mobile apps and marketplaces",
+      "description": "Android and iOS apps in Flutter, with customer, provider and admin apps on one secure API."
     },
     {
       "id": "ai",
-      "title": "AI chatbots and automation",
-      "description": "Assistants that answer from your own documents, and small tools that remove repetitive work."
+      "title": "AI assistants and automation",
+      "description": "Chat assistants that answer from your own documents, and tools that remove hours of repetitive work."
     }
   ],
   "process": [
     {
       "title": "Scope in plain language",
-      "description": "We agree on what “done” means before any code is written."
+      "description": "We agree on goals, features and what “done” means before any code is written."
     },
     {
-      "title": "Build in small steps you can test",
-      "description": "You get a working preview early and often, not one big reveal."
+      "title": "Weekly working previews",
+      "description": "You see real progress early and often, and can change direction before it costs more."
     },
     {
-      "title": "Tests and a handover note",
-      "description": "Automated tests, plus a written guide for running and changing it."
+      "title": "Tested, secure, documented",
+      "description": "Automated tests, security checks and a written guide for running and changing it."
     },
     {
-      "title": "Support after launch",
-      "description": "I stay around to fix issues and build the next part."
+      "title": "Launch and support",
+      "description": "I handle hosting and go-live, then stay on to fix issues and build what comes next."
     }
   ],
   "experience": [
@@ -160,7 +155,7 @@
       "role": "Software Engineer L-II",
       "company": "VivaSoft Ltd",
       "period": "2023 — now",
-      "summary": "Multi-tenant, multi-database SaaS in .NET and Azure, with scheduled and on-demand data sync.",
+      "summary": "A multi-tenant, multi-database SaaS platform on .NET and Azure, with scheduled and on-demand data sync.",
       "stack": [
         ".NET (C#)",
         "React",
@@ -174,7 +169,7 @@
       "role": "Software Engineer",
       "company": "ReliSource",
       "period": "2021 — 2023",
-      "summary": "Enterprise apps in OutSystems and ASP.NET: lease origination, document sharing, clinical trials.",
+      "summary": "Enterprise applications in OutSystems and ASP.NET Core: lease origination, document sharing and clinical trials.",
       "stack": [
         "OutSystems",
         "ASP.NET Core",
@@ -187,7 +182,7 @@
       "role": "Software Engineer",
       "company": "Adipster Tech",
       "period": "2020 — 2021",
-      "summary": ".NET web applications and database work.",
+      "summary": ".NET web applications and SQL Server database work.",
       "stack": [
         ".NET",
         "C#",
@@ -201,6 +196,187 @@
       "school": "United International University",
       "period": "2016 — 2020",
       "grade": "CGPA 3.87"
+    }
+  ],
+  "skills": [
+    {
+      "id": "engineering",
+      "title": "Engineering",
+      "note": "Languages and frameworks",
+      "groups": [
+        {
+          "name": "Backend",
+          "items": [
+            "C#",
+            ".NET",
+            "ASP.NET Core",
+            "Go",
+            "Node.js",
+            "NestJS",
+            "Python",
+            "FastAPI",
+            "Java",
+            "PHP"
+          ]
+        },
+        {
+          "name": "Frontend",
+          "items": [
+            "TypeScript",
+            "React",
+            "Next.js",
+            "Angular",
+            "Tailwind CSS"
+          ]
+        },
+        {
+          "name": "Mobile",
+          "items": [
+            "Flutter",
+            "Dart",
+            "Android",
+            "iOS",
+            "PWA"
+          ]
+        },
+        {
+          "name": "Platforms",
+          "items": [
+            "WordPress",
+            "OutSystems"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cloud",
+      "title": "Cloud & DevOps",
+      "note": "Shipping and running it",
+      "groups": [
+        {
+          "name": "Cloud",
+          "items": [
+            "Azure",
+            "Azure Functions",
+            "Vercel",
+            "Hostinger",
+            "S3 and R2 storage"
+          ]
+        },
+        {
+          "name": "Delivery",
+          "items": [
+            "Docker",
+            "Azure DevOps",
+            "GitHub Actions",
+            "CI/CD pipelines"
+          ]
+        },
+        {
+          "name": "Quality",
+          "items": [
+            "Playwright",
+            "Unit and integration tests",
+            "PHPUnit",
+            "Lighthouse",
+            "Accessibility checks"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data",
+      "title": "Databases",
+      "note": "Where the data lives",
+      "groups": [
+        {
+          "name": "Relational",
+          "items": [
+            "PostgreSQL",
+            "SQL Server",
+            "MySQL",
+            "MariaDB"
+          ]
+        },
+        {
+          "name": "Postgres in depth",
+          "items": [
+            "Row-level security",
+            "PostGIS",
+            "Full-text search"
+          ]
+        },
+        {
+          "name": "Caching and access",
+          "items": [
+            "Redis",
+            "Entity Framework",
+            "Prisma",
+            "Drizzle",
+            "Supabase"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "security",
+      "title": "Architecture & Security",
+      "note": "Built to be trusted",
+      "groups": [
+        {
+          "name": "Architecture",
+          "items": [
+            "Multi-tenant SaaS",
+            "Clean architecture",
+            "Modular monolith",
+            "Event-driven outbox",
+            "OpenAPI"
+          ]
+        },
+        {
+          "name": "Security",
+          "items": [
+            "Role-based access",
+            "Tenant data isolation",
+            "Audit logs",
+            "Okta",
+            "Auth.js"
+          ]
+        },
+        {
+          "name": "Payments",
+          "items": [
+            "bKash",
+            "Nagad",
+            "SSLCommerz",
+            "Stripe"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "title": "AI & Product",
+      "note": "From idea to interface",
+      "groups": [
+        {
+          "name": "AI and automation",
+          "items": [
+            "LLM chat assistants",
+            "Document extraction",
+            "Workflow automation",
+            "Gemini API"
+          ]
+        },
+        {
+          "name": "Design",
+          "items": [
+            "Figma",
+            "Design systems",
+            "English and Bangla interfaces"
+          ]
+        }
+      ]
     }
   ]
 }

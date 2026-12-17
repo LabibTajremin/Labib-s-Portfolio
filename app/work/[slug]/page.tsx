@@ -8,6 +8,8 @@ import { Footer } from "@/components/site/footer";
 import { ButtonLink } from "@/components/site/button";
 import { FadeUp } from "@/components/site/fade-up";
 import { ProjectMedia } from "@/components/site/project-media";
+import { Testimonials } from "@/components/site/testimonials";
+import { liveLinksOf } from "@/lib/project-links";
 import { contextLabel, getProject, nextProject, projects } from "@/lib/content";
 import type { ArchitectureDiagram, Project } from "@/types";
 
@@ -59,7 +61,7 @@ function Bullets({ items }: { items: string[] }) {
 
 function Diagram({ d }: { d: ArchitectureDiagram }) {
   const Box = ({ name, note }: { name: string; note: string }) => (
-    <div className="rounded-lg border border-line bg-bg px-4 py-3">
+    <div className="rounded-lg border border-line bg-elevated px-4 py-3">
       <p className="text-sm font-medium">{name}</p>
       <p className="text-[13px] text-muted">{note}</p>
     </div>
@@ -88,7 +90,7 @@ function Diagram({ d }: { d: ArchitectureDiagram }) {
 
 function MetaRow({ p }: { p: Project }) {
   const links = [
-    p.liveUrl && { label: "Live demo", href: p.liveUrl },
+    ...liveLinksOf(p).map((l) => ({ label: p.liveLinks?.length ? `${l.label} \u00b7 ${l.host}` : l.label, href: l.url })),
     p.repoUrl && { label: "Source code", href: p.repoUrl }
   ].filter(Boolean) as { label: string; href: string }[];
   const items: [string, React.ReactNode][] = [
@@ -154,6 +156,8 @@ export default function CaseStudyPage({ params }: Params) {
               <ProjectMedia project={p} priority />
             </FadeUp>
           </div>
+
+          <Testimonials items={p.testimonials} />
 
           <div className="container-page space-y-16 py-16 md:space-y-24 md:py-24">
             {cs.problem && (

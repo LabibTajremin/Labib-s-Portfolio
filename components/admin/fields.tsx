@@ -7,7 +7,7 @@ import { compressImage } from "@/components/admin/image-utils";
 import { cn } from "@/lib/utils";
 
 export const input =
-  "mt-1.5 w-full rounded-lg border border-line bg-bg px-3 py-2 text-[15px] text-fg placeholder:text-muted/60 focus:border-accent focus:outline-none";
+  "mt-1.5 w-full rounded-lg border border-field bg-elevated px-3 py-2 text-[15px] text-fg placeholder:text-muted focus:border-accent focus:outline-none";
 
 /** Shared admin context: uploads + where to load not-yet-deployed images from. */
 export type AdminCtx = {
@@ -124,9 +124,9 @@ export function Toggle({ label, checked, onChange, hint }: { label: string; chec
         role="switch"
         aria-checked={checked}
         onClick={() => onChange(!checked)}
-        className={cn("relative mt-0.5 h-6 w-11 shrink-0 rounded-full transition-colors", checked ? "bg-accent" : "bg-line")}
+        className={cn("relative mt-0.5 h-6 w-11 shrink-0 rounded-full transition-colors", checked ? "bg-accent" : "bg-field")}
       >
-        <span className={cn("absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform", checked && "translate-x-5")} />
+        <span className={cn("absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-elevated shadow-[0_1px_3px_rgb(var(--shadow)/0.3)] transition-transform", checked && "translate-x-5")} />
       </button>
       <label htmlFor={id} className="cursor-pointer text-sm font-medium">
         {label}
@@ -155,6 +155,9 @@ export function AdminImg({ src, alt = "", className }: { src: string; alt?: stri
   const { imageSrc, repoRawBase } = useAdmin();
   const [fallback, setFallback] = useState(false);
   const resolved = fallback && src.startsWith("/") ? `${repoRawBase}/public${src}` : imageSrc(src);
+  if (/\.(mp4|webm)$/i.test(src)) {
+    return <video src={resolved} aria-label={alt} className={className} muted loop autoPlay playsInline onError={() => !fallback && setFallback(true)} />;
+  }
   return <img src={resolved} alt={alt} className={className} onError={() => !fallback && setFallback(true)} />;
 }
 
@@ -193,7 +196,7 @@ export function ImageField({
             {value ? "Replace" : "Upload"}
           </button>
           {value && (
-            <button type="button" onClick={() => onChange("")} className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-sm text-muted hover:border-red-500 hover:text-red-600">
+            <button type="button" onClick={() => onChange("")} className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-sm text-muted hover:border-danger hover:text-danger">
               <Trash2 className="h-4 w-4" /> Remove
             </button>
           )}
@@ -221,7 +224,7 @@ export function ImageField({
         />
       </div>
       {hint && <p className="mt-1 text-xs font-normal text-muted">{hint}</p>}
-      {err && <p className="mt-1 text-xs text-red-600">{err}</p>}
+      {err && <p className="mt-1 text-xs text-danger">{err}</p>}
     </div>
   );
 }

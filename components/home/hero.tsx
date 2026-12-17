@@ -1,7 +1,8 @@
 import Image from "next/image";
 import { ButtonLink } from "@/components/site/button";
 import { SocialRow } from "@/components/site/socials";
-import { initials, profile, projects, site, visibleSocials } from "@/lib/content";
+import { initials, profile, site, visibleSocials } from "@/lib/content";
+import { Skills } from "@/components/home/skills";
 
 function Words({ text }: { text: string }) {
   return (
@@ -16,12 +17,11 @@ function Words({ text }: { text: string }) {
 }
 
 export function Hero() {
-  const tech = Array.from(new Set(projects.flatMap((p) => p.stack))).slice(0, 28);
   return (
     <section aria-labelledby="hero-title" className="relative overflow-hidden">
       <div className="container-page grid items-center gap-14 pb-16 pt-14 md:pt-24 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-8">
-          <p className="rise-in inline-flex items-center gap-2 rounded-full border border-line bg-bg px-3 py-1.5 text-[13px] font-medium">
+          <p className="rise-in inline-flex items-center gap-2 rounded-full border border-line bg-elevated px-3 py-1.5 text-[13px] font-medium">
             <span className="pulse-dot h-2 w-2 rounded-full bg-accent" aria-hidden />
             {profile.availability}
           </p>
@@ -52,9 +52,10 @@ export function Hero() {
                   alt={profile.name}
                   fill
                   priority
-                  sizes="340px"
+                  sizes="(min-width: 640px) 340px, 260px"
+                  quality={90}
                   unoptimized={profile.photo.startsWith("http")}
-                  className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                  className="object-cover object-[50%_25%] transition-transform duration-700 group-hover:scale-[1.04]"
                 />
               ) : (
                 <div className="grid h-full place-items-center">
@@ -63,7 +64,7 @@ export function Hero() {
                   </span>
                 </div>
               )}
-              <div className="absolute inset-x-3 bottom-3 rounded-2xl border border-line bg-bg/95 px-4 py-3">
+              <div className="absolute inset-x-3 bottom-3 rounded-2xl border border-line bg-elevated/95 px-4 py-3">
                 <p className="text-sm font-medium">{profile.name}</p>
                 <p className="text-[13px] text-muted">
                   {profile.title} &middot; {profile.location}
@@ -83,16 +84,7 @@ export function Hero() {
         ))}
       </div>
 
-      <div className="marquee overflow-hidden border-y border-line bg-surface py-4" aria-label="Technologies I use">
-        <ul className="marquee-track flex w-max gap-10 whitespace-nowrap">
-          {[...tech, ...tech].map((t, i) => (
-            <li key={i} aria-hidden={i >= tech.length} className="flex items-center gap-10 font-serif text-xl text-muted md:text-2xl">
-              {t}
-              <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
-            </li>
-          ))}
-        </ul>
-      </div>
+      <Skills skills={site.skills} />
     </section>
   );
 }

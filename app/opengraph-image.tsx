@@ -8,10 +8,10 @@ export const alt = profile.name;
 export default function OgImage() {
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: 80, background: "#F6F4EF", color: "#141413", fontFamily: "serif" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: 80, background: "#F6F1E8", color: "#1E1A15", fontFamily: "serif" }}>
         <div style={{ fontSize: 30, display: "flex" }}>{profile.name}</div>
         <div style={{ fontSize: 64, lineHeight: 1.1, letterSpacing: -1.5, maxWidth: 1000 }}>{profile.headline}</div>
-        <div style={{ fontSize: 26, color: "#6B6964", display: "flex" }}>{profile.intro}</div>
+        <div style={{ fontSize: 26, color: "#6B6054", display: "flex" }}>{profile.intro}</div>
       </div>
     ),
     size

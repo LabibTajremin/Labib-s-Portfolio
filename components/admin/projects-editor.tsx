@@ -51,7 +51,7 @@ export function ProjectsEditor({ projects, onChange }: { projects: Project[]; on
           <div className="flex items-center justify-between border-b border-line p-4">
             <div>
               <p className="font-medium">{projects.length} projects</p>
-              <p className={cn("text-xs", featuredCount > 4 ? "text-red-600" : "text-muted")}>
+              <p className={cn("text-xs", featuredCount > 4 ? "text-danger" : "text-muted")}>
                 {featuredCount} featured on Home {featuredCount > 4 ? "(3–4 looks best)" : ""}
               </p>
             </div>
@@ -131,7 +131,7 @@ function ProjectForm({ project: p, update, onDelete }: { project: Project; updat
             <a href={`/work/${p.id}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-full border border-line px-3 py-1.5 text-sm hover:border-fg">
               <ExternalLink className="h-4 w-4" /> View
             </a>
-            <button type="button" onClick={onDelete} className="inline-flex items-center gap-1 rounded-full border border-line px-3 py-1.5 text-sm text-red-600 hover:border-red-500">
+            <button type="button" onClick={onDelete} className="inline-flex items-center gap-1 rounded-full border border-line px-3 py-1.5 text-sm text-danger hover:border-danger">
               <Trash2 className="h-4 w-4" /> Delete
             </button>
           </div>
@@ -180,9 +180,25 @@ function ProjectForm({ project: p, update, onDelete }: { project: Project; updat
           <Text label="Live demo URL" placeholder="https://…" value={p.liveUrl} onChange={(v) => update({ liveUrl: v })} />
           <Text label="Source code URL" placeholder="https://github.com/…" value={p.repoUrl} onChange={(v) => update({ repoUrl: v })} />
         </div>
+        <Lines
+          label="Live sites (one per line: Name | https://…)"
+          value={(p.liveLinks ?? []).map((l) => `${l.label} | ${l.url}`)}
+          onChange={(v) =>
+            update({
+              liveLinks: v.map((line) => {
+                const [a, b] = line.includes("|") ? line.split("|") : ["", line];
+                return { label: (a ?? "").trim(), url: (b ?? "").trim() };
+              })
+            })
+          }
+          rows={3}
+          hint="For projects running on several client sites. Leave empty to use the Live demo URL above."
+        />
       </Card>
 
       <GalleryEditor project={p} update={update} />
+
+      <TestimonialsEditor project={p} update={update} />
 
       <Card title="Case study" description="Everything here is optional. Empty sections are hidden on the page.">
         <Area label="The problem" value={cs.problem} onChange={(v) => setCs({ problem: v })} rows={3} />
@@ -217,10 +233,68 @@ function ProjectForm({ project: p, update, onDelete }: { project: Project; updat
               }
             }}
           />
-          {archErr && <p className="mt-1 text-xs text-red-600">{archErr} — not saved until it’s valid.</p>}
+          {archErr && <p className="mt-1 text-xs text-danger">{archErr} — not saved until it’s valid.</p>}
         </details>
       </Card>
     </div>
+  );
+}
+
+function TestimonialsEditor({ project: p, update }: { project: Project; update: (patch: Patch) => void }) {
+  const list = p.testimonials ?? [];
+  type T = NonNullable<Project["testimonials"]>[number];
+  const set = (i: number, patch: Partial<T>) =>
+    update((x) => ({ testimonials: (x.testimonials ?? []).map((t, j) => (j === i ? { ...t, ...patch } : t)) }));
+  return (
+    <Card
+      title="Client testimonials"
+      description="Shown on this project’s page (and as a star line on Home if it’s featured). Only items switched on are shown."
+      actions={
+        <button
+          type="button"
+          onClick={() =>
+            update((x) => ({ testimonials: [...(x.testimonials ?? []), { quote: "", author: "", role: "", company: "", url: "", rating: 5, approved: false }] }))
+          }
+          className="inline-flex shrink-0 items-center gap-1 rounded-full border border-line px-3 py-1.5 text-sm hover:border-fg"
+        >
+          <Plus className="h-4 w-4" /> Add
+        </button>
+      }
+    >
+      {list.length === 0 && <p className="text-sm text-muted">No testimonials yet.</p>}
+      {list.map((t, i) => (
+        <div key={i} className="space-y-3 rounded-xl border border-line p-4">
+          <Area label="Quote" value={t.quote} onChange={(v) => set(i, { quote: v })} rows={3} />
+          <div className="grid gap-3 md:grid-cols-2">
+            <Text label="Company" value={t.company} onChange={(v) => set(i, { company: v })} />
+            <Text label="Link (their website)" value={t.url} onChange={(v) => set(i, { url: v })} placeholder="https://" />
+            <Text label="Person’s name (optional)" value={t.author} onChange={(v) => set(i, { author: v })} />
+            <Text label="Person’s role (optional)" value={t.role} onChange={(v) => set(i, { role: v })} placeholder="Founder" />
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <label className="flex items-center gap-2 text-sm">
+              Rating
+              <select value={t.rating} onChange={(e) => set(i, { rating: Number(e.target.value) })} className="rounded-md border border-field bg-elevated px-2 py-1">
+                {[5, 4, 3, 2, 1].map((r) => (
+                  <option key={r} value={r}>
+                    {"\u2605".repeat(r)} ({r})
+                  </option>
+                ))}
+              </select>
+            </label>
+            <Toggle label="Show on the site" checked={t.approved} onChange={(v) => set(i, { approved: v })} />
+            <button
+              type="button"
+              aria-label="Remove testimonial"
+              onClick={() => update((x) => ({ testimonials: (x.testimonials ?? []).filter((_, j) => j !== i) }))}
+              className="grid h-8 w-8 place-items-center rounded text-danger hover:bg-surface"
+            >
+              <Trash2 className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+      ))}
+    </Card>
   );
 }
 
@@ -240,10 +314,12 @@ function GalleryEditor({ project: p, update }: { project: Project; update: (patc
     for (const f of list) {
       try {
         const r = await upload(f, `projects/${p.id}`, 2000);
+        const video = f.type.startsWith("video/");
         added.push({
           src: r.src,
           width: r.width,
           height: r.height,
+          ...(video ? { kind: "video" as const } : {}),
           alt: `${p.title} — ${f.name.replace(/\.[a-z0-9]+$/i, "").replace(/[-_]+/g, " ")}`,
           device: r.height > r.width * 1.25 ? "phone" : "browser"
         });
@@ -258,11 +334,11 @@ function GalleryEditor({ project: p, update }: { project: Project; update: (patc
   return (
     <Card
       title="Gallery"
-      description="Real screenshots. They rotate in the coverflow gallery; the first one is the cover. With no images, the illustrative preview (or a title card) is shown."
+      description="Real screenshots and short videos. Videos (MP4/WebM, 3–5 seconds, under 3 MB) play muted in the middle slide, and the gallery moves on when a clip ends. The first item is the cover. With nothing here, the illustrative preview (or a title card) is shown."
       actions={
         <button type="button" onClick={() => ref.current?.click()} disabled={busy > 0} className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-fg px-3 py-1.5 text-sm text-bg hover:bg-accent">
           {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <ImagePlus className="h-4 w-4" />}
-          {busy ? `Uploading ${busy}…` : "Add images"}
+          {busy ? `Uploading ${busy}…` : "Add images or videos"}
         </button>
       }
     >
@@ -270,7 +346,7 @@ function GalleryEditor({ project: p, update }: { project: Project; update: (patc
         ref={ref}
         type="file"
         multiple
-        accept="image/png,image/jpeg,image/webp,image/gif"
+        accept="image/png,image/jpeg,image/webp,image/gif,video/mp4,video/webm"
         className="hidden"
         onChange={(e) => {
           if (e.target.files?.length) addFiles(e.target.files);
@@ -286,7 +362,7 @@ function GalleryEditor({ project: p, update }: { project: Project; update: (patc
         className="rounded-xl border border-dashed border-line p-3"
       >
         {shots.length === 0 ? (
-          <p className="py-10 text-center text-sm text-muted">Drop images here or use “Add images”. Large images are resized and compressed automatically.</p>
+          <p className="py-10 text-center text-sm text-muted">Drop images or short videos here. Large images are resized and compressed automatically.</p>
         ) : (
           <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
             {shots.map((s, i) => (
@@ -298,7 +374,7 @@ function GalleryEditor({ project: p, update }: { project: Project; update: (patc
                 <div className="space-y-2 p-2">
                   <input value={s.alt} onChange={(e) => setShots(shots.map((x, j) => (j === i ? { ...x, alt: e.target.value } : x)))} className={cn(input, "mt-0 py-1.5 text-sm")} aria-label="Description (alt text)" placeholder="Describe the image" />
                   <div className="flex items-center justify-between gap-1">
-                    <select value={s.device} onChange={(e) => setShots(shots.map((x, j) => (j === i ? { ...x, device: e.target.value as Screenshot["device"] } : x)))} className="rounded-md border border-line bg-bg px-2 py-1 text-xs">
+                    <select value={s.device} onChange={(e) => setShots(shots.map((x, j) => (j === i ? { ...x, device: e.target.value as Screenshot["device"] } : x)))} className="rounded-md border border-field bg-elevated px-2 py-1 text-xs">
                       <option value="browser">Desktop</option>
                       <option value="phone">Phone</option>
                     </select>
@@ -309,7 +385,7 @@ function GalleryEditor({ project: p, update }: { project: Project; update: (patc
                       <button type="button" aria-label="Move right" onClick={() => setShots(move(shots, i, i + 1))} className="grid h-7 w-7 place-items-center rounded hover:bg-bg">
                         <ArrowRight className="h-3.5 w-3.5" />
                       </button>
-                      <button type="button" aria-label="Remove image" onClick={() => setShots(shots.filter((_, j) => j !== i))} className="grid h-7 w-7 place-items-center rounded text-red-600 hover:bg-bg">
+                      <button type="button" aria-label="Remove image" onClick={() => setShots(shots.filter((_, j) => j !== i))} className="grid h-7 w-7 place-items-center rounded text-danger hover:bg-bg">
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>
                     </span>
@@ -320,7 +396,7 @@ function GalleryEditor({ project: p, update }: { project: Project; update: (patc
           </ul>
         )}
       </div>
-      {err && <p className="text-sm text-red-600">{err}</p>}
+      {err && <p className="text-sm text-danger">{err}</p>}
       <Text label="Note under the gallery" placeholder="e.g. Screens from UI tests with sample data." value={p.screenshotNote} onChange={(v) => update({ screenshotNote: v })} />
     </Card>
   );

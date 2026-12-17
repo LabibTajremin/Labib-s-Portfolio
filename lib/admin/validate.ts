@@ -47,7 +47,15 @@ export function validateSite(input: unknown): SiteContent {
       enabled: Boolean(l.enabled),
       avatar: url(l.avatar, `${l.name} picture`)
     })),
-    stack: (s.stack ?? []).map((x, i) => ({ area: str(x.area, `Stack ${i + 1} area`, 80), line: str(x.line, `Stack ${i + 1}`, 400) })),
+    skills: (s.skills ?? []).map((c, i) => ({
+      id: str(c.id, `Skill category ${i + 1} id`, 80) || `skills-${i + 1}`,
+      title: str(c.title, `Skill category ${i + 1} title`, 80),
+      note: str(c.note, `Skill category ${i + 1} note`, 160),
+      groups: (c.groups ?? []).map((g, j) => ({
+        name: str(g.name, `Skill group ${j + 1} name`, 80),
+        items: strArr(g.items, `${g.name || "Skill group"} items`)
+      })).filter((g) => g.name || g.items.length)
+    })),
     services: (s.services ?? []).map((x, i) => ({
       id: str(x.id, `Service ${i + 1} id`, 80) || `service-${i + 1}`,
       title: str(x.title, `Service ${i + 1} title`, 120),
@@ -69,6 +77,21 @@ export function validateSite(input: unknown): SiteContent {
       period: str(x.period, "Period", 60),
       grade: str(x.grade, "Grade", 60)
     }))
+  };
+}
+
+function testimonial(t: NonNullable<Project["testimonials"]>[number] | undefined, label: string) {
+  if (!t) return undefined;
+  const quote = str(t.quote, `${label} testimonial`, 1200);
+  if (!quote) return undefined;
+  return {
+    quote,
+    author: str(t.author, "Testimonial name", 120),
+    role: str(t.role, "Testimonial role", 120),
+    company: str(t.company, "Testimonial company", 120),
+    url: url(t.url, `${label} testimonial link`),
+    rating: Math.min(5, Math.max(1, Math.round(Number(t.rating) || 5))),
+    approved: Boolean(t.approved)
   };
 }
 
@@ -110,17 +133,25 @@ export function validateProjects(input: unknown): Project[] {
       previewUrl: opt(str(p.previewUrl, "Preview URL", 200)),
       repoUrl: opt(url(p.repoUrl, `${label} repo URL`)),
       liveUrl: opt(url(p.liveUrl, `${label} live URL`)),
+      liveLinks: (p.liveLinks ?? [])
+        .map((l, j) => ({ label: str(l.label, `${label} live link ${j + 1} name`, 80), url: url(l.url, `${label} live link ${j + 1}`) }))
+        .filter((l) => l.url),
       screenshots: (p.screenshots ?? []).map((s, j) => ({
         src: url(s.src, `${label} image ${j + 1}`) || (() => { throw new Error(`${label}: image ${j + 1} has no file`); })(),
         alt: str(s.alt, "Alt text", 300) || `${p.title} screenshot ${j + 1}`,
         width: Math.max(1, Math.round(Number(s.width) || 1600)),
         height: Math.max(1, Math.round(Number(s.height) || 1000)),
-        device: s.device === "phone" ? "phone" : "browser"
+        device: s.device === "phone" ? "phone" : "browser",
+        ...(s.kind === "video" ? { kind: "video" as const } : {}),
+        ...(s.poster ? { poster: url(s.poster, `${label} image ${j + 1} poster`) } : {})
       })),
       screenshotNote: opt(str(p.screenshotNote, "Screenshot note", 400)),
-      caseStudy: Object.keys(cleanCs).length ? cleanCs : undefined
+      caseStudy: Object.keys(cleanCs).length ? cleanCs : undefined,
+      testimonials: (p.testimonials ?? []).map((t) => testimonial(t, label)).filter((t): t is NonNullable<typeof t> => Boolean(t))
     };
     if (!out.screenshots!.length) delete out.screenshots;
+    if (!out.testimonials!.length) delete out.testimonials;
+    if (!out.liveLinks!.length) delete out.liveLinks;
     (Object.keys(out) as (keyof Project)[]).forEach((k) => out[k] === undefined && delete out[k]);
     return out;
   });

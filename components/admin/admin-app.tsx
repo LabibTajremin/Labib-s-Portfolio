@@ -4,8 +4,9 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { Check, ExternalLink, Loader2, LogOut, RotateCcw, Save } from "lucide-react";
 import { AdminContext, type AdminCtx, compressImage } from "@/components/admin/fields";
+import { readVideo } from "@/components/admin/image-utils";
 import { ProjectsEditor } from "@/components/admin/projects-editor";
-import { ExperienceEditor, ProfileEditor, ServicesEditor, SocialsEditor } from "@/components/admin/site-editors";
+import { ExperienceEditor, ProfileEditor, ServicesEditor, SkillsEditor, SocialsEditor } from "@/components/admin/site-editors";
 import type { Project, SiteContent } from "@/types";
 import { cn } from "@/lib/utils";
 
@@ -15,6 +16,7 @@ type Upload = { path: string; blobSha?: string };
 const TABS = [
   { id: "projects", label: "Projects" },
   { id: "profile", label: "Profile & about" },
+  { id: "skills", label: "Skills" },
   { id: "socials", label: "Social links" },
   { id: "services", label: "Services" },
   { id: "experience", label: "Experience" }
@@ -66,7 +68,7 @@ export function AdminApp() {
       repoRawBase: loaded ? `https://raw.githubusercontent.com/${loaded.repo}/${loaded.branch}` : "",
       imageSrc: (src) => previews.current.get(src) ?? src,
       upload: async (file, folder, maxDim = 2000) => {
-        const c = await compressImage(file, maxDim);
+        const c = file.type.startsWith("video/") ? await readVideo(file) : await compressImage(file, maxDim);
         const res = await fetch("/api/admin/upload", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -112,7 +114,7 @@ export function AdminApp() {
       <div className="grid min-h-screen place-items-center text-muted">
         {error ? (
           <div className="text-center">
-            <p className="text-red-600">{error}</p>
+            <p className="text-danger">{error}</p>
             <button onClick={load} className="mt-4 rounded-full border border-line px-4 py-2 text-sm">
               Try again
             </button>
@@ -210,7 +212,8 @@ export function AdminApp() {
 
           {tab === "projects" && <ProjectsEditor projects={projects} onChange={setProjects as React.Dispatch<React.SetStateAction<Project[]>>} />}
           <div className="mx-auto max-w-4xl">
-            {tab === "profile" && <ProfileEditor site={site} onChange={setSite as React.Dispatch<React.SetStateAction<SiteContent>>} />}
+            {tab === "profile" && <ProfileEditor site={site} publishedPhoto={loaded?.site.profile.photo ?? ""} onChange={setSite as React.Dispatch<React.SetStateAction<SiteContent>>} />}
+            {tab === "skills" && <SkillsEditor site={site} onChange={setSite as React.Dispatch<React.SetStateAction<SiteContent>>} />}
             {tab === "socials" && <SocialsEditor site={site} onChange={setSite as React.Dispatch<React.SetStateAction<SiteContent>>} />}
             {tab === "services" && <ServicesEditor site={site} onChange={setSite as React.Dispatch<React.SetStateAction<SiteContent>>} />}
             {tab === "experience" && <ExperienceEditor site={site} onChange={setSite as React.Dispatch<React.SetStateAction<SiteContent>>} />}
@@ -227,7 +230,7 @@ function Banner({ children, tone }: { children: React.ReactNode; tone?: "error" 
       role={tone === "error" ? "alert" : "status"}
       className={cn(
         "mb-6 rounded-xl border px-4 py-3 text-sm",
-        tone === "error" ? "border-red-300 bg-red-50 text-red-800 dark:border-red-900 dark:bg-red-950 dark:text-red-200" : tone === "ok" ? "border-accent/40 bg-accent/10" : "border-line bg-bg"
+        tone === "error" ? "border-danger/40 bg-danger/10 text-danger" : tone === "ok" ? "border-accent/40 bg-accent/10" : "border-line bg-elevated"
       )}
     >
       {children}

@@ -17,8 +17,16 @@ const config: Config = {
         fg: token("fg"),
         muted: token("muted"),
         line: token("line"),
+        elevated: token("elevated"),
+        "line-strong": token("line-strong"),
+        field: token("field"),
         accent: token("accent"),
-        "on-accent": token("on-accent")
+        "on-accent": token("on-accent"),
+        highlight: token("highlight"),
+        danger: token("danger"),
+        shadow: token("shadow"),
+        scrim: token("scrim"),
+        "on-scrim": token("on-scrim")
       }
     }
   },

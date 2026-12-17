@@ -5,7 +5,7 @@ import { SLUG } from "@/lib/admin/validate";
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
-const TYPES: Record<string, string> = { "image/webp": "webp", "image/png": "png", "image/jpeg": "jpg", "image/gif": "gif" };
+const TYPES: Record<string, string> = { "image/webp": "webp", "image/png": "png", "image/jpeg": "jpg", "image/gif": "gif", "video/mp4": "mp4", "video/webm": "webm" };
 const MAX = 3.5 * 1024 * 1024;
 
 export async function POST(req: Request) {
@@ -19,14 +19,14 @@ export async function POST(req: Request) {
     data?: string;
   };
   const ext = type ? TYPES[type] : undefined;
-  if (!ext || typeof data !== "string") return NextResponse.json({ error: "Use a PNG, JPG, WebP or GIF image" }, { status: 400 });
+  if (!ext || typeof data !== "string") return NextResponse.json({ error: "Use a PNG, JPG, WebP or GIF image, or an MP4 or WebM video" }, { status: 400 });
 
   // folder is "uploads" or "projects/<slug>"
   const m = /^projects\/([a-z0-9-]+)$/.exec(folder ?? "");
   if (folder !== "uploads" && !(m && SLUG.test(m[1]!))) return NextResponse.json({ error: "Bad folder" }, { status: 400 });
 
   const buf = Buffer.from(data, "base64");
-  if (!buf.length || buf.length > MAX) return NextResponse.json({ error: "Image must be under 3.5 MB" }, { status: 413 });
+  if (!buf.length || buf.length > MAX) return NextResponse.json({ error: "Files must be under 3.5 MB (keep videos to a few seconds)" }, { status: 413 });
 
   const base = (name ?? "image")
     .toLowerCase()

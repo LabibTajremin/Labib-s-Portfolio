@@ -1,11 +1,95 @@
 "use client";
 
-import { ArrowDown, ArrowUp, Plus, Trash2 } from "lucide-react";
-import { Area, Card, ImageField, Lines, Tags, Text, Toggle } from "@/components/admin/fields";
+import { useRef, useState } from "react";
+import { ArrowDown, ArrowUp, ImagePlus, Loader2, Plus, Trash2, Undo2 } from "lucide-react";
+import { AdminImg, Area, Card, ImageField, Lines, Tags, Text, Toggle, useAdmin } from "@/components/admin/fields";
+import { cn } from "@/lib/utils";
+import { initials } from "@/lib/initials";
 import type { SiteContent, SocialId } from "@/types";
 import { SocialIcon } from "@/components/site/socials";
 
 type Props = { site: SiteContent; onChange: React.Dispatch<React.SetStateAction<SiteContent>> };
+
+/** The hero card as it appears on the site, for previewing the avatar. */
+function HeroCardPreview({ src, name, title, caption, tone }: { src: string; name: string; title: string; caption: string; tone: "live" | "new" }) {
+  return (
+    <figure className="w-full max-w-[220px]">
+      <figcaption className="mb-2 flex items-center gap-2 text-xs font-medium">
+        <span className={cn("h-2 w-2 rounded-full", tone === "live" ? "bg-accent" : "bg-highlight")} />
+        {caption}
+      </figcaption>
+      <div className="relative aspect-[4/5] overflow-hidden rounded-[1.4rem] border border-line bg-surface">
+        {src ? (
+          <AdminImg src={src} alt={name} className="h-full w-full object-cover object-[50%_25%]" />
+        ) : (
+          <div className="grid h-full place-items-center font-serif text-6xl text-accent">{initials(name)}</div>
+        )}
+        <div className="absolute inset-x-2 bottom-2 rounded-xl border border-line bg-elevated/95 px-3 py-2">
+          <p className="truncate text-xs font-medium">{name}</p>
+          <p className="truncate text-[11px] font-normal text-muted">{title}</p>
+        </div>
+      </div>
+    </figure>
+  );
+}
+
+/** Avatar / profile photo: shows what is live now and, while changing it, the new one side by side. */
+function AvatarField({ value, published, name, title, onChange }: { value: string; published: string; name: string; title: string; onChange: (src: string) => void }) {
+  const { upload } = useAdmin();
+  const ref = useRef<HTMLInputElement>(null);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState("");
+  const changed = value !== published;
+  return (
+    <div className="rounded-xl border border-line p-4">
+      <p className="text-sm font-medium">Avatar (hero card)</p>
+      <p className="mt-0.5 text-xs text-muted">Square or portrait image, at least 1000 px. It is cropped to the card the same way as below.</p>
+      <div className="mt-4 flex flex-wrap items-start gap-5">
+        <HeroCardPreview src={published} name={name} title={title} caption="Live on the site now" tone="live" />
+        {changed && <HeroCardPreview src={value} name={name} title={title} caption="New, not published yet" tone="new" />}
+      </div>
+      <div className="mt-4 flex flex-wrap gap-2">
+        <button type="button" onClick={() => ref.current?.click()} disabled={busy} className="inline-flex items-center gap-1.5 rounded-full bg-fg px-3.5 py-1.5 text-sm text-bg hover:bg-accent">
+          {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <ImagePlus className="h-4 w-4" />}
+          {busy ? "Uploading…" : value ? "Change avatar" : "Upload avatar"}
+        </button>
+        {changed && (
+          <button type="button" onClick={() => onChange(published)} className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-sm hover:border-fg">
+            <Undo2 className="h-4 w-4" /> Keep the current one
+          </button>
+        )}
+        {value && (
+          <button type="button" onClick={() => onChange("")} className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-sm text-muted hover:border-danger hover:text-danger">
+            <Trash2 className="h-4 w-4" /> Remove (show initials)
+          </button>
+        )}
+      </div>
+      {changed && <p className="mt-2 text-xs text-highlight">Click “Save &amp; publish” at the top to put the new avatar live.</p>}
+      {err && <p className="mt-2 text-xs text-danger">{err}</p>}
+      <input
+        ref={ref}
+        type="file"
+        accept="image/png,image/jpeg,image/webp"
+        className="hidden"
+        onChange={async (e) => {
+          const f = e.target.files?.[0];
+          e.target.value = "";
+          if (!f) return;
+          setBusy(true);
+          setErr("");
+          try {
+            const r = await upload(f, "uploads", 1400);
+            onChange(r.src);
+          } catch (x) {
+            setErr((x as Error).message);
+          } finally {
+            setBusy(false);
+          }
+        }}
+      />
+    </div>
+  );
+}
 
 function ListControls({ i, n, onMove, onRemove }: { i: number; n: number; onMove: (to: number) => void; onRemove: () => void }) {
   return (
@@ -16,7 +100,7 @@ function ListControls({ i, n, onMove, onRemove }: { i: number; n: number; onMove
       <button type="button" aria-label="Move down" disabled={i === n - 1} onClick={() => onMove(i + 1)} className="grid h-8 w-8 place-items-center rounded hover:bg-surface disabled:opacity-30">
         <ArrowDown className="h-4 w-4" />
       </button>
-      <button type="button" aria-label="Remove" onClick={onRemove} className="grid h-8 w-8 place-items-center rounded text-red-600 hover:bg-surface">
+      <button type="button" aria-label="Remove" onClick={onRemove} className="grid h-8 w-8 place-items-center rounded text-danger hover:bg-surface">
         <Trash2 className="h-4 w-4" />
       </button>
     </span>
@@ -38,13 +122,19 @@ function AddButton({ onClick, children }: { onClick: () => void; children: React
   );
 }
 
-export function ProfileEditor({ site, onChange }: Props) {
+export function ProfileEditor({ site, onChange, publishedPhoto = "" }: Props & { publishedPhoto?: string }) {
   const p = site.profile;
   const set = (patch: Partial<typeof p>) => onChange({ ...site, profile: { ...p, ...patch } });
   return (
     <div className="space-y-6">
       <Card title="Profile" description="Your name, the hero text and contact details.">
-        <ImageField label="Profile photo" value={p.photo} onChange={(v) => onChange((s) => ({ ...s, profile: { ...s.profile, photo: v } }))} maxDim={900} hint="Shown in the hero. Without a photo your initials are shown." />
+        <AvatarField
+          value={p.photo}
+          published={publishedPhoto}
+          name={p.name}
+          title={`${p.title} \u00b7 ${p.location}`}
+          onChange={(v) => onChange((s) => ({ ...s, profile: { ...s.profile, photo: v } }))}
+        />
         <div className="grid gap-4 md:grid-cols-2">
           <Text label="Name" value={p.name} onChange={(v) => set({ name: v })} />
           <Text label="Title" value={p.title} onChange={(v) => set({ title: v })} />
@@ -61,17 +151,61 @@ export function ProfileEditor({ site, onChange }: Props) {
       <Card title="About" description="Short first-person paragraphs.">
         <Lines label="Paragraphs" value={p.about} onChange={(v) => set({ about: v })} rows={6} hint="One paragraph per line." />
       </Card>
-      <Card title="Stack" description="The list under About." actions={<AddButton onClick={() => onChange({ ...site, stack: [...site.stack, { area: "", line: "" }] })}>Add</AddButton>}>
-        {site.stack.map((s, i) => (
-          <div key={i} className="flex items-end gap-3">
-            <div className="grid flex-1 gap-3 md:grid-cols-[180px_1fr]">
-              <Text label="Area" value={s.area} onChange={(v) => onChange({ ...site, stack: site.stack.map((x, j) => (j === i ? { ...x, area: v } : x)) })} />
-              <Text label="Tools" value={s.line} onChange={(v) => onChange({ ...site, stack: site.stack.map((x, j) => (j === i ? { ...x, line: v } : x)) })} />
-            </div>
-            <ListControls i={i} n={site.stack.length} onMove={(to) => onChange({ ...site, stack: moveItem(site.stack, i, to) })} onRemove={() => onChange({ ...site, stack: site.stack.filter((_, j) => j !== i) })} />
+    </div>
+  );
+}
+
+export function SkillsEditor({ site, onChange }: Props) {
+  type Cat = SiteContent["skills"][number];
+  const skills = site.skills ?? [];
+  const setCat = (i: number, patch: Partial<Cat>) =>
+    onChange((s) => ({ ...s, skills: s.skills.map((c, j) => (j === i ? { ...c, ...patch } : c)) }));
+  return (
+    <div className="space-y-6">
+      <p className="text-sm text-muted">
+        The skills band under the hero. Categories become tabs; each has groups of names. Names only, no versions or levels.
+      </p>
+      {skills.map((c, i) => (
+        <Card
+          key={i}
+          title={c.title || `Category ${i + 1}`}
+          actions={
+            <ListControls
+              i={i}
+              n={skills.length}
+              onMove={(to) => onChange((s) => ({ ...s, skills: moveItem(s.skills, i, to) }))}
+              onRemove={() => onChange((s) => ({ ...s, skills: s.skills.filter((_, j) => j !== i) }))}
+            />
+          }
+        >
+          <div className="grid gap-4 md:grid-cols-2">
+            <Text label="Category" value={c.title} onChange={(v) => setCat(i, { title: v })} />
+            <Text label="Short note" value={c.note} onChange={(v) => setCat(i, { note: v })} hint="e.g. Languages and frameworks" />
           </div>
-        ))}
-      </Card>
+          {c.groups.map((g, gi) => (
+            <div key={gi} className="flex items-end gap-3 border-t border-line pt-4">
+              <div className="grid flex-1 gap-3 md:grid-cols-[200px_1fr]">
+                <Text label="Group" value={g.name} onChange={(v) => setCat(i, { groups: c.groups.map((x, j) => (j === gi ? { ...x, name: v } : x)) })} />
+                <Tags label="Skills" value={g.items} onChange={(v) => setCat(i, { groups: c.groups.map((x, j) => (j === gi ? { ...x, items: v } : x)) })} hint="Comma separated." />
+              </div>
+              <ListControls
+                i={gi}
+                n={c.groups.length}
+                onMove={(to) => setCat(i, { groups: moveItem(c.groups, gi, to) })}
+                onRemove={() => setCat(i, { groups: c.groups.filter((_, j) => j !== gi) })}
+              />
+            </div>
+          ))}
+          <AddButton onClick={() => setCat(i, { groups: [...c.groups, { name: "", items: [] }] })}>Add group</AddButton>
+        </Card>
+      ))}
+      <AddButton
+        onClick={() =>
+          onChange((s) => ({ ...s, skills: [...(s.skills ?? []), { id: `skills-${Date.now().toString(36)}`, title: "", note: "", groups: [{ name: "", items: [] }] }] }))
+        }
+      >
+        Add category
+      </AddButton>
     </div>
   );
 }
@@ -89,7 +223,7 @@ export function SocialsEditor({ site, onChange }: Props) {
       actions={
         missing.length > 0 && (
           <select
-            className="rounded-full border border-line bg-bg px-3 py-1.5 text-sm"
+            className="rounded-full border border-field bg-elevated px-3 py-1.5 text-sm"
             value=""
             onChange={(e) => {
               const id = e.target.value as SocialId;
@@ -114,7 +248,7 @@ export function SocialsEditor({ site, onChange }: Props) {
             <div className="flex items-center gap-2">
               <SocialIcon id={s.id} className="h-5 w-5" />
               <span className="font-medium">{s.name}</span>
-              {s.enabled && !s.url && <span className="text-xs text-red-600">On, but no URL — hidden</span>}
+              {s.enabled && !s.url && <span className="text-xs text-danger">On, but no URL — hidden</span>}
             </div>
             <div className="flex items-center gap-3">
               <Toggle label={s.enabled ? "Shown" : "Hidden"} checked={s.enabled} onChange={(v) => set(i, { enabled: v })} />

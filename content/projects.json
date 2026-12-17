@@ -1,15 +1,135 @@
 [
   {
+    "id": "root-logic-commerce",
+    "title": "Root Logic Commerce",
+    "summary": "A complete online store for growing shops: fast mobile storefront, Cash on Delivery and bKash/Nagad, courier booking, and a Bangla-ready admin that runs the business from a phone. Live at attaraloy.com.",
+    "kind": "E-commerce platform",
+    "year": "2026",
+    "role": "Product owner and full-stack engineer",
+    "stack": [
+      "Next.js",
+      "TypeScript",
+      "PostgreSQL",
+      "Drizzle",
+      "Playwright"
+    ],
+    "context": "client",
+    "featured": true,
+    "previewUrl": "shop.rootlogic.example",
+    "repoUrl": "https://github.com/LabibTajremin/Root-Logic-Commerce",
+    "caseStudy": {
+      "problem": "Most small shops in Bangladesh sell through Facebook posts and phone calls. Orders get lost in chat, fake orders waste courier money, and nobody knows the real profit after returns. They need a proper store that speaks their customers’ language and an admin simple enough to run from a phone.",
+      "builtTitle": "Everything a shop needs, in one system.",
+      "built": [
+        "A fast, installable storefront with five themes, a drag-and-drop home page, typo-tolerant search, variants, reviews, combos, flash sales and landing pages.",
+        "Checkout built for local buyers: delivery zones by district, coupons, gift cards and reward points, Cash on Delivery, and bKash, Nagad or SSLCommerz in full or as an advance.",
+        "A mobile-first admin in English and Bangla for orders, returns, counter sales, stock, suppliers, expenses, staff and reports.",
+        "One-click courier booking with Steadfast, Pathao and RedX, and automatic tracking updates.",
+        "Order guard and a profit calculator: limits on duplicate orders, courier success-rate rules and a blocklist, plus true margin per order after delivery and returns.",
+        "An optional AI shop assistant that answers questions and takes orders in chat. It never changes anything without a yes from the owner."
+      ],
+      "statusTitle": "Live, and growing with its clients.",
+      "status": "Running for attaraloy.com, where the platform has gained many new features since launch, with more on the roadmap. Built test-first: 100% merged test coverage across unit, integration and browser tests, zero accessibility violations in end-to-end runs, and a Lighthouse mobile score above 95."
+    },
+    "liveUrl": "https://www.attaraloy.com",
+    "screenshots": [
+      {
+        "src": "/projects/root-logic-commerce/01-d0.webp",
+        "alt": "Storefront home: hero banner, flash-sale countdown and bilingual EN/বাংলা switch",
+        "width": 1440,
+        "height": 900,
+        "device": "browser"
+      },
+      {
+        "src": "/projects/root-logic-commerce/storefront-clip.mp4",
+        "alt": "Storefront in motion: hero slider, flash sale and product grid",
+        "width": 1280,
+        "height": 800,
+        "device": "browser",
+        "kind": "video",
+        "poster": "/projects/root-logic-commerce/storefront-clip.webp"
+      },
+      {
+        "src": "/projects/root-logic-commerce/02-a0.webp",
+        "alt": "Admin dashboard: orders to confirm, courier cost, visitors, conversion and profit",
+        "width": 1440,
+        "height": 900,
+        "device": "browser"
+      },
+      {
+        "src": "/projects/root-logic-commerce/03-d2.webp",
+        "alt": "Product page: size variants, Cash on Delivery, WhatsApp ordering and sharing",
+        "width": 1440,
+        "height": 900,
+        "device": "browser"
+      },
+      {
+        "src": "/projects/root-logic-commerce/04-a2.webp",
+        "alt": "Admin products list with stock levels, status and prices",
+        "width": 1440,
+        "height": 900,
+        "device": "browser"
+      },
+      {
+        "src": "/projects/root-logic-commerce/05-d1.webp",
+        "alt": "Category page with filters, sorting and sale badges",
+        "width": 1440,
+        "height": 900,
+        "device": "browser"
+      },
+      {
+        "src": "/projects/root-logic-commerce/06-a3.webp",
+        "alt": "Profit calculator: costs, courier returns and margin per order",
+        "width": 1440,
+        "height": 900,
+        "device": "browser"
+      },
+      {
+        "src": "/projects/root-logic-commerce/07-a6.webp",
+        "alt": "Order guard: duplicate-order limits, courier success-rate rules and blocklist",
+        "width": 1440,
+        "height": 900,
+        "device": "browser"
+      },
+      {
+        "src": "/projects/root-logic-commerce/08-m0.webp",
+        "alt": "Mobile storefront",
+        "width": 390,
+        "height": 844,
+        "device": "phone"
+      }
+    ],
+    "screenshotNote": "Screens from the demo store, with sample products and orders.",
+    "testimonials": [
+      {
+        "quote": "We run our whole shop on Root Logic Commerce, from the storefront to orders, couriers and stock in the admin panel, and we are very happy with it. Since we started, many new features have been added, and every update makes daily work easier. We are excited for what comes next.",
+        "author": "",
+        "role": "",
+        "company": "Attaraloy",
+        "url": "https://www.attaraloy.com",
+        "rating": 4,
+        "approved": true
+      }
+    ],
+    "liveLinks": [
+      {
+        "label": "Attaraloy",
+        "url": "https://www.attaraloy.com"
+      }
+    ]
+  },
+  {
     "id": "pao",
     "title": "PAO",
-    "summary": "Home-services marketplace for Bangladesh. One .NET 10 API, three Flutter apps (customer, provider, admin), PostGIS nearby search.",
+    "summary": "An on-demand home-services marketplace: customers book verified electricians, plumbers and AC technicians nearby at fixed prices. Customer, provider and admin apps on one secure API.",
     "kind": "Marketplace",
     "year": "2026",
     "role": "Sole engineer — API, apps, infrastructure",
     "stack": [
-      ".NET 10",
+      ".NET",
       "Flutter",
-      "PostgreSQL + PostGIS",
+      "PostgreSQL",
+      "PostGIS",
       "Redis"
     ],
     "context": "client",
@@ -50,6 +170,27 @@
         "width": 393,
         "height": 852,
         "device": "phone"
+      },
+      {
+        "src": "/projects/pao/admin-bookings.webp",
+        "alt": "PAO Admin bookings: every booking with status, provider and price",
+        "width": 1280,
+        "height": 800,
+        "device": "browser"
+      },
+      {
+        "src": "/projects/pao/admin-verification.webp",
+        "alt": "PAO Admin provider verification queue",
+        "width": 1280,
+        "height": 800,
+        "device": "browser"
+      },
+      {
+        "src": "/projects/pao/partner-earnings.webp",
+        "alt": "PAO Partner app: earnings summary",
+        "width": 393,
+        "height": 852,
+        "device": "phone"
       }
     ],
     "screenshotNote": "Real screens from the apps’ automated UI tests. Names, amounts and counts are sample test data.",
@@ -57,7 +198,7 @@
       "problem": "Booking an electrician, plumber or AC technician in Dhaka still runs on phone numbers and word of mouth. Prices are agreed at the door, there is no record of who came, and good providers have no steady way to find work nearby. PAO sets fixed, platform-set prices, verifies every provider, and only shows customers the providers close to them. The provider starts the job with the customer’s 4-digit code and is paid in cash.",
       "builtTitle": "One API, three apps.",
       "built": [
-        "A .NET 10 (C#) modular monolith with twelve modules — identity, customer, provider, verification, catalog, booking, rating, notification, media, admin, audit and billing. Each owns one Postgres schema and talks to the others only through a shared service and outbox events.",
+        "A .NET (C#) modular monolith with twelve modules — identity, customer, provider, verification, catalog, booking, rating, notification, media, admin, audit and billing. Each owns one Postgres schema and talks to the others only through a shared service and outbox events.",
         "PAO for customers and PAO Partner for providers, both in Flutter for Android and iOS, and PAO Admin for operations staff in Flutter Web.",
         "An OpenAPI 3.1 contract that drives request validation, per-endpoint permissions and the generated Dart client used by all three apps.",
         "Every main screen in English and Bangla, light and dark. Screen-tour tests render all four looks and fail on any overflow or clipped text.",
@@ -80,7 +221,7 @@
           }
         ],
         "core": {
-          "name": ".NET 10 API + worker",
+          "name": ".NET API + worker",
           "note": "12 modules · outbox events"
         },
         "data": [
@@ -109,98 +250,175 @@
     }
   },
   {
-    "id": "root-logic-commerce",
-    "title": "Root Logic Commerce",
-    "summary": "Online shop platform for small businesses. Many shops from one codebase, mobile-first admin in English and Bangla, local payments and couriers.",
-    "kind": "E-commerce platform",
+    "id": "studio-profile",
+    "title": "Studio Profile",
+    "summary": "A website platform for architecture and interior design studios: a portfolio that puts the work first, and an admin panel where the studio publishes projects, photos and text on its own. Live for Maapkathi and Bhumimatra.",
+    "kind": "Studio website platform",
     "year": "2026",
-    "role": "Full-stack engineer",
-    "stack": [
-      "Next.js",
-      "TypeScript",
-      "PostgreSQL",
-      "Drizzle",
-      "Playwright"
-    ],
-    "context": "client",
-    "featured": true,
-    "previewUrl": "shop.rootlogic.example",
-    "repoUrl": "https://github.com/LabibTajremin/Root-Logic-Commerce",
-    "caseStudy": {
-      "problem": "Small shops in Bangladesh sell mostly through Facebook pages and phone calls. They need a real store with cash on delivery, local payment methods and courier booking, and an admin they can run from a phone — in Bangla.",
-      "builtTitle": "One codebase, one store per domain.",
-      "built": [
-        "A storefront with 5 themes, a home-page builder, typo-tolerant search, variants, reviews, combos, flash sales, landing pages and an installable app (PWA).",
-        "Checkout with district-based delivery zones, coupons, gift cards and reward points; online payment through bKash, Nagad and SSLCommerz, in full or as an advance with the rest on delivery.",
-        "A mobile-first admin in English and Bangla: orders, returns, counter sales, couriers (Steadfast, Pathao, RedX) with tracking sync, stock, suppliers, expenses, reports and staff.",
-        "An optional AI shop assistant that answers and takes orders in chat. Every change it suggests is shown for a yes before it happens."
-      ],
-      "statusTitle": "Built test-first.",
-      "status": "100% merged test coverage across unit, integration, browser and server tests; zero console errors and zero axe violations in end-to-end tests; Lighthouse 95+ on mobile."
-    }
-  },
-  {
-    "id": "maapkathi",
-    "title": "Maapkathi",
-    "summary": "Portfolio platform for architecture and interior studios. Studios edit projects, theme and SEO themselves. SaaS or self-hosted licence.",
-    "kind": "White-label SaaS",
-    "year": "2026",
-    "role": "Full-stack engineer",
-    "stack": [
-      "Next.js 15",
-      "Drizzle",
-      "PostgreSQL",
-      "Auth.js"
-    ],
-    "context": "client",
-    "featured": true,
-    "previewUrl": "maapkathi.vercel.app",
-    "repoUrl": "https://github.com/LabibTajremin/Root_logic_Arciteture_studio_profile",
-    "liveUrl": "https://maapkathi.vercel.app",
-    "caseStudy": {
-      "problem": "Design studios want a site that shows their projects beautifully, but they also want to change it themselves without calling a developer — and some want to own the copy outright on their own hosting.",
-      "builtTitle": "One codebase, two ways to sell it.",
-      "built": [
-        "SaaS mode: many studios, each on a subdomain or custom domain. Self-hosted mode: a single-studio copy on the client’s own hosting, with an offline-tolerant Ed25519 licence key.",
-        "An admin panel for projects, media, branding, theme, motion, SEO, contact details and navigation, with an approvals queue and audit log.",
-        "Six pluggable storage adapters (S3, R2, Supabase, Google Drive, Bunny, local) behind one contract test suite.",
-        "Clean architecture with an enforced layer rule; 88 unit, 18 integration and 8 end-to-end tests green in CI."
-      ]
-    }
-  },
-  {
-    "id": "maapkathi-wordpress",
-    "title": "Maapkathi on WordPress",
-    "summary": "A feature-complete WordPress rebuild of the Maapkathi studio app, as one custom plugin and one theme for shared hosting.",
-    "kind": "WordPress rebuild",
-    "year": "2026",
-    "role": "Full-stack",
+    "role": "Product owner and full-stack engineer",
     "stack": [
       "WordPress",
       "PHP",
-      "MariaDB",
-      "PHPUnit",
+      "Custom plugin",
+      "Next.js",
+      "PostgreSQL",
       "Playwright"
     ],
     "context": "client",
-    "featured": false,
+    "featured": true,
     "repoUrl": "https://github.com/LabibTajremin/Studio_profile_Wordpress",
+    "liveUrl": "https://maapkathi.com",
+    "screenshots": [
+      {
+        "src": "/projects/studio-profile/maapkathi-01-maapkathi_com.webp",
+        "alt": "Maapkathi: home page with full-screen project slider",
+        "width": 1440,
+        "height": 900,
+        "device": "browser"
+      },
+      {
+        "src": "/projects/studio-profile/maapkathi-clip.mp4",
+        "alt": "Maapkathi: scrolling a project page",
+        "width": 1280,
+        "height": 800,
+        "device": "browser",
+        "kind": "video",
+        "poster": "/projects/studio-profile/maapkathi-clip.webp"
+      },
+      {
+        "src": "/projects/studio-profile/bhumimatra-01-home.webp",
+        "alt": "Bhumimatra: home page: “Spaces, considered.” over a full-screen interior",
+        "width": 1440,
+        "height": 900,
+        "device": "browser"
+      },
+      {
+        "src": "/projects/studio-profile/maapkathi-02-d1.webp",
+        "alt": "Maapkathi: Work index: residential, commercial and hospitality projects",
+        "width": 1440,
+        "height": 900,
+        "device": "browser"
+      },
+      {
+        "src": "/projects/studio-profile/bhumimatra-clip.mp4",
+        "alt": "Bhumimatra: scrolling a project page",
+        "width": 1280,
+        "height": 800,
+        "device": "browser",
+        "kind": "video",
+        "poster": "/projects/studio-profile/bhumimatra-clip.webp"
+      },
+      {
+        "src": "/projects/studio-profile/bhumimatra-03-atelier-loft.webp",
+        "alt": "Bhumimatra: Project page: Atelier Loft, with category, client, location, area and year",
+        "width": 1440,
+        "height": 900,
+        "device": "browser"
+      },
+      {
+        "src": "/projects/studio-profile/maapkathi-03-d2.webp",
+        "alt": "Maapkathi: Project page: Riverside Residence with project facts",
+        "width": 1440,
+        "height": 900,
+        "device": "browser"
+      },
+      {
+        "src": "/projects/studio-profile/bhumimatra-02-work.webp",
+        "alt": "Bhumimatra: Work index with project cards: Riverside Residence, Atelier Loft, Gulshan Townhouse",
+        "width": 1440,
+        "height": 900,
+        "device": "browser"
+      },
+      {
+        "src": "/projects/studio-profile/maapkathi-06-m1.webp",
+        "alt": "Maapkathi: Mobile work index",
+        "width": 390,
+        "height": 844,
+        "device": "phone"
+      },
+      {
+        "src": "/projects/studio-profile/bhumimatra-04-mobile-work.webp",
+        "alt": "Bhumimatra: Mobile work index",
+        "width": 390,
+        "height": 763,
+        "device": "phone"
+      },
+      {
+        "src": "/projects/studio-profile/maapkathi-04-d3.webp",
+        "alt": "Maapkathi: Services: interior design and architecture",
+        "width": 1440,
+        "height": 900,
+        "device": "browser"
+      },
+      {
+        "src": "/projects/studio-profile/maapkathi-05-d4.webp",
+        "alt": "Maapkathi: About the studio: vision and mission",
+        "width": 1440,
+        "height": 900,
+        "device": "browser"
+      },
+      {
+        "src": "/projects/studio-profile/bhumimatra-05-mobile-project.webp",
+        "alt": "Bhumimatra: Mobile project page",
+        "width": 390,
+        "height": 763,
+        "device": "phone"
+      }
+    ],
+    "screenshotNote": "Screens from the live client sites, maapkathi.com and bhumimatra.com.",
+    "testimonials": [
+      {
+        "quote": "Our website finally feels like our studio: the work comes first, and it looks great on a phone. With the admin panel we add new projects, photos and text ourselves, without calling a developer. Labib was clear about timelines and easy to work with from the first draft to launch.",
+        "author": "",
+        "role": "",
+        "company": "Maapkathi",
+        "url": "https://maapkathi.com",
+        "rating": 5,
+        "approved": true
+      },
+      {
+        "quote": "We wanted a website that feels as considered as our interiors, and Studio Profile delivered it quickly. Our team manages every project page from the admin panel, and the site was set up on our own hosting. Communication was clear throughout.",
+        "author": "",
+        "role": "",
+        "company": "Bhumimatra",
+        "url": "https://bhumimatra.com",
+        "rating": 4,
+        "approved": true
+      }
+    ],
     "caseStudy": {
-      "problem": "The client wanted the same studio site on cheap shared hosting, which cannot run a Node app.",
-      "builtTitle": "Plugin for data, theme for looks.",
+      "problem": "An architecture studio is judged on its portfolio. Studios need a site that shows each project like a magazine spread, loads fast on a phone, and lets the team publish new work themselves, on affordable hosting they already pay for.",
+      "builtTitle": "A product, not a one-off site.",
       "built": [
-        "All data, roles, storage and REST endpoints live in one custom plugin.",
-        "The theme is presentation only and never writes to the database.",
-        "PHPStan, PHPUnit and Playwright tests, with deployment notes for Hostinger."
+        "A full-screen project slider, a filterable work index and project pages with the facts clients ask about: category, location, area and year.",
+        "An admin panel for projects, media, branding, theme, SEO, contact details, team and navigation, so the studio never needs a developer for content.",
+        "A custom WordPress plugin that owns all data, roles, media and REST endpoints, and a theme that only handles presentation.",
+        "Light and dark modes, an app-style bottom bar on phones, and SEO set up from day one.",
+        "A multi-tenant Next.js SaaS edition of the same product, with custom domains and an offline-checked licence for self-hosting."
       ],
-      "statusTitle": "In progress.",
-      "status": "Being built and verified against a live WordPress + MariaDB environment."
-    }
+      "decisions": [
+        "WordPress for the client edition: studios already pay for shared hosting, and a familiar admin keeps the cost of ownership low.",
+        "Plugin for data, theme for looks. The theme never writes to the database, so a redesign can never break the content.",
+        "Built once as a product: a new studio launches with its own brand, projects and team in days, not months."
+      ],
+      "statusTitle": "Live for two studios.",
+      "status": "Running at maapkathi.com and bhumimatra.com on Hostinger, with automated PHPUnit and Playwright tests behind every change."
+    },
+    "liveLinks": [
+      {
+        "label": "Maapkathi",
+        "url": "https://maapkathi.com"
+      },
+      {
+        "label": "Bhumimatra",
+        "url": "https://bhumimatra.com"
+      }
+    ]
   },
   {
     "id": "academic-lab-platform",
     "title": "Research Lab Platform",
-    "summary": "Multi-tenant websites for university labs, data isolated with Postgres row-level security.",
+    "summary": "Professional websites for university research labs, from one secure multi-tenant platform. Every lab’s data is isolated in the database, and members update research, people and publications themselves.",
     "kind": "Multi-tenant SaaS",
     "year": "2026",
     "role": "Full-stack engineer",
@@ -223,44 +441,95 @@
         "Every lab runs its own deployment of the same Next.js codebase; every row in the shared Postgres database is scoped by tenant.",
         "Tenant resolved from the deployment’s TENANT_ID, with Postgres row-level security as a second line of defence.",
         "Clean architecture: the domain layer has zero framework imports; every route calls a use case, never the database directly.",
-        "A simple admin panel with Admin and Editor roles and a review workflow."
+        "A simple admin with Admin and Editor roles, a review workflow, branding and SEO settings, and searchable publications."
       ]
-    }
+    },
+    "screenshots": [
+      {
+        "src": "/projects/academic-lab-platform/01-d0.webp",
+        "alt": "Lab website home page (demo tenant)",
+        "width": 1440,
+        "height": 900,
+        "device": "browser"
+      },
+      {
+        "src": "/projects/academic-lab-platform/02-a0.webp",
+        "alt": "Lab admin dashboard with content counts and quick actions",
+        "width": 1440,
+        "height": 900,
+        "device": "browser"
+      },
+      {
+        "src": "/projects/academic-lab-platform/03-d3.webp",
+        "alt": "Publications page with search, year filter and sorting",
+        "width": 1440,
+        "height": 900,
+        "device": "browser"
+      },
+      {
+        "src": "/projects/academic-lab-platform/04-a4.webp",
+        "alt": "Admin: add a news item, with image upload and homepage option",
+        "width": 1440,
+        "height": 900,
+        "device": "browser"
+      },
+      {
+        "src": "/projects/academic-lab-platform/05-a5.webp",
+        "alt": "Admin settings: review mode, branding and SEO",
+        "width": 1440,
+        "height": 900,
+        "device": "browser"
+      },
+      {
+        "src": "/projects/academic-lab-platform/06-a1.webp",
+        "alt": "Admin publications list with publish status",
+        "width": 1440,
+        "height": 900,
+        "device": "browser"
+      },
+      {
+        "src": "/projects/academic-lab-platform/07-m0.webp",
+        "alt": "Mobile lab home page",
+        "width": 390,
+        "height": 844,
+        "device": "phone"
+      }
+    ],
+    "screenshotNote": "Screens from a demo lab with sample content."
   },
   {
-    "id": "pc-builder",
-    "title": "PC Builder",
-    "summary": "Compare PC part prices across vendors and build a custom rig step by step, with compatibility checks.",
-    "kind": "Comparison platform",
+    "id": "ecommerce-saas",
+    "title": "Multi-tenant E-commerce SaaS",
+    "summary": "Launch many independent online shops from one deployment, each on its own subdomain, with Stripe payments and shop data isolated by Postgres row-level security.",
+    "kind": "Multi-tenant SaaS",
     "year": "2026",
-    "role": "Full-stack",
+    "role": "Full-stack engineer",
     "stack": [
+      "FastAPI",
       "Next.js",
-      "Express",
-      "Prisma",
-      "PostgreSQL",
+      "PostgreSQL RLS",
       "Redis",
-      "Docker"
+      "Stripe"
     ],
     "context": "own",
     "featured": false,
-    "repoUrl": "https://github.com/LabibTajremin/PC-Parts-Comparison---Builder-Platform",
-    "liveUrl": "https://pc-parts-comparison-builder-platfor.vercel.app",
+    "previewUrl": "shop-alpha.myshop.example",
+    "repoUrl": "https://github.com/LabibTajremin/E_Commerce",
+    "liveUrl": "https://e-commerce-dusky-zeta-42.vercel.app",
     "caseStudy": {
-      "problem": "Building a PC means checking prices on several shop sites and working out by hand which parts fit together.",
-      "builtTitle": "One catalogue, many vendors.",
+      "problem": "Running many shops from one deployment is cheap, but only if one shop can never see another shop’s customers or orders.",
+      "builtTitle": "Isolation in the database, not just the code.",
       "built": [
-        "A Next.js storefront with product listing, detail and side-by-side price comparison.",
-        "A step-by-step builder that checks socket, power and size compatibility as you pick parts.",
-        "An Express + Prisma API with Redis caching for price data and scheduled refresh jobs.",
-        "A monorepo with shared types between the web app and the API, run with Docker Compose."
+        "A FastAPI backend in clean architecture, plus two Next.js apps: an admin dashboard for shop owners and one storefront for every tenant.",
+        "Tenant onboarding, theme and branding, a product catalog with full-text search, a public storefront API, cart, checkout and Stripe payments.",
+        "Plan-tier limits and a superadmin console. Custom domains were scoped as a stretch goal and left out on purpose."
       ]
     }
   },
   {
     "id": "decentralized-delivery",
     "title": "Decentralized Delivery",
-    "summary": "Food, grocery and pharmacy delivery with radius-scoped discovery. Go API with 14 modules, three Flutter apps.",
+    "summary": "Food, grocery and pharmacy delivery where customers only see shops that can actually reach them. Customer, merchant and rider apps on one Go API, built to work offline.",
     "kind": "Delivery marketplace",
     "year": "2026",
     "role": "Full-stack engineer",
@@ -288,9 +557,90 @@
     }
   },
   {
+    "id": "hr-solution",
+    "title": "HR and Payroll Platform",
+    "summary": "Leave, attendance, employee records, salary and tax for several client companies, each company’s data kept separate. Built as part of a company team.",
+    "kind": "Enterprise SaaS",
+    "year": "2023",
+    "role": "Developer",
+    "stack": [
+      ".NET",
+      "React",
+      "C#"
+    ],
+    "context": "company",
+    "featured": false,
+    "previewUrl": "hr.example.com",
+    "caseStudy": {
+      "problem": "One HR system had to serve several client companies with their own users, while keeping each company’s employee and salary data separate.",
+      "builtTitle": "Multi-client HR in .NET and React.",
+      "built": [
+        "Leave management, attendance tracking, employee records, salary administration and tax management.",
+        "Data isolation per client company, with role-based access for admins and employees."
+      ]
+    }
+  },
+  {
+    "id": "pc-builder",
+    "title": "PC Builder",
+    "summary": "Compare PC part prices across shops and build a custom rig step by step, with automatic compatibility checks.",
+    "kind": "Comparison platform",
+    "year": "2026",
+    "role": "Full-stack",
+    "stack": [
+      "Next.js",
+      "Express",
+      "Prisma",
+      "PostgreSQL",
+      "Redis",
+      "Docker"
+    ],
+    "context": "own",
+    "featured": false,
+    "repoUrl": "https://github.com/LabibTajremin/PC-Parts-Comparison---Builder-Platform",
+    "liveUrl": "https://pc-parts-comparison-builder-platfor.vercel.app",
+    "caseStudy": {
+      "problem": "Building a PC means checking prices on several shop sites and working out by hand which parts fit together.",
+      "builtTitle": "One catalogue, many vendors.",
+      "built": [
+        "A Next.js storefront with product listing, detail and side-by-side price comparison.",
+        "A step-by-step builder that checks socket, power and size compatibility as you pick parts.",
+        "An Express + Prisma API with Redis caching for price data and scheduled refresh jobs.",
+        "A monorepo with shared types between the web app and the API, run with Docker Compose."
+      ]
+    }
+  },
+  {
+    "id": "swiftdrop",
+    "title": "Swiftdrop",
+    "summary": "A last-mile delivery tracking API. Every parcel status change goes through one state machine and an append-only event log, so the history is always trustworthy.",
+    "kind": "Backend API",
+    "year": "2026",
+    "role": "Backend",
+    "stack": [
+      "NestJS",
+      "Fastify",
+      "Drizzle ORM",
+      "PostgreSQL",
+      "Zod"
+    ],
+    "context": "own",
+    "featured": false,
+    "repoUrl": "https://github.com/LabibTajremin/Swiftdrop",
+    "caseStudy": {
+      "problem": "Dispatch dashboards and driver apps need one trustworthy answer to “where is this parcel, and what happened to it?”",
+      "builtTitle": "The event log is the truth.",
+      "built": [
+        "Parcel lifecycle: registration, agent assignment, pickup, delivery and failure recovery.",
+        "All status changes pass through one validated state machine, whichever endpoint triggers them.",
+        "Reporting endpoints, API-key auth, and a Postman collection for integrators."
+      ]
+    }
+  },
+  {
     "id": "agrismart",
     "title": "AgriSmart",
-    "summary": "A farmer app with a Go API and a Flutter client, built in phases behind a 100% test coverage gate.",
+    "summary": "A farmer-facing app with a Go API and a Flutter client, built in phases behind a 100% test coverage gate.",
     "kind": "Agritech app",
     "year": "2026",
     "role": "Full-stack",
@@ -313,62 +663,9 @@
     }
   },
   {
-    "id": "ecommerce-saas",
-    "title": "Multi-tenant E-commerce SaaS",
-    "summary": "Many independent storefronts from one deployment, each on its own subdomain, isolated with Postgres row-level security.",
-    "kind": "Multi-tenant SaaS",
-    "year": "2026",
-    "role": "Full-stack engineer",
-    "stack": [
-      "FastAPI",
-      "Next.js",
-      "PostgreSQL RLS",
-      "Redis",
-      "Stripe"
-    ],
-    "context": "own",
-    "featured": false,
-    "previewUrl": "shop-alpha.myshop.example",
-    "repoUrl": "https://github.com/LabibTajremin/E_Commerce",
-    "liveUrl": "https://e-commerce-dusky-zeta-42.vercel.app",
-    "caseStudy": {
-      "problem": "Running many shops from one deployment is cheap, but only if one shop can never see another shop’s customers or orders.",
-      "builtTitle": "Isolation in the database, not just the code.",
-      "built": [
-        "A FastAPI backend in clean architecture, plus two Next.js apps: an admin dashboard for shop owners and one storefront for every tenant.",
-        "Tenant onboarding, theme and branding, a product catalog with full-text search, a public storefront API, cart, checkout and Stripe payments.",
-        "Plan-tier limits and a superadmin console. Custom domains were scoped as a stretch goal and left out on purpose."
-      ]
-    }
-  },
-  {
-    "id": "hr-solution",
-    "title": "HR Solution Platform",
-    "summary": "Leave, attendance, employees, salary and tax for several client companies, each with its data kept apart. Built at a company.",
-    "kind": "Enterprise SaaS",
-    "year": "2023",
-    "role": "Developer",
-    "stack": [
-      ".NET 7",
-      "React",
-      "C#"
-    ],
-    "context": "company",
-    "featured": false,
-    "previewUrl": "hr.example.com",
-    "caseStudy": {
-      "problem": "One HR system had to serve several client companies with their own users, while keeping each company’s employee and salary data separate.",
-      "builtTitle": "Multi-client HR in .NET and React.",
-      "built": [
-        "Leave management, attendance tracking, employee records, salary administration and tax management.",
-        "Data isolation per client company, with role-based access for admins and employees."
-      ]
-    }
-  },
-  {
     "id": "ai-automation",
-    "title": "AI automation tools",
-    "summary": "FAQ chatbot, invoice extractor, review summariser and transcript-to-follow-up — small tools that remove repetitive work.",
+    "title": "AI Automation Tools",
+    "summary": "An FAQ chatbot, an invoice extractor, a review summariser and a call-to-follow-up writer: small AI tools that remove hours of repetitive work.",
     "kind": "AI tools",
     "year": "2026",
     "role": "Developer",
@@ -394,36 +691,9 @@
     }
   },
   {
-    "id": "swiftdrop",
-    "title": "Swiftdrop",
-    "summary": "Last-mile delivery tracking API. Every status change goes through one state machine and is written to an immutable event log.",
-    "kind": "Backend API",
-    "year": "2026",
-    "role": "Backend",
-    "stack": [
-      "NestJS",
-      "Fastify",
-      "Drizzle ORM",
-      "PostgreSQL",
-      "Zod"
-    ],
-    "context": "own",
-    "featured": false,
-    "repoUrl": "https://github.com/LabibTajremin/Swiftdrop",
-    "caseStudy": {
-      "problem": "Dispatch dashboards and driver apps need one trustworthy answer to “where is this parcel, and what happened to it?”",
-      "builtTitle": "The event log is the truth.",
-      "built": [
-        "Parcel lifecycle: registration, agent assignment, pickup, delivery and failure recovery.",
-        "All status changes pass through one validated state machine, whichever endpoint triggers them.",
-        "Reporting endpoints, API-key auth, and a Postman collection for integrators."
-      ]
-    }
-  },
-  {
     "id": "home-car-wash",
     "title": "Home Car Wash",
-    "summary": "Bilingual (English + Bangla) design system and 24 screens for an on-demand car wash app in Dhaka.",
+    "summary": "A bilingual (English and Bangla) design system and 24 screens for an on-demand car wash app in Dhaka.",
     "kind": "App UI design",
     "year": "2026",
     "role": "Product design",
@@ -446,7 +716,7 @@
   {
     "id": "momentum-productivity",
     "title": "Momentum",
-    "summary": "Habit tracker and productivity dashboard.",
+    "summary": "A habit tracker and productivity dashboard: plan the week, track streaks and see progress at a glance.",
     "kind": "Web app",
     "year": "2026",
     "role": "Full-stack",
@@ -463,7 +733,7 @@
   {
     "id": "khoroch-expense-tracker",
     "title": "Khoroch",
-    "summary": "Log expenses by voice or text, in Bangla or English. Parses amount and category offline, then tracks spending against budgets.",
+    "summary": "Log expenses by voice or text, in Bangla or English. Amount and category are parsed offline, and spending is tracked against budgets.",
     "kind": "PWA",
     "year": "2026",
     "role": "Full-stack",
@@ -480,7 +750,7 @@
   {
     "id": "study-abroad-hub",
     "title": "Study Abroad Hub",
-    "summary": "Compare universities for studying abroad.",
+    "summary": "Compare universities for studying abroad by country, cost and programme.",
     "kind": "Website",
     "year": "2024",
     "role": "Frontend",
@@ -494,9 +764,53 @@
     "liveUrl": "https://labibtajremin.github.io/Study-Abroad-University-Hub/"
   },
   {
+    "id": "data-sync",
+    "title": "Multi-tenant Data Sync",
+    "summary": "Per-tenant databases kept in sync with third-party sources on a schedule and on demand. Built at VivaSoft.",
+    "kind": "Company work",
+    "year": "2024",
+    "role": "Developer, system design",
+    "stack": [
+      ".NET",
+      "SQL Server",
+      "Angular"
+    ],
+    "context": "company",
+    "featured": false
+  },
+  {
+    "id": "document-portal",
+    "title": "Document Sharing Portal",
+    "summary": "Role-based document sharing across client organisations, with Okta single sign-on. Built at ReliSource.",
+    "kind": "Company work",
+    "year": "2023",
+    "role": "Developer",
+    "stack": [
+      "ASP.NET Core",
+      "Angular",
+      "Okta"
+    ],
+    "context": "company",
+    "featured": false
+  },
+  {
+    "id": "lease-management",
+    "title": "Lease Management",
+    "summary": "Lease origination from application to pricing, built in OutSystems at ReliSource.",
+    "kind": "Company work",
+    "year": "2022",
+    "role": "Developer",
+    "stack": [
+      "OutSystems",
+      "SQL Server"
+    ],
+    "context": "company",
+    "featured": false
+  },
+  {
     "id": "structural-design",
-    "title": "Civil measurement calculator",
-    "summary": "Structural measurement calculations with Excel export.",
+    "title": "Civil Measurement Calculator",
+    "summary": "Structural measurement calculations for civil engineers, with Excel export.",
     "kind": "Web app",
     "year": "2022",
     "role": "Full-stack",
@@ -511,7 +825,7 @@
   {
     "id": "intelligent-chessboard",
     "title": "Intelligent Chess Board",
-    "summary": "Arduino chess board that detects moves and lights up a reply.",
+    "summary": "An Arduino chess board that detects each move and lights up its reply.",
     "kind": "Hardware",
     "year": "2019",
     "role": "Hardware and software",
@@ -525,53 +839,9 @@
     "liveUrl": "https://www.youtube.com/watch?v=XdiYR49XbgI"
   },
   {
-    "id": "data-sync",
-    "title": "Multi-tenant data sync",
-    "summary": "Per-tenant databases kept in sync with third-party sources. Built at VivaSoft.",
-    "kind": "Company work",
-    "year": "2024",
-    "role": "Developer, system design",
-    "stack": [
-      ".NET",
-      "SQL Server",
-      "Angular"
-    ],
-    "context": "company",
-    "featured": false
-  },
-  {
-    "id": "document-portal",
-    "title": "Document sharing portal",
-    "summary": "Role-based document sharing across client entities, with Okta. Built at a company.",
-    "kind": "Company work",
-    "year": "2023",
-    "role": "Developer",
-    "stack": [
-      "ASP.NET Core",
-      "Angular",
-      "Okta"
-    ],
-    "context": "company",
-    "featured": false
-  },
-  {
-    "id": "lease-management",
-    "title": "Lease management",
-    "summary": "Lease origination, from application to pricing, in OutSystems. Built at ReliSource.",
-    "kind": "Company work",
-    "year": "2022",
-    "role": "Developer",
-    "stack": [
-      "OutSystems",
-      "SQL Server"
-    ],
-    "context": "company",
-    "featured": false
-  },
-  {
     "id": "inventory-management",
     "title": "Inventory Management",
-    "summary": "Desktop inventory and billing app with cashier, customer, supplier and stock screens.",
+    "summary": "A desktop inventory and billing app with cashier, customer, supplier and stock screens.",
     "kind": "Desktop app",
     "year": "2025",
     "role": "Developer",

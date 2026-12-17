@@ -5,6 +5,8 @@ import Link from "next/link";
 import { ArrowUpRight, Star } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ProjectMedia } from "@/components/site/project-media";
+import { ProjectDetails } from "@/components/site/project-details";
+import { liveLinksOf } from "@/lib/project-links";
 import type { Project } from "@/types";
 import { cn } from "@/lib/utils";
 
@@ -40,12 +42,12 @@ export function ProjectsBrowser({ projects }: { projects: Project[] }) {
               onClick={() => setFilter(f.id)}
               className={cn(
                 "relative shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition-colors",
-                active ? "border-fg text-bg" : "border-line text-muted hover:border-fg/50 hover:text-fg"
+                active ? "border-fg text-bg" : "border-line-strong text-muted hover:border-fg/50 hover:text-fg"
               )}
             >
               {active && <motion.span layoutId="filter-pill" className="absolute inset-0 rounded-full bg-fg" transition={{ type: "spring", stiffness: 400, damping: 32 }} />}
               <span className="relative">
-                {f.label} <span className={active ? "text-bg/60" : "text-muted/70"}>{count}</span>
+                {f.label} <span className={active ? "text-bg" : "text-muted"}>{count}</span>
               </span>
             </button>
           );
@@ -77,13 +79,28 @@ export function ProjectsBrowser({ projects }: { projects: Project[] }) {
                       {p.featured && <Star className="h-4 w-4 fill-accent text-accent" aria-label="Featured" />}
                     </h2>
                   </div>
-                  <span className="mt-1 grid h-9 w-9 shrink-0 place-items-center rounded-full border border-line transition duration-300 group-hover:rotate-45 group-hover:border-fg group-hover:bg-fg group-hover:text-bg">
+                  <span className="mt-1 grid h-9 w-9 shrink-0 place-items-center rounded-full border border-line-strong transition duration-300 group-hover:rotate-45 group-hover:border-fg group-hover:bg-fg group-hover:text-bg">
                     <ArrowUpRight className="h-4 w-4" aria-hidden />
                   </span>
                 </div>
                 <p className="mt-2 text-[15px] leading-relaxed text-muted">{p.summary}</p>
                 <p className="mt-3 text-sm font-medium text-accent">{p.stack.slice(0, 3).join(" \u00b7 ")}</p>
               </Link>
+              <div className="mt-4 flex flex-wrap items-center gap-2">
+                <ProjectDetails project={p} />
+                {liveLinksOf(p).map((l) => (
+                  <a
+                    key={l.url}
+                    href={l.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-sm text-muted transition-colors hover:text-fg"
+                  >
+                    {l.host}
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+                  </a>
+                ))}
+              </div>
             </motion.li>
           ))}
         </AnimatePresence>

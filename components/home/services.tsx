@@ -15,8 +15,8 @@ export function Services() {
           <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {site.services.map((s, i) => (
               <FadeUp as="li" key={s.id} delay={i * 0.08}>
-                <div className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-bg p-6 transition duration-500 hover:-translate-y-2 hover:border-accent/50 hover:shadow-[0_24px_50px_-30px_rgb(var(--fg)/0.5)]">
-                  <span className="font-serif text-4xl text-accent/30 transition-colors duration-500 group-hover:text-accent">
+                <div className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-elevated p-6 transition duration-500 hover:-translate-y-2 hover:border-accent/50 hover:shadow-[0_24px_50px_-30px_rgb(var(--shadow)/0.5)]">
+                  <span className="font-serif text-4xl text-highlight transition-colors duration-500 group-hover:text-accent">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <h3 className="display-s mt-6">{s.title}</h3>

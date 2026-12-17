@@ -50,3 +50,14 @@ fetches to prove this — it's a policy block, not a flaky failure.
 - `content/projects.json` order is intentional: client-appeal first (live demo,
   high polish SaaS work), then production systems by complexity, then
   archived/older projects last. Keep new entries consistent with that.
+- Phase C (Dec 2026): hero marquee replaced by a categorized `skills` band
+  (site.json `skills`: category → groups → items, names only, no versions).
+  Maapkathi + Bhumimatra are one project, `studio-profile` (old /work/maapkathi
+  redirects). Projects can have `testimonials` (rating 1–5, `approved` toggle),
+  `liveLinks` (several live sites) and video slides (`kind: "video"`, mp4/webm
+  ≤3 MB, slide advances when the clip ends). Testimonial wording was drafted
+  for Labib at his request — he should confirm it with each client.
+- Avatar: Labib makes an illustrated avatar himself in Gemini (prompt in
+  avatar-prompt.md, untracked) and uploads it as the profile photo. He did
+  not want a hand-drawn SVG avatar — don't rebuild one.
+
