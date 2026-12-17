@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import { initials } from "@/lib/initials";
 import type { SiteContent, SocialId } from "@/types";
 import { SocialIcon } from "@/components/site/socials";
+import { DEFAULT_INTERVALS } from "@/lib/settings";
 
 type Props = { site: SiteContent; onChange: React.Dispatch<React.SetStateAction<SiteContent>> };
 
@@ -423,5 +424,41 @@ export function ExperienceEditor({ site, onChange }: Props) {
         })}
       </Card>
     </div>
+  );
+}
+
+/** Seconds between slides on the home page. */
+export function SettingsEditor({ site, onChange }: Props) {
+  const cur = site.settings ?? {};
+  const set = (key: "skillsInterval" | "testimonialsInterval", v: string) => {
+    const n = Number(v);
+    onChange((st) => ({ ...st, settings: { ...st.settings, [key]: v === "" ? undefined : n } }));
+  };
+  const field = (key: "skillsInterval" | "testimonialsInterval", label: string, hint: string, fallback: number) => (
+    <label className="block text-sm font-medium">
+      {label}
+      <span className="mt-1.5 flex items-center gap-2">
+        <input
+          type="number"
+          min={3}
+          max={120}
+          step={1}
+          inputMode="numeric"
+          value={cur[key] ?? fallback}
+          onChange={(e) => set(key, e.target.value)}
+          className="w-28 rounded-lg border border-field bg-elevated px-3 py-2 text-[15px] font-normal text-fg focus:border-accent focus:outline-none"
+        />
+        <span className="text-sm font-normal text-muted">seconds</span>
+      </span>
+      <span className="mt-1 block text-xs font-normal text-muted">{hint}</span>
+    </label>
+  );
+  return (
+    <Card title="Slide timing" description="How long each slide stays before the next one comes in. Any whole number from 3 to 120 seconds.">
+      <div className="grid gap-6 md:grid-cols-2">
+        {field("skillsInterval", "Capabilities (Engineering, Cloud & DevOps…)", "The skills band under the hero. Default 10.", DEFAULT_INTERVALS.skillsInterval)}
+        {field("testimonialsInterval", "Client feedback", "The three-card row of client reviews. Default 30.", DEFAULT_INTERVALS.testimonialsInterval)}
+      </div>
+    </Card>
   );
 }

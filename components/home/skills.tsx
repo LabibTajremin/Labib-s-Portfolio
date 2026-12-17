@@ -5,8 +5,6 @@ import { useEffect, useRef, useState } from "react";
 import type { SkillCategory } from "@/types";
 import { cn } from "@/lib/utils";
 
-/** How long each category stays up before the next one slides in. */
-const CYCLE = 10000;
 
 /**
  * Capabilities band under the hero: categories as an index on the left,
@@ -15,7 +13,8 @@ const CYCLE = 10000;
  * time left. Clicking a category restarts the timer. It only stops while a
  * keyboard user is inside the list, while off screen, or for reduced motion.
  */
-export function Skills({ skills }: { skills: SkillCategory[] }) {
+export function Skills({ skills, interval = 10 }: { skills: SkillCategory[]; /** Seconds per category. */ interval?: number }) {
+  const CYCLE = interval * 1000;
   const [active, setActive] = useState(0);
   const [inView, setInView] = useState(false);
   const [hold, setHold] = useState(false);
@@ -42,7 +41,7 @@ export function Skills({ skills }: { skills: SkillCategory[] }) {
     if (!running) return;
     const t = window.setTimeout(() => setActive((a) => (a + 1) % n), CYCLE);
     return () => window.clearTimeout(t);
-  }, [running, active, n, tick]);
+  }, [running, active, n, tick, CYCLE]);
 
   // On phones every category is a card in a swipeable strip. Slide the active
   // card into place (without scrolling the page itself)...

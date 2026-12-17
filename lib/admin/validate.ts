@@ -1,4 +1,5 @@
 import type { Project, SiteContent } from "@/types";
+import { DEFAULT_INTERVALS } from "@/lib/settings";
 
 // Light validation so a bad save can't break the build. Throws a readable message.
 
@@ -19,6 +20,12 @@ const url = (v: unknown, field: string) => {
   return s;
 };
 const opt = (s: string) => (s ? s : undefined);
+
+/** Seconds between slides: whole numbers from 3 to 120. */
+const secs = (v: unknown, fallback: number) => {
+  const n = Math.round(Number(v));
+  return Number.isFinite(n) && n > 0 ? Math.min(120, Math.max(3, n)) : fallback;
+};
 
 export const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
@@ -48,6 +55,10 @@ export function validateSite(input: unknown): SiteContent {
       enabled: Boolean(l.enabled),
       avatar: url(l.avatar, `${l.name} picture`)
     })),
+    settings: {
+      skillsInterval: secs(s.settings?.skillsInterval, DEFAULT_INTERVALS.skillsInterval),
+      testimonialsInterval: secs(s.settings?.testimonialsInterval, DEFAULT_INTERVALS.testimonialsInterval)
+    },
     skills: (s.skills ?? []).map((c, i) => ({
       id: str(c.id, `Skill category ${i + 1} id`, 80) || `skills-${i + 1}`,
       title: str(c.title, `Skill category ${i + 1} title`, 80),

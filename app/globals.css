@@ -153,6 +153,17 @@
     animation: skill-progress var(--dur, 6s) linear both;
   }
   .skill-progress[data-paused="true"] { animation-play-state: paused; }
+
+  /* Client feedback row: cards slide sideways; the middle one is full size. */
+  .voice-card {
+    transform: translateX(calc(var(--d, 0) * 100%)) scale(0.9);
+    opacity: 0.55;
+    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease, border-color 0.3s, box-shadow 0.6s;
+  }
+  .voice-card[data-center="true"] {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+  }
   @keyframes skill-progress {
     from { transform: scaleX(0); }
     to { transform: scaleX(1); }
@@ -185,5 +196,6 @@
     .js .reveal, .js .reveal[data-v] { opacity: 1; transform: none; transition: none; }
     .rise-word, .rise-in, .skill-in, .pulse-dot::after { animation: none; }
     .skill-progress { animation: none; transform: scaleX(1); }
+    .voice-card { transition: none; }
   }
 }
