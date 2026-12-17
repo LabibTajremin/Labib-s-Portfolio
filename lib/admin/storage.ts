@@ -127,6 +127,8 @@ export function referencedImages(site: SiteContent, projects: Project[]): Set<st
   add(site.profile.photo);
   add(site.profile.resume);
   site.socials.forEach((s) => add(s.avatar));
+  site.experience.forEach((e) => add(e.logo));
+  site.education.forEach((e) => add(e.logo));
   projects.forEach((p) =>
     p.screenshots?.forEach((s) => {
       add(s.src);
