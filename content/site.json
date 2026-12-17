@@ -5,7 +5,7 @@
     "headline": "I build software that teams and businesses rely on.",
     "intro": "Software engineer with five years in product teams, currently at VivaSoft. Outside the day job I build for clients too: web platforms, online stores, POS and fintech systems, HR tools and mobile apps, designed, built, secured and supported after launch.",
     "about": [
-      "I’m a software engineer in Dhaka with five years of building production software, most of it inside product teams. At VivaSoft I’m part of the team behind a multi-tenant SaaS platform on .NET and Azure, where every client’s data lives in its own database.",
+      "I’m a software engineer in Dhaka with five years of building production software, most of it inside product teams. At VivaSoft I’ve worked on a multi-tenant SaaS product on .NET and Azure and an HR platform, and today my work is centred on the HR domain.",
       "The work I enjoy most is the part that keeps software healthy after launch: clear architecture, careful reviews, security that is designed in rather than bolted on, and code the next engineer can pick up without a walkthrough.",
       "Alongside my full-time role I build and look after a few products for clients, from online stores and POS to studio websites and HR tools. It keeps me close to the people who use what I ship, and I bring that back to the team."
     ],
@@ -348,7 +348,7 @@
       "role": "Software Engineer L-II",
       "company": "VivaSoft Ltd",
       "period": "2023 — now",
-      "summary": "A multi-tenant, multi-database SaaS platform on .NET and Azure, with scheduled and on-demand data sync.",
+      "summary": "A multi-tenant, multi-database SaaS product on .NET and Azure; now an HR platform, working in the HR domain.",
       "stack": [
         ".NET (C#)",
         "React",
