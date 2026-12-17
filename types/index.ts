@@ -165,6 +165,7 @@ export interface ProcessStep {
 export interface SiteSettings {
   skillsInterval?: number;
   testimonialsInterval?: number;
+  socialsInterval?: number;
 }
 
 export interface SiteContent {

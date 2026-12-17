@@ -1,5 +1,5 @@
 import type { Project, SiteContent } from "@/types";
-import { DEFAULT_INTERVALS } from "@/lib/settings";
+import { DEFAULT_INTERVALS, INTERVAL_LIMITS, type IntervalKey } from "@/lib/settings";
 
 // Light validation so a bad save can't break the build. Throws a readable message.
 
@@ -21,10 +21,11 @@ const url = (v: unknown, field: string) => {
 };
 const opt = (s: string) => (s ? s : undefined);
 
-/** Seconds between slides: whole numbers from 3 to 120. */
-const secs = (v: unknown, fallback: number) => {
+/** Seconds between slides: whole numbers inside the key's allowed range. */
+const secs = (v: unknown, key: IntervalKey) => {
   const n = Math.round(Number(v));
-  return Number.isFinite(n) && n > 0 ? Math.min(120, Math.max(3, n)) : fallback;
+  const [min, max] = INTERVAL_LIMITS[key];
+  return Number.isFinite(n) && n > 0 ? Math.min(max, Math.max(min, n)) : DEFAULT_INTERVALS[key];
 };
 
 export const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -56,8 +57,9 @@ export function validateSite(input: unknown): SiteContent {
       avatar: url(l.avatar, `${l.name} picture`)
     })),
     settings: {
-      skillsInterval: secs(s.settings?.skillsInterval, DEFAULT_INTERVALS.skillsInterval),
-      testimonialsInterval: secs(s.settings?.testimonialsInterval, DEFAULT_INTERVALS.testimonialsInterval)
+      skillsInterval: secs(s.settings?.skillsInterval, "skillsInterval"),
+      testimonialsInterval: secs(s.settings?.testimonialsInterval, "testimonialsInterval"),
+      socialsInterval: secs(s.settings?.socialsInterval, "socialsInterval")
     },
     skills: (s.skills ?? []).map((c, i) => ({
       id: str(c.id, `Skill category ${i + 1} id`, 80) || `skills-${i + 1}`,

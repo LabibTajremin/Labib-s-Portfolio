@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 import { initials } from "@/lib/initials";
 import type { SiteContent, SocialId } from "@/types";
 import { SocialIcon } from "@/components/site/socials";
-import { DEFAULT_INTERVALS } from "@/lib/settings";
+import { DEFAULT_INTERVALS, INTERVAL_LIMITS, type IntervalKey } from "@/lib/settings";
 
 type Props = { site: SiteContent; onChange: React.Dispatch<React.SetStateAction<SiteContent>> };
 
@@ -430,18 +430,20 @@ export function ExperienceEditor({ site, onChange }: Props) {
 
 /** Seconds between slides on the home page, shown at the top of the Skills tab. */
 function SlideTiming({ site, onChange }: Props) {
-  type Key = "skillsInterval" | "testimonialsInterval";
-  const MIN = 3;
-  const MAX = 120;
+  type Key = IntervalKey;
   const cur = site.settings ?? {};
   const value = (key: Key) => cur[key] ?? DEFAULT_INTERVALS[key];
   const put = (key: Key, n: number | undefined) =>
     onChange((st) => ({ ...st, settings: { ...st.settings, [key]: n } }));
-  const step = (key: Key, d: number) => put(key, Math.min(MAX, Math.max(MIN, Math.round(value(key)) + d)));
+  const step = (key: Key, d: number) => {
+    const [min, max] = INTERVAL_LIMITS[key];
+    put(key, Math.min(max, Math.max(min, Math.round(value(key)) + d)));
+  };
   const btn =
     "grid h-10 w-10 place-items-center text-lg text-fg transition-colors hover:bg-surface disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent";
   const field = (key: Key, label: string, hint: string) => {
     const v = value(key);
+    const [MIN, MAX] = INTERVAL_LIMITS[key];
     return (
       <div>
         <span id={`${key}-label`} className="block text-sm font-medium">{label}</span>
@@ -472,10 +474,11 @@ function SlideTiming({ site, onChange }: Props) {
     );
   };
   return (
-    <Card title="Slide timing" description="How long each slide stays before the next one comes in (3 to 120 seconds).">
-      <div className="grid gap-6 md:grid-cols-2">
-        {field("skillsInterval", "Skills band", `The Engineering / Cloud & DevOps… tabs under the hero. Default ${DEFAULT_INTERVALS.skillsInterval}.`)}
-        {field("testimonialsInterval", "Client feedback", `The three-card row of client reviews. Default ${DEFAULT_INTERVALS.testimonialsInterval}.`)}
+    <Card title="Slide timing" description="How long each slide stays before the next one comes in, in seconds.">
+      <div className="grid gap-6 md:grid-cols-3">
+        {field("skillsInterval", "Skills band", `The Engineering / Cloud & DevOps… tabs under the hero. 3 to 120, default ${DEFAULT_INTERVALS.skillsInterval}.`)}
+        {field("testimonialsInterval", "Client feedback", `The three-card row of client reviews. 3 to 120, default ${DEFAULT_INTERVALS.testimonialsInterval}.`)}
+        {field("socialsInterval", "Social icons", `Hero and footer show four icons; the row moves one icon at a time. 1 to 30, default ${DEFAULT_INTERVALS.socialsInterval}.`)}
       </div>
     </Card>
   );

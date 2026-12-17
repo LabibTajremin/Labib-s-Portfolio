@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { ButtonLink } from "@/components/site/button";
-import { SocialRow } from "@/components/site/socials";
+import { SocialCarousel } from "@/components/site/social-carousel";
 import { initials, profile, site, visibleSocials } from "@/lib/content";
 import { Skills } from "@/components/home/skills";
 import { intervals } from "@/lib/settings";
@@ -39,7 +39,7 @@ export function Hero() {
             <ButtonLink href="#contact" variant="secondary">
               Get in touch
             </ButtonLink>
-            <SocialRow links={visibleSocials} className="ml-1" />
+            <SocialCarousel links={visibleSocials} interval={intervals(site).socials} className="sm:ml-1" />
           </div>
         </div>
 

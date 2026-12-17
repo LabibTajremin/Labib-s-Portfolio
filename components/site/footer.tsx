@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { SocialRow } from "@/components/site/socials";
-import { profile, visibleSocials } from "@/lib/content";
+import { SocialCarousel } from "@/components/site/social-carousel";
+import { profile, site, visibleSocials } from "@/lib/content";
+import { intervals } from "@/lib/settings";
 
 export function Footer() {
   return (
@@ -19,7 +20,7 @@ export function Footer() {
           <a href={profile.resume || "/resume.pdf"} target="_blank" rel="noopener noreferrer" className="draw-line hover:text-fg">
             Resume (PDF)
           </a>
-          <SocialRow links={visibleSocials} />
+          <SocialCarousel links={visibleSocials} interval={intervals(site).socials} />
         </div>
       </div>
     </footer>
