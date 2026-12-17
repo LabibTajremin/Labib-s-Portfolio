@@ -91,10 +91,10 @@
     {
       "id": "fiverr",
       "name": "Fiverr",
-      "url": "",
-      "handle": "",
-      "enabled": false,
-      "avatar": ""
+      "url": "https://fiverr.com/labib_taz",
+      "handle": "labib_taz",
+      "enabled": true,
+      "avatar": "/uploads/gemini-generated-image-6ec08555a50ce697-mxrvbn3v.webp"
     }
   ],
   "skills": [
