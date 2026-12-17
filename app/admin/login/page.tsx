@@ -11,11 +11,13 @@ export default function AdminLogin() {
     e.preventDefault();
     setBusy(true);
     setError("");
-    const password = String(new FormData(e.currentTarget).get("password") ?? "");
+    const form = new FormData(e.currentTarget);
+    const username = String(form.get("username") ?? "");
+    const password = String(form.get("password") ?? "");
     const res = await fetch("/api/admin/login", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ password })
+      body: JSON.stringify({ username, password })
     });
     if (res.ok) {
       window.location.href = "/admin";
@@ -35,12 +37,24 @@ export default function AdminLogin() {
         <h1 className="mt-5 font-serif text-3xl">Admin</h1>
         <p className="mt-1 text-sm text-muted">Sign in to edit the site.</p>
         <label className="mt-6 block text-sm font-medium">
+          Username
+          <input
+            name="username"
+            type="text"
+            required
+            autoFocus
+            autoComplete="username"
+            autoCapitalize="none"
+            spellCheck={false}
+            className="mt-1.5 w-full rounded-lg border border-line bg-bg px-3 py-2.5 text-[15px] focus:border-accent focus:outline-none"
+          />
+        </label>
+        <label className="mt-4 block text-sm font-medium">
           Password
           <input
             name="password"
             type="password"
             required
-            autoFocus
             autoComplete="current-password"
             className="mt-1.5 w-full rounded-lg border border-line bg-bg px-3 py-2.5 text-[15px] focus:border-accent focus:outline-none"
           />

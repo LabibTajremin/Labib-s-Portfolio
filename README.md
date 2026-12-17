@@ -42,13 +42,14 @@ changes are live in about 1–2 minutes. Images are resized and compressed in th
 
 | Variable | Value |
 |---|---|
-| `ADMIN_PASSWORD` | A long password. Without it the admin panel is disabled. |
+| `ADMIN_USERNAME` | Login username (case-insensitive). |
+| `ADMIN_PASSWORD` | Login password. Without it the admin panel is disabled. |
 | `SESSION_SECRET` | Any long random string (signs the login cookie). |
 | `GITHUB_TOKEN` | Fine-grained token: this repository only, **Contents: Read and write**. |
 | `GITHUB_BRANCH` | Optional, default `main`. |
 | `GITHUB_REPO` | Optional, default `LabibTajremin/Labib-s-Portfolio`. |
 
-Redeploy once after adding them. Locally, `ADMIN_PASSWORD=… npm run dev` without a
+Redeploy once after adding them. Sign in at `/admin/login`. Locally, `ADMIN_USERNAME=… ADMIN_PASSWORD=… npm run dev` without a
 `GITHUB_TOKEN` saves straight to the files on disk.
 
 ## Open TODOs

@@ -42,7 +42,8 @@ fetches to prove this — it's a policy block, not a flaky failure.
   doesn't want his details in Figma. Put real details only in code.
 - Content lives in `content/site.json` + `content/projects.json` (not `data/`),
   edited by Labib through `/admin`, which commits to `main` via the GitHub API
-  (env: ADMIN_PASSWORD, SESSION_SECRET, GITHUB_TOKEN). Expect commits to `main`
+  (env: ADMIN_USERNAME, ADMIN_PASSWORD, SESSION_SECRET, GITHUB_TOKEN — never
+  commit the credentials; the repo is public). Expect commits to `main`
   titled "Update site content from the admin panel" — pull before editing content.
 - `featured: true` = shown on Home (Labib picks 3–4 in admin); all projects
   are on `/work`. GitHub auto-import of repos was deferred by Labib — later.
