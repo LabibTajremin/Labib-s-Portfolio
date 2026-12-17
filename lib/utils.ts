@@ -7,21 +7,20 @@ export function cn(...inputs: ClassValue[]) {
 
 export const siteConfig = {
   name: "Labib Tajremin",
-  title: "Labib Tajremin — Software Engineer | SaaS, .NET & Cloud Architect",
+  title: "Labib Tajremin \u2014 Software engineer for SaaS and marketplace apps",
   description:
-    "Premium portfolio of Labib Tajremin — Software Engineer with 5+ years of experience building scalable SaaS solutions, multi-tenant architectures, and microservices on Azure.",
+    "Software engineer in Dhaka. I build multi-tenant SaaS products, marketplace apps and .NET backends that keep each customer\u2019s data safe and separate.",
   url: "https://labib-portfolio.vercel.app",
-  ogImage: "/og-preview.png",
   keywords: [
     "Labib Tajremin",
     "Software Engineer",
     ".NET Developer",
-    "React Developer",
-    "Azure",
-    "SaaS",
-    "Multi-Tenant",
-    "Microservices",
+    "Multi-tenant SaaS",
+    "Marketplace app developer",
+    "Flutter",
+    "Next.js",
     "Dhaka",
-    "Bangladesh"
+    "Bangladesh",
+    "Freelance"
   ]
 };

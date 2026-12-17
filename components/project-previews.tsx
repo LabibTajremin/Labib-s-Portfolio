@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import React from "react";
-import { Car, Crown, Heart, CheckCircle2, Circle, GraduationCap, Wallet, ShoppingCart, CalendarCheck, Globe2, Palette, Flame, Star, Send } from "lucide-react";
+import { Car, Crown, Heart, CheckCircle2, Circle, GraduationCap, Wallet, ShoppingCart, CalendarCheck, Globe2, Palette, Flame, Star, Send, Package, Truck, MapPin, Store, Bike, Bot, FileText, MessageSquare, Mail } from "lucide-react";
 
 // Shared macOS-style window chrome — gives every preview the feel of a real
 // app screenshot instead of a flat illustration.
@@ -1263,6 +1263,132 @@ export function MaapkathiStudioPreview() {
           </motion.div>
         ))}
       </motion.div>
+    </div>
+  );
+}
+
+
+// PROJECT: ROOT LOGIC COMMERCE — mobile-first shop admin (illustrative)
+export function RootLogicCommercePreview() {
+  const orders = [
+    { id: "#1042", area: "Dhanmondi", pay: "bKash", status: "Packed" },
+    { id: "#1041", area: "Mirpur", pay: "Cash on delivery", status: "With courier" },
+    { id: "#1040", area: "Chattogram", pay: "Nagad", status: "Delivered" },
+  ];
+  return (
+    <div className="w-full h-full bg-gradient-to-br from-slate-950 via-teal-950/30 to-slate-950 p-6 flex flex-col overflow-hidden">
+      <WindowChrome title="shop.example/admin" />
+      <div className="mb-4 flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          <Store className="h-4 w-4 text-teal-300" />
+          <span className="text-sm font-semibold text-white">Orders</span>
+        </div>
+        <div className="flex gap-1 rounded-full border border-white/10 bg-white/5 p-0.5 text-[10px]">
+          <span className="rounded-full bg-teal-500/30 px-2 py-0.5 text-teal-100">EN</span>
+          <span className="px-2 py-0.5 text-slate-400">বাংলা</span>
+        </div>
+      </div>
+      <div className="mb-4 flex gap-2 text-[10px]">
+        {["All", "New", "Packed", "With courier"].map((t, i) => (
+          <span key={t} className={`rounded-full px-2.5 py-1 ${i === 0 ? "bg-white/10 text-white" : "text-slate-400 border border-white/10"}`}>{t}</span>
+        ))}
+      </div>
+      <div className="flex-1 space-y-2">
+        {orders.map((o, i) => (
+          <motion.div key={o.id} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 + i * 0.1 }} className="flex items-center justify-between rounded-lg border border-white/10 bg-slate-900/60 px-3 py-2.5">
+            <div>
+              <p className="text-xs font-semibold text-white">{o.id} · {o.area}</p>
+              <p className="text-[10px] text-slate-400">{o.pay}</p>
+            </div>
+            <span className="flex items-center gap-1 rounded-full bg-teal-500/15 px-2 py-0.5 text-[10px] text-teal-200">
+              {o.status === "With courier" ? <Truck className="h-3 w-3" /> : <Package className="h-3 w-3" />}
+              {o.status}
+            </span>
+          </motion.div>
+        ))}
+      </div>
+      <div className="mt-4 grid grid-cols-3 gap-2 text-center text-[10px] text-slate-300">
+        {["Steadfast", "Pathao", "RedX"].map((c) => (
+          <span key={c} className="rounded-md border border-white/10 bg-white/5 py-1.5">{c}</span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// PROJECT: DECENTRALIZED DELIVERY — radius-scoped discovery (illustrative)
+export function DecentralizedDeliveryPreview() {
+  const shops = [
+    { name: "Corner Pharmacy", kind: "Pharmacy", dist: "0.8 km" },
+    { name: "Fresh Grocers", kind: "Grocery", dist: "1.6 km" },
+    { name: "Kacchi House", kind: "Food", dist: "2.4 km" },
+  ];
+  return (
+    <div className="w-full h-full bg-gradient-to-br from-slate-950 via-emerald-950/25 to-slate-950 p-6 flex flex-col overflow-hidden">
+      <WindowChrome title="Customer app" />
+      <div className="mb-3 flex items-center gap-2 text-xs text-slate-300">
+        <MapPin className="h-3.5 w-3.5 text-emerald-300" /> Delivering to your saved address
+      </div>
+      <div className="relative mb-4 h-28 overflow-hidden rounded-xl border border-white/10 bg-slate-900/60">
+        <div className="absolute left-1/2 top-1/2 h-24 w-24 -translate-x-1/2 -translate-y-1/2 rounded-full border border-emerald-400/40 bg-emerald-500/10" />
+        <div className="absolute left-1/2 top-1/2 h-40 w-40 -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-white/15" />
+        <span className="absolute left-1/2 top-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-emerald-300" />
+        <span className="absolute bottom-2 right-3 text-[10px] text-slate-400">Widen radius · higher fee</span>
+      </div>
+      <div className="flex-1 space-y-2">
+        {shops.map((s, i) => (
+          <motion.div key={s.name} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2 + i * 0.1 }} className="flex items-center justify-between rounded-lg border border-white/10 bg-slate-900/60 px-3 py-2.5">
+            <div>
+              <p className="text-xs font-semibold text-white">{s.name}</p>
+              <p className="text-[10px] text-slate-400">{s.kind}</p>
+            </div>
+            <span className="flex items-center gap-1 text-[10px] text-emerald-200"><Bike className="h-3 w-3" />{s.dist}</span>
+          </motion.div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// PROJECT: AI AUTOMATION TOOLS — FAQ chatbot (illustrative)
+export function AIAutomationPreview() {
+  const tools = [
+    { icon: MessageSquare, label: "FAQ chatbot" },
+    { icon: FileText, label: "Invoice extractor" },
+    { icon: Star, label: "Review summariser" },
+    { icon: Mail, label: "Follow-up writer" },
+  ];
+  return (
+    <div className="w-full h-full bg-gradient-to-br from-slate-950 via-sky-950/25 to-slate-950 p-6 flex flex-col overflow-hidden">
+      <WindowChrome title="localhost:3000/faq" />
+      <div className="mb-4 grid grid-cols-4 gap-2">
+        {tools.map(({ icon: Icon, label }, i) => (
+          <span key={label} className={`flex flex-col items-center gap-1 rounded-lg border px-1 py-2 text-center text-[9px] ${i === 0 ? "border-sky-400/40 bg-sky-500/15 text-sky-100" : "border-white/10 bg-white/5 text-slate-400"}`}>
+            <Icon className="h-3.5 w-3.5" />
+            {label}
+          </span>
+        ))}
+      </div>
+      <div className="flex-1 space-y-3 rounded-xl border border-white/10 bg-slate-900/60 p-4">
+        <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="ml-auto w-fit max-w-[80%] rounded-2xl rounded-br-sm bg-sky-500/25 px-3 py-2 text-xs text-sky-50">
+          Do you deliver on Fridays?
+        </motion.div>
+        <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }} className="flex max-w-[85%] gap-2">
+          <Bot className="mt-0.5 h-4 w-4 flex-shrink-0 text-sky-300" />
+          <p className="rounded-2xl rounded-bl-sm bg-white/5 px-3 py-2 text-xs text-slate-200">
+            Yes — Friday deliveries run from 3 pm to 9 pm, according to your FAQ.
+          </p>
+        </motion.div>
+        <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.8 }} className="ml-auto w-fit max-w-[80%] rounded-2xl rounded-br-sm bg-sky-500/25 px-3 py-2 text-xs text-sky-50">
+          Can I pay with crypto?
+        </motion.div>
+        <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.1 }} className="flex max-w-[85%] gap-2">
+          <Bot className="mt-0.5 h-4 w-4 flex-shrink-0 text-sky-300" />
+          <p className="rounded-2xl rounded-bl-sm bg-white/5 px-3 py-2 text-xs text-slate-200">
+            I don&apos;t know — that isn&apos;t covered in the FAQ.
+          </p>
+        </motion.div>
+      </div>
     </div>
   );
 }
