@@ -42,12 +42,12 @@ export function ProjectsBrowser({ projects }: { projects: Project[] }) {
               onClick={() => setFilter(f.id)}
               className={cn(
                 "relative shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition-colors",
-                active ? "border-fg text-bg" : "border-line text-muted hover:border-fg/50 hover:text-fg"
+                active ? "border-fg text-bg" : "border-line-strong text-muted hover:border-fg/50 hover:text-fg"
               )}
             >
               {active && <motion.span layoutId="filter-pill" className="absolute inset-0 rounded-full bg-fg" transition={{ type: "spring", stiffness: 400, damping: 32 }} />}
               <span className="relative">
-                {f.label} <span className={active ? "text-bg/60" : "text-muted/70"}>{count}</span>
+                {f.label} <span className={active ? "text-bg" : "text-muted"}>{count}</span>
               </span>
             </button>
           );
@@ -79,7 +79,7 @@ export function ProjectsBrowser({ projects }: { projects: Project[] }) {
                       {p.featured && <Star className="h-4 w-4 fill-accent text-accent" aria-label="Featured" />}
                     </h2>
                   </div>
-                  <span className="mt-1 grid h-9 w-9 shrink-0 place-items-center rounded-full border border-line transition duration-300 group-hover:rotate-45 group-hover:border-fg group-hover:bg-fg group-hover:text-bg">
+                  <span className="mt-1 grid h-9 w-9 shrink-0 place-items-center rounded-full border border-line-strong transition duration-300 group-hover:rotate-45 group-hover:border-fg group-hover:bg-fg group-hover:text-bg">
                     <ArrowUpRight className="h-4 w-4" aria-hidden />
                   </span>
                 </div>

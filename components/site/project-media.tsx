@@ -42,7 +42,7 @@ function Placeholder({ project }: { project: Project }) {
       </span>
       <ul className="flex flex-wrap gap-2">
         {project.stack.slice(0, 5).map((s) => (
-          <li key={s} className="rounded-full border border-line bg-bg px-2.5 py-1 text-[13px] text-muted">
+          <li key={s} className="rounded-full border border-line bg-elevated px-2.5 py-1 text-[13px] text-muted">
             {s}
           </li>
         ))}

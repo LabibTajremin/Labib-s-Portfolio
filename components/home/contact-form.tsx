@@ -8,7 +8,7 @@ import type { Profile, SocialLink } from "@/types";
 const BUDGETS = ["Under $1k", "$1k \u2013 $5k", "$5k \u2013 $15k", "$15k+", "Not sure yet"];
 
 const field =
-  "mt-2 w-full rounded-lg border border-line bg-bg px-3.5 py-3 text-[15px] text-fg placeholder:text-muted/70 focus:border-accent focus:outline-none";
+  "mt-2 w-full rounded-lg border border-field bg-elevated px-3.5 py-3 text-[15px] text-fg placeholder:text-muted focus:border-accent focus:outline-none";
 
 export function ContactForm({ profile, socials, cards }: { profile: Profile; socials: SocialLink[]; cards: React.ReactNode }) {
   const [sent, setSent] = useState(false);

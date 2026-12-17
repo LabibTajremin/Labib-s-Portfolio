@@ -114,7 +114,7 @@ export function AdminApp() {
       <div className="grid min-h-screen place-items-center text-muted">
         {error ? (
           <div className="text-center">
-            <p className="text-red-600">{error}</p>
+            <p className="text-danger">{error}</p>
             <button onClick={load} className="mt-4 rounded-full border border-line px-4 py-2 text-sm">
               Try again
             </button>
@@ -230,7 +230,7 @@ function Banner({ children, tone }: { children: React.ReactNode; tone?: "error" 
       role={tone === "error" ? "alert" : "status"}
       className={cn(
         "mb-6 rounded-xl border px-4 py-3 text-sm",
-        tone === "error" ? "border-red-300 bg-red-50 text-red-800 dark:border-red-900 dark:bg-red-950 dark:text-red-200" : tone === "ok" ? "border-accent/40 bg-accent/10" : "border-line bg-bg"
+        tone === "error" ? "border-danger/40 bg-danger/10 text-danger" : tone === "ok" ? "border-accent/40 bg-accent/10" : "border-line bg-elevated"
       )}
     >
       {children}

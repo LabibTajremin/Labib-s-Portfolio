@@ -3,26 +3,51 @@
 @tailwind utilities;
 
 @layer base {
+  /* Warm ivory. Values are "R G B" so Tailwind can add opacity. */
   :root {
-    --bg: 246 244 239;
-    --surface: 237 234 227;
-    --fg: 20 20 19;
-    --muted: 107 105 100;
-    --line: 222 218 208;
-    --accent: 14 94 94;
-    --on-accent: 246 244 239;
+    --bg: 246 241 232;          /* #F6F1E8 page */
+    --surface: 239 230 216;     /* #EFE6D8 cards */
+    --elevated: 251 248 242;    /* #FBF8F2 chips, tags inside cards */
+    --line: 227 216 198;        /* #E3D8C6 hairlines */
+    --line-strong: 214 201 180; /* #D6C9B4 outline buttons */
+    --field: 142 128 112;       /* #8E8070 form-field borders (3:1 on every surface) */
+    --fg: 30 26 21;             /* #1E1A15 */
+    --muted: 107 96 84;         /* #6B6054 */
+    --accent: 31 95 90;         /* #1F5F5A teal */
+    --on-accent: 246 241 232;
+    --highlight: 138 90 43;     /* #8A5A2B warm, sparingly */
+    --danger: 166 50 40;        /* #A63228 errors (admin) */
+    --shadow: 30 26 21;         /* warm shadows */
+    --scrim: 30 26 21;          /* behind dialogs and the lightbox */
+    --on-scrim: 251 248 242;
     color-scheme: light;
   }
 
+  /* Midnight blue, not black. */
   .dark {
-    --bg: 18 18 17;
-    --surface: 27 27 25;
-    --fg: 236 234 228;
-    --muted: 154 151 143;
-    --line: 44 43 40;
-    --accent: 111 184 178;
-    --on-accent: 18 18 17;
+    --bg: 13 19 34;             /* #0D1322 */
+    --surface: 21 29 49;        /* #151D31 */
+    --elevated: 27 36 64;       /* #1B2440 */
+    --line: 38 48 74;           /* #26304A */
+    --line-strong: 51 64 94;    /* #33405E */
+    --field: 110 123 153;       /* #6E7B99 */
+    --fg: 239 233 223;          /* #EFE9DF */
+    --muted: 156 166 186;       /* #9CA6BA */
+    --accent: 116 194 184;      /* #74C2B8 */
+    --on-accent: 13 19 34;
+    --highlight: 217 181 122;   /* #D9B57A champagne */
+    --danger: 240 140 125;
+    --shadow: 3 7 18;           /* deep navy shadows */
+    --scrim: 4 8 18;
+    --on-scrim: 239 233 223;
     color-scheme: dark;
+  }
+
+  /* Theme switch: a short cross-fade where the browser supports it. */
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.35s;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   * {
@@ -135,7 +160,7 @@
 
   /* Underline that draws in from the left on hover. */
   .draw-line {
-    background-image: linear-gradient(currentColor, currentColor);
+    background-image: linear-gradient(rgb(var(--highlight)), rgb(var(--highlight)));
     background-size: 0% 1px;
     background-repeat: no-repeat;
     background-position: 0 100%;

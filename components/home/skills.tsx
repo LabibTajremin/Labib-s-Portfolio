@@ -90,10 +90,10 @@ export function Skills({ skills }: { skills: SkillCategory[] }) {
                   className={cn(
                     "group relative shrink-0 snap-start text-left transition-colors",
                     "rounded-full border px-4 py-2 lg:flex lg:w-full lg:items-baseline lg:gap-4 lg:rounded-none lg:border-0 lg:border-t lg:px-0 lg:py-4",
-                    on ? "border-fg bg-fg text-bg lg:border-line lg:bg-transparent lg:text-fg" : "border-line text-muted hover:text-fg lg:border-line"
+                    on ? "border-fg bg-fg text-bg lg:border-line lg:bg-transparent lg:text-fg" : "border-line-strong text-muted hover:border-fg hover:text-fg lg:border-line"
                   )}
                 >
-                  <span className={cn("hidden font-serif text-lg transition-colors lg:inline", on ? "text-accent" : "text-muted/60")}>
+                  <span className={cn("hidden font-serif text-lg transition-colors lg:inline", on ? "text-accent" : "text-muted")}>
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <span className="text-sm font-medium lg:text-base">{c.title}</span>
@@ -131,7 +131,7 @@ export function Skills({ skills }: { skills: SkillCategory[] }) {
                       {g.items.map((item) => (
                         <li
                           key={item}
-                          className="skill-in rounded-full border border-line bg-bg px-3.5 py-1.5 font-serif text-lg leading-none transition-colors duration-300 hover:border-accent hover:text-accent md:text-xl"
+                          className="skill-in rounded-full border border-line bg-elevated px-3.5 py-1.5 font-serif text-lg leading-none transition-colors duration-300 hover:border-accent hover:text-accent md:text-xl"
                           style={{ "--i": k++ } as React.CSSProperties}
                         >
                           {item}

@@ -51,7 +51,7 @@ export function ProjectsEditor({ projects, onChange }: { projects: Project[]; on
           <div className="flex items-center justify-between border-b border-line p-4">
             <div>
               <p className="font-medium">{projects.length} projects</p>
-              <p className={cn("text-xs", featuredCount > 4 ? "text-red-600" : "text-muted")}>
+              <p className={cn("text-xs", featuredCount > 4 ? "text-danger" : "text-muted")}>
                 {featuredCount} featured on Home {featuredCount > 4 ? "(3–4 looks best)" : ""}
               </p>
             </div>
@@ -131,7 +131,7 @@ function ProjectForm({ project: p, update, onDelete }: { project: Project; updat
             <a href={`/work/${p.id}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-full border border-line px-3 py-1.5 text-sm hover:border-fg">
               <ExternalLink className="h-4 w-4" /> View
             </a>
-            <button type="button" onClick={onDelete} className="inline-flex items-center gap-1 rounded-full border border-line px-3 py-1.5 text-sm text-red-600 hover:border-red-500">
+            <button type="button" onClick={onDelete} className="inline-flex items-center gap-1 rounded-full border border-line px-3 py-1.5 text-sm text-danger hover:border-danger">
               <Trash2 className="h-4 w-4" /> Delete
             </button>
           </div>
@@ -233,7 +233,7 @@ function ProjectForm({ project: p, update, onDelete }: { project: Project; updat
               }
             }}
           />
-          {archErr && <p className="mt-1 text-xs text-red-600">{archErr} — not saved until it’s valid.</p>}
+          {archErr && <p className="mt-1 text-xs text-danger">{archErr} — not saved until it’s valid.</p>}
         </details>
       </Card>
     </div>
@@ -274,7 +274,7 @@ function TestimonialsEditor({ project: p, update }: { project: Project; update: 
           <div className="flex flex-wrap items-center justify-between gap-3">
             <label className="flex items-center gap-2 text-sm">
               Rating
-              <select value={t.rating} onChange={(e) => set(i, { rating: Number(e.target.value) })} className="rounded-md border border-line bg-bg px-2 py-1">
+              <select value={t.rating} onChange={(e) => set(i, { rating: Number(e.target.value) })} className="rounded-md border border-field bg-elevated px-2 py-1">
                 {[5, 4, 3, 2, 1].map((r) => (
                   <option key={r} value={r}>
                     {"\u2605".repeat(r)} ({r})
@@ -287,7 +287,7 @@ function TestimonialsEditor({ project: p, update }: { project: Project; update: 
               type="button"
               aria-label="Remove testimonial"
               onClick={() => update((x) => ({ testimonials: (x.testimonials ?? []).filter((_, j) => j !== i) }))}
-              className="grid h-8 w-8 place-items-center rounded text-red-600 hover:bg-surface"
+              className="grid h-8 w-8 place-items-center rounded text-danger hover:bg-surface"
             >
               <Trash2 className="h-4 w-4" />
             </button>
@@ -374,7 +374,7 @@ function GalleryEditor({ project: p, update }: { project: Project; update: (patc
                 <div className="space-y-2 p-2">
                   <input value={s.alt} onChange={(e) => setShots(shots.map((x, j) => (j === i ? { ...x, alt: e.target.value } : x)))} className={cn(input, "mt-0 py-1.5 text-sm")} aria-label="Description (alt text)" placeholder="Describe the image" />
                   <div className="flex items-center justify-between gap-1">
-                    <select value={s.device} onChange={(e) => setShots(shots.map((x, j) => (j === i ? { ...x, device: e.target.value as Screenshot["device"] } : x)))} className="rounded-md border border-line bg-bg px-2 py-1 text-xs">
+                    <select value={s.device} onChange={(e) => setShots(shots.map((x, j) => (j === i ? { ...x, device: e.target.value as Screenshot["device"] } : x)))} className="rounded-md border border-field bg-elevated px-2 py-1 text-xs">
                       <option value="browser">Desktop</option>
                       <option value="phone">Phone</option>
                     </select>
@@ -385,7 +385,7 @@ function GalleryEditor({ project: p, update }: { project: Project; update: (patc
                       <button type="button" aria-label="Move right" onClick={() => setShots(move(shots, i, i + 1))} className="grid h-7 w-7 place-items-center rounded hover:bg-bg">
                         <ArrowRight className="h-3.5 w-3.5" />
                       </button>
-                      <button type="button" aria-label="Remove image" onClick={() => setShots(shots.filter((_, j) => j !== i))} className="grid h-7 w-7 place-items-center rounded text-red-600 hover:bg-bg">
+                      <button type="button" aria-label="Remove image" onClick={() => setShots(shots.filter((_, j) => j !== i))} className="grid h-7 w-7 place-items-center rounded text-danger hover:bg-bg">
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>
                     </span>
@@ -396,7 +396,7 @@ function GalleryEditor({ project: p, update }: { project: Project; update: (patc
           </ul>
         )}
       </div>
-      {err && <p className="text-sm text-red-600">{err}</p>}
+      {err && <p className="text-sm text-danger">{err}</p>}
       <Text label="Note under the gallery" placeholder="e.g. Screens from UI tests with sample data." value={p.screenshotNote} onChange={(v) => update({ screenshotNote: v })} />
     </Card>
   );

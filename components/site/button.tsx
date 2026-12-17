@@ -16,8 +16,8 @@ export function ButtonLink({ href, children, variant = "primary", className, ext
   const classes = cn(
     "group/btn relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full px-5 py-3 text-sm font-medium transition duration-300 active:scale-[0.97]",
     variant === "primary"
-      ? "bg-fg text-bg hover:-translate-y-0.5 hover:shadow-[0_10px_24px_-12px_rgb(var(--fg)/0.6)]"
-      : "border border-line text-fg hover:-translate-y-0.5 hover:border-fg",
+      ? "bg-fg text-bg hover:-translate-y-0.5 hover:shadow-[0_10px_24px_-12px_rgb(var(--shadow)/0.6)]"
+      : "border border-line-strong text-fg hover:-translate-y-0.5 hover:border-fg",
     className
   );
   const inner = (

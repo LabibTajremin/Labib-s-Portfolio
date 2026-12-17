@@ -15,7 +15,7 @@ function HeroCardPreview({ src, name, title, caption, tone }: { src: string; nam
   return (
     <figure className="w-full max-w-[220px]">
       <figcaption className="mb-2 flex items-center gap-2 text-xs font-medium">
-        <span className={cn("h-2 w-2 rounded-full", tone === "live" ? "bg-accent" : "bg-amber-500")} />
+        <span className={cn("h-2 w-2 rounded-full", tone === "live" ? "bg-accent" : "bg-highlight")} />
         {caption}
       </figcaption>
       <div className="relative aspect-[4/5] overflow-hidden rounded-[1.4rem] border border-line bg-surface">
@@ -24,7 +24,7 @@ function HeroCardPreview({ src, name, title, caption, tone }: { src: string; nam
         ) : (
           <div className="grid h-full place-items-center font-serif text-6xl text-accent">{initials(name)}</div>
         )}
-        <div className="absolute inset-x-2 bottom-2 rounded-xl border border-line bg-bg/95 px-3 py-2">
+        <div className="absolute inset-x-2 bottom-2 rounded-xl border border-line bg-elevated/95 px-3 py-2">
           <p className="truncate text-xs font-medium">{name}</p>
           <p className="truncate text-[11px] font-normal text-muted">{title}</p>
         </div>
@@ -59,13 +59,13 @@ function AvatarField({ value, published, name, title, onChange }: { value: strin
           </button>
         )}
         {value && (
-          <button type="button" onClick={() => onChange("")} className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-sm text-muted hover:border-red-500 hover:text-red-600">
+          <button type="button" onClick={() => onChange("")} className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-sm text-muted hover:border-danger hover:text-danger">
             <Trash2 className="h-4 w-4" /> Remove (show initials)
           </button>
         )}
       </div>
-      {changed && <p className="mt-2 text-xs text-amber-700 dark:text-amber-400">Click “Save &amp; publish” at the top to put the new avatar live.</p>}
-      {err && <p className="mt-2 text-xs text-red-600">{err}</p>}
+      {changed && <p className="mt-2 text-xs text-highlight">Click “Save &amp; publish” at the top to put the new avatar live.</p>}
+      {err && <p className="mt-2 text-xs text-danger">{err}</p>}
       <input
         ref={ref}
         type="file"
@@ -100,7 +100,7 @@ function ListControls({ i, n, onMove, onRemove }: { i: number; n: number; onMove
       <button type="button" aria-label="Move down" disabled={i === n - 1} onClick={() => onMove(i + 1)} className="grid h-8 w-8 place-items-center rounded hover:bg-surface disabled:opacity-30">
         <ArrowDown className="h-4 w-4" />
       </button>
-      <button type="button" aria-label="Remove" onClick={onRemove} className="grid h-8 w-8 place-items-center rounded text-red-600 hover:bg-surface">
+      <button type="button" aria-label="Remove" onClick={onRemove} className="grid h-8 w-8 place-items-center rounded text-danger hover:bg-surface">
         <Trash2 className="h-4 w-4" />
       </button>
     </span>
@@ -223,7 +223,7 @@ export function SocialsEditor({ site, onChange }: Props) {
       actions={
         missing.length > 0 && (
           <select
-            className="rounded-full border border-line bg-bg px-3 py-1.5 text-sm"
+            className="rounded-full border border-field bg-elevated px-3 py-1.5 text-sm"
             value=""
             onChange={(e) => {
               const id = e.target.value as SocialId;
@@ -248,7 +248,7 @@ export function SocialsEditor({ site, onChange }: Props) {
             <div className="flex items-center gap-2">
               <SocialIcon id={s.id} className="h-5 w-5" />
               <span className="font-medium">{s.name}</span>
-              {s.enabled && !s.url && <span className="text-xs text-red-600">On, but no URL — hidden</span>}
+              {s.enabled && !s.url && <span className="text-xs text-danger">On, but no URL — hidden</span>}
             </div>
             <div className="flex items-center gap-3">
               <Toggle label={s.enabled ? "Shown" : "Hidden"} checked={s.enabled} onChange={(v) => set(i, { enabled: v })} />

@@ -53,7 +53,7 @@ export default function AdminLogin() {
             autoComplete="username"
             autoCapitalize="none"
             spellCheck={false}
-            className="mt-1.5 w-full rounded-lg border border-line bg-bg px-3 py-2.5 text-[15px] focus:border-accent focus:outline-none"
+            className="mt-1.5 w-full rounded-lg border border-field bg-elevated px-3 py-2.5 text-[15px] focus:border-accent focus:outline-none"
           />
         </label>
         <label className="mt-4 block text-sm font-medium">
@@ -63,11 +63,11 @@ export default function AdminLogin() {
             type="password"
             required
             autoComplete="current-password"
-            className="mt-1.5 w-full rounded-lg border border-line bg-bg px-3 py-2.5 text-[15px] focus:border-accent focus:outline-none"
+            className="mt-1.5 w-full rounded-lg border border-field bg-elevated px-3 py-2.5 text-[15px] focus:border-accent focus:outline-none"
           />
         </label>
         {error && (
-          <p role="alert" className="mt-3 text-sm text-red-600">
+          <p role="alert" className="mt-3 text-sm text-danger">
             {error}
           </p>
         )}

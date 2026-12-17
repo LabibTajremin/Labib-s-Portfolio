@@ -48,7 +48,7 @@ export function ProjectDetails({ project: p, className }: { project: Project; cl
         }}
         aria-haspopup="dialog"
         className={cn(
-          "group/sm inline-flex items-center gap-1.5 rounded-full border border-line px-3.5 py-1.5 text-sm font-medium transition-colors hover:border-fg",
+          "group/sm inline-flex items-center gap-1.5 rounded-full border border-line-strong px-3.5 py-1.5 text-sm font-medium transition-colors hover:border-fg",
           className
         )}
       >
@@ -61,7 +61,7 @@ export function ProjectDetails({ project: p, className }: { project: Project; cl
           <AnimatePresence>
             {open && (
               <motion.div
-                className="fixed inset-0 z-[90] flex items-end justify-center bg-black/50 backdrop-blur-sm sm:items-center sm:p-6"
+                className="fixed inset-0 z-[90] flex items-end justify-center bg-scrim/60 backdrop-blur-sm sm:items-center sm:p-6"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
@@ -71,7 +71,7 @@ export function ProjectDetails({ project: p, className }: { project: Project; cl
                   role="dialog"
                   aria-modal="true"
                   aria-labelledby={`pd-${p.id}`}
-                  className="relative max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-t-3xl border border-line bg-bg p-6 shadow-2xl sm:rounded-3xl md:p-9"
+                  className="relative max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-t-3xl border border-line bg-bg p-6 shadow-[0_40px_80px_-30px_rgb(var(--shadow)/0.6)] sm:rounded-3xl md:p-9"
                   initial={{ y: 40, opacity: 0, scale: 0.98 }}
                   animate={{ y: 0, opacity: 1, scale: 1 }}
                   exit={{ y: 30, opacity: 0, scale: 0.98 }}
@@ -83,7 +83,7 @@ export function ProjectDetails({ project: p, className }: { project: Project; cl
                     type="button"
                     onClick={() => setOpen(false)}
                     aria-label="Close"
-                    className="absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full border border-line transition hover:rotate-90 hover:border-fg"
+                    className="absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full border border-line-strong transition hover:rotate-90 hover:border-fg"
                   >
                     <X className="h-4 w-4" aria-hidden />
                   </button>
@@ -151,7 +151,7 @@ export function ProjectDetails({ project: p, className }: { project: Project; cl
                         <figure key={t.company + t.quote.slice(0, 10)} className="rounded-2xl bg-surface p-5">
                           <span className="inline-flex gap-0.5" role="img" aria-label={`Rated ${t.rating} out of 5`}>
                             {[1, 2, 3, 4, 5].map((i) => (
-                              <Star key={i} aria-hidden className={cn("h-3.5 w-3.5", i <= t.rating ? "fill-accent text-accent" : "text-line")} />
+                              <Star key={i} aria-hidden className={cn("h-3.5 w-3.5", i <= t.rating ? "fill-accent text-accent" : "text-line-strong")} />
                             ))}
                           </span>
                           <blockquote className="mt-3 font-serif text-lg leading-snug">&ldquo;{t.quote}&rdquo;</blockquote>

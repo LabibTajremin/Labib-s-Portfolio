@@ -58,7 +58,7 @@ export function SocialCards({ links, className }: { links: SocialLink[]; classNa
             href={l.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex items-center gap-3 rounded-2xl border border-line bg-bg p-3 pr-4 transition duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-[0_12px_30px_-18px_rgb(var(--fg)/0.45)]"
+            className="group flex items-center gap-3 rounded-2xl border border-line bg-bg p-3 pr-4 transition duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-[0_12px_30px_-18px_rgb(var(--shadow)/0.45)]"
           >
             <span className="transition-transform duration-500 group-hover:rotate-[-6deg] group-hover:scale-105">
               <SocialAvatar link={l} />
@@ -90,7 +90,7 @@ export function SocialRow({ links, className }: { links: SocialLink[]; className
             rel="noopener noreferrer"
             aria-label={l.name}
             title={l.name}
-            className="grid h-10 w-10 place-items-center rounded-full border border-line text-muted transition duration-300 hover:-translate-y-0.5 hover:border-fg hover:bg-fg hover:text-bg"
+            className="grid h-10 w-10 place-items-center rounded-full border border-line-strong text-muted transition duration-300 hover:-translate-y-0.5 hover:border-fg hover:bg-fg hover:text-bg"
           >
             <SocialIcon id={l.id} className="h-4 w-4" />
           </a>

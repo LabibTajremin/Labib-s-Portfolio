@@ -15,10 +15,8 @@ const serif = Newsreader({
 });
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F6F4EF" },
-    { media: "(prefers-color-scheme: dark)", color: "#121211" }
-  ],
+  // Light by default; the script below and ThemeToggle keep it in step with the chosen theme.
+  themeColor: "#F6F1E8",
   width: "device-width",
   initialScale: 1
 };
@@ -57,6 +55,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className={`${sans.variable} ${serif.variable}`}>
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
+          {/* Runs right after next-themes has set the class, before first paint: address-bar colour matches the theme. */}
+          <script
+            dangerouslySetInnerHTML={{
+              __html:
+                "(function(){var d=document.documentElement.classList.contains('dark');var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',d?'#0D1322':'#F6F1E8')})()"
+            }}
+          />
           <MotionProvider>
             <a
               href="#main"

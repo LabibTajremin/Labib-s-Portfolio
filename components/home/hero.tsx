@@ -21,7 +21,7 @@ export function Hero() {
     <section aria-labelledby="hero-title" className="relative overflow-hidden">
       <div className="container-page grid items-center gap-14 pb-16 pt-14 md:pt-24 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-8">
-          <p className="rise-in inline-flex items-center gap-2 rounded-full border border-line bg-bg px-3 py-1.5 text-[13px] font-medium">
+          <p className="rise-in inline-flex items-center gap-2 rounded-full border border-line bg-elevated px-3 py-1.5 text-[13px] font-medium">
             <span className="pulse-dot h-2 w-2 rounded-full bg-accent" aria-hidden />
             {profile.availability}
           </p>
@@ -64,7 +64,7 @@ export function Hero() {
                   </span>
                 </div>
               )}
-              <div className="absolute inset-x-3 bottom-3 rounded-2xl border border-line bg-bg/95 px-4 py-3">
+              <div className="absolute inset-x-3 bottom-3 rounded-2xl border border-line bg-elevated/95 px-4 py-3">
                 <p className="text-sm font-medium">{profile.name}</p>
                 <p className="text-[13px] text-muted">
                   {profile.title} &middot; {profile.location}

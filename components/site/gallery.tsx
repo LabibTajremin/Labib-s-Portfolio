@@ -166,9 +166,9 @@ export function Gallery({ images, label, interval = 3200, priority, className, p
             >
               <span
                 className={cn(
-                  "relative block overflow-hidden border border-line bg-bg transition-shadow duration-700",
+                  "relative block overflow-hidden border border-line bg-elevated transition-shadow duration-700",
                   img.device === "phone" ? "rounded-[1.4rem]" : "rounded-xl",
-                  isCenter ? "shadow-[0_30px_60px_-20px_rgb(20_20_19/0.45)]" : "shadow-sm"
+                  isCenter ? "shadow-[0_30px_60px_-20px_rgb(var(--shadow)/0.45)]" : "shadow-[0_2px_6px_rgb(var(--shadow)/0.12)]"
                 )}
                 style={{ aspectRatio: `${img.width || 16} / ${img.height || 10}` }}
               >
@@ -202,7 +202,7 @@ export function Gallery({ images, label, interval = 3200, priority, className, p
           {images.map((img, i) => (
             <span
               key={img.src + "dot" + i}
-              className={cn("block h-1.5 rounded-full transition-all duration-500", i === active ? "w-5 bg-accent" : "w-1.5 bg-line")}
+              className={cn("block h-1.5 rounded-full transition-all duration-500", i === active ? "w-5 bg-accent" : "w-1.5 bg-line-strong")}
             />
           ))}
         </div>
@@ -223,7 +223,7 @@ export function Gallery({ images, label, interval = 3200, priority, className, p
               <span
                 className={cn(
                   "block h-2 rounded-full transition-all duration-500",
-                  i === active ? "w-7 bg-accent" : "w-2 bg-line group-hover:bg-muted"
+                  i === active ? "w-7 bg-accent" : "w-2 bg-field group-hover:bg-muted"
                 )}
               />
             </button>
@@ -345,7 +345,7 @@ function Lightbox({
       {img && (
         <motion.div
           key="lightbox"
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/75 p-4 backdrop-blur-md md:p-10"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-scrim/80 p-4 backdrop-blur-md md:p-10"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -388,7 +388,7 @@ function Lightbox({
                 className="mx-auto h-auto max-h-[82vh] w-auto max-w-full rounded-xl object-contain shadow-2xl"
               />
             )}
-            <p className="mt-4 text-center text-sm text-white/75">{img.alt}</p>
+            <p className="mt-4 text-center text-sm text-on-scrim/85">{img.alt}</p>
           </motion.div>
 
           <button
@@ -396,7 +396,7 @@ function Lightbox({
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-full bg-white/10 text-white transition hover:rotate-90 hover:bg-white/20"
+            className="absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-full bg-on-scrim/10 text-on-scrim transition hover:rotate-90 hover:bg-on-scrim/20"
           >
             <X className="h-5 w-5" aria-hidden />
           </button>
@@ -409,7 +409,7 @@ function Lightbox({
                   e.stopPropagation();
                   onIndex(((index ?? 0) - 1 + n) % n);
                 }}
-                className="absolute left-3 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-white/10 text-white transition hover:-translate-x-0.5 hover:bg-white/20"
+                className="absolute left-3 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-on-scrim/10 text-on-scrim transition hover:-translate-x-0.5 hover:bg-on-scrim/20"
               >
                 <ChevronLeft className="h-5 w-5" aria-hidden />
               </button>
@@ -420,7 +420,7 @@ function Lightbox({
                   e.stopPropagation();
                   onIndex(((index ?? 0) + 1) % n);
                 }}
-                className="absolute right-3 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-white/10 text-white transition hover:translate-x-0.5 hover:bg-white/20"
+                className="absolute right-3 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-on-scrim/10 text-on-scrim transition hover:translate-x-0.5 hover:bg-on-scrim/20"
               >
                 <ChevronRight className="h-5 w-5" aria-hidden />
               </button>

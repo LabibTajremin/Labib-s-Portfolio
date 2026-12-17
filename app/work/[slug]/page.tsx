@@ -61,7 +61,7 @@ function Bullets({ items }: { items: string[] }) {
 
 function Diagram({ d }: { d: ArchitectureDiagram }) {
   const Box = ({ name, note }: { name: string; note: string }) => (
-    <div className="rounded-lg border border-line bg-bg px-4 py-3">
+    <div className="rounded-lg border border-line bg-elevated px-4 py-3">
       <p className="text-sm font-medium">{name}</p>
       <p className="text-[13px] text-muted">{note}</p>
     </div>
