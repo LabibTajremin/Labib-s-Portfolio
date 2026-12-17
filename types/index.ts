@@ -13,6 +13,8 @@ export interface Profile {
   availability: string;
   /** Profile photo (path under /public or https URL). Empty = monogram. */
   photo: string;
+  /** Resume PDF (path under /public or https URL). Empty = /resume.pdf. */
+  resume?: string;
 }
 
 export type SocialId =

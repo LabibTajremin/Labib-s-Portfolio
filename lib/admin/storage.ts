@@ -125,6 +125,7 @@ export function referencedImages(site: SiteContent, projects: Project[]): Set<st
     if (src && src.startsWith("/")) out.add(src);
   };
   add(site.profile.photo);
+  add(site.profile.resume);
   site.socials.forEach((s) => add(s.avatar));
   projects.forEach((p) =>
     p.screenshots?.forEach((s) => {
@@ -137,5 +138,5 @@ export function referencedImages(site: SiteContent, projects: Project[]): Set<st
 
 /** Only files the admin panel itself manages may be deleted. */
 export function isManagedImage(src: string) {
-  return /^\/(uploads|projects)\/[\w\-./]+\.(webp|png|jpe?g|gif|avif|mp4|webm)$/i.test(src) && !src.includes("..");
+  return /^\/(uploads|projects)\/[\w\-./]+\.(webp|png|jpe?g|gif|avif|mp4|webm|pdf)$/i.test(src) && !src.includes("..");
 }

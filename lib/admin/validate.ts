@@ -37,7 +37,8 @@ export function validateSite(input: unknown): SiteContent {
       email: str(p.email, "Email", 200),
       phone: str(p.phone, "Phone", 60),
       availability: str(p.availability, "Availability", 200),
-      photo: url(p.photo, "Photo")
+      photo: url(p.photo, "Photo"),
+      resume: opt(url(p.resume, "Resume"))
     },
     socials: (s.socials ?? []).map((l, i) => ({
       id: l.id,
