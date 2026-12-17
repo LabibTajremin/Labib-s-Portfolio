@@ -61,17 +61,61 @@ export function ProfileEditor({ site, onChange }: Props) {
       <Card title="About" description="Short first-person paragraphs.">
         <Lines label="Paragraphs" value={p.about} onChange={(v) => set({ about: v })} rows={6} hint="One paragraph per line." />
       </Card>
-      <Card title="Stack" description="The list under About." actions={<AddButton onClick={() => onChange({ ...site, stack: [...site.stack, { area: "", line: "" }] })}>Add</AddButton>}>
-        {site.stack.map((s, i) => (
-          <div key={i} className="flex items-end gap-3">
-            <div className="grid flex-1 gap-3 md:grid-cols-[180px_1fr]">
-              <Text label="Area" value={s.area} onChange={(v) => onChange({ ...site, stack: site.stack.map((x, j) => (j === i ? { ...x, area: v } : x)) })} />
-              <Text label="Tools" value={s.line} onChange={(v) => onChange({ ...site, stack: site.stack.map((x, j) => (j === i ? { ...x, line: v } : x)) })} />
-            </div>
-            <ListControls i={i} n={site.stack.length} onMove={(to) => onChange({ ...site, stack: moveItem(site.stack, i, to) })} onRemove={() => onChange({ ...site, stack: site.stack.filter((_, j) => j !== i) })} />
+    </div>
+  );
+}
+
+export function SkillsEditor({ site, onChange }: Props) {
+  type Cat = SiteContent["skills"][number];
+  const skills = site.skills ?? [];
+  const setCat = (i: number, patch: Partial<Cat>) =>
+    onChange((s) => ({ ...s, skills: s.skills.map((c, j) => (j === i ? { ...c, ...patch } : c)) }));
+  return (
+    <div className="space-y-6">
+      <p className="text-sm text-muted">
+        The skills band under the hero. Categories become tabs; each has groups of names. Names only, no versions or levels.
+      </p>
+      {skills.map((c, i) => (
+        <Card
+          key={i}
+          title={c.title || `Category ${i + 1}`}
+          actions={
+            <ListControls
+              i={i}
+              n={skills.length}
+              onMove={(to) => onChange((s) => ({ ...s, skills: moveItem(s.skills, i, to) }))}
+              onRemove={() => onChange((s) => ({ ...s, skills: s.skills.filter((_, j) => j !== i) }))}
+            />
+          }
+        >
+          <div className="grid gap-4 md:grid-cols-2">
+            <Text label="Category" value={c.title} onChange={(v) => setCat(i, { title: v })} />
+            <Text label="Short note" value={c.note} onChange={(v) => setCat(i, { note: v })} hint="e.g. Languages and frameworks" />
           </div>
-        ))}
-      </Card>
+          {c.groups.map((g, gi) => (
+            <div key={gi} className="flex items-end gap-3 border-t border-line pt-4">
+              <div className="grid flex-1 gap-3 md:grid-cols-[200px_1fr]">
+                <Text label="Group" value={g.name} onChange={(v) => setCat(i, { groups: c.groups.map((x, j) => (j === gi ? { ...x, name: v } : x)) })} />
+                <Tags label="Skills" value={g.items} onChange={(v) => setCat(i, { groups: c.groups.map((x, j) => (j === gi ? { ...x, items: v } : x)) })} hint="Comma separated." />
+              </div>
+              <ListControls
+                i={gi}
+                n={c.groups.length}
+                onMove={(to) => setCat(i, { groups: moveItem(c.groups, gi, to) })}
+                onRemove={() => setCat(i, { groups: c.groups.filter((_, j) => j !== gi) })}
+              />
+            </div>
+          ))}
+          <AddButton onClick={() => setCat(i, { groups: [...c.groups, { name: "", items: [] }] })}>Add group</AddButton>
+        </Card>
+      ))}
+      <AddButton
+        onClick={() =>
+          onChange((s) => ({ ...s, skills: [...(s.skills ?? []), { id: `skills-${Date.now().toString(36)}`, title: "", note: "", groups: [{ name: "", items: [] }] }] }))
+        }
+      >
+        Add category
+      </AddButton>
     </div>
   );
 }

@@ -10,7 +10,7 @@ near-black, one deep-teal accent; Newsreader for headings, Inter for text; light
 
 | Path | What |
 |---|---|
-| `content/site.json` | Profile, socials, stack, services, process, experience, education. Edited from `/admin`. |
+| `content/site.json` | Profile, socials, skills (category → groups → items), services, process, experience, education. Projects also hold testimonials, live links and video slides. Edited from `/admin`. |
 | `content/projects.json` | Projects, in display order. `featured: true` puts one on Home (3–4 is ideal); every project is on `/work`. |
 | `app/work/page.tsx` | All projects, with filters. `app/work/[slug]/` is each project's page and OG image. |
 | `app/admin/`, `components/admin/` | The admin panel. `app/api/admin/*` saves through `lib/admin/storage.ts`. |

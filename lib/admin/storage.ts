@@ -126,11 +126,16 @@ export function referencedImages(site: SiteContent, projects: Project[]): Set<st
   };
   add(site.profile.photo);
   site.socials.forEach((s) => add(s.avatar));
-  projects.forEach((p) => p.screenshots?.forEach((s) => add(s.src)));
+  projects.forEach((p) =>
+    p.screenshots?.forEach((s) => {
+      add(s.src);
+      add(s.poster);
+    })
+  );
   return out;
 }
 
 /** Only files the admin panel itself manages may be deleted. */
 export function isManagedImage(src: string) {
-  return /^\/(uploads|projects)\/[\w\-./]+\.(webp|png|jpe?g|gif|avif)$/i.test(src) && !src.includes("..");
+  return /^\/(uploads|projects)\/[\w\-./]+\.(webp|png|jpe?g|gif|avif|mp4|webm)$/i.test(src) && !src.includes("..");
 }

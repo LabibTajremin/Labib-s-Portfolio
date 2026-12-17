@@ -4,8 +4,9 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { Check, ExternalLink, Loader2, LogOut, RotateCcw, Save } from "lucide-react";
 import { AdminContext, type AdminCtx, compressImage } from "@/components/admin/fields";
+import { readVideo } from "@/components/admin/image-utils";
 import { ProjectsEditor } from "@/components/admin/projects-editor";
-import { ExperienceEditor, ProfileEditor, ServicesEditor, SocialsEditor } from "@/components/admin/site-editors";
+import { ExperienceEditor, ProfileEditor, ServicesEditor, SkillsEditor, SocialsEditor } from "@/components/admin/site-editors";
 import type { Project, SiteContent } from "@/types";
 import { cn } from "@/lib/utils";
 
@@ -15,6 +16,7 @@ type Upload = { path: string; blobSha?: string };
 const TABS = [
   { id: "projects", label: "Projects" },
   { id: "profile", label: "Profile & about" },
+  { id: "skills", label: "Skills" },
   { id: "socials", label: "Social links" },
   { id: "services", label: "Services" },
   { id: "experience", label: "Experience" }
@@ -66,7 +68,7 @@ export function AdminApp() {
       repoRawBase: loaded ? `https://raw.githubusercontent.com/${loaded.repo}/${loaded.branch}` : "",
       imageSrc: (src) => previews.current.get(src) ?? src,
       upload: async (file, folder, maxDim = 2000) => {
-        const c = await compressImage(file, maxDim);
+        const c = file.type.startsWith("video/") ? await readVideo(file) : await compressImage(file, maxDim);
         const res = await fetch("/api/admin/upload", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -211,6 +213,7 @@ export function AdminApp() {
           {tab === "projects" && <ProjectsEditor projects={projects} onChange={setProjects as React.Dispatch<React.SetStateAction<Project[]>>} />}
           <div className="mx-auto max-w-4xl">
             {tab === "profile" && <ProfileEditor site={site} onChange={setSite as React.Dispatch<React.SetStateAction<SiteContent>>} />}
+            {tab === "skills" && <SkillsEditor site={site} onChange={setSite as React.Dispatch<React.SetStateAction<SiteContent>>} />}
             {tab === "socials" && <SocialsEditor site={site} onChange={setSite as React.Dispatch<React.SetStateAction<SiteContent>>} />}
             {tab === "services" && <ServicesEditor site={site} onChange={setSite as React.Dispatch<React.SetStateAction<SiteContent>>} />}
             {tab === "experience" && <ExperienceEditor site={site} onChange={setSite as React.Dispatch<React.SetStateAction<SiteContent>>} />}

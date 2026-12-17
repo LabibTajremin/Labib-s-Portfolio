@@ -32,3 +32,21 @@ function toBase64(blob: Blob): Promise<string> {
     r.readAsDataURL(blob);
   });
 }
+
+/** Videos are uploaded as-is (no re-encoding), so keep them short: 3 MB fits Vercel's request limit after base64. */
+export const MAX_VIDEO_BYTES = 3 * 1024 * 1024;
+
+export async function readVideo(file: File): Promise<Compressed & { duration: number }> {
+  if (!/^video\/(mp4|webm)$/.test(file.type)) throw new Error("Use an MP4 or WebM video");
+  if (file.size > MAX_VIDEO_BYTES) throw new Error("Videos must be under 3 MB. A 3–5 second clip at 1280 px wide is plenty.");
+  const previewUrl = URL.createObjectURL(file);
+  const meta = await new Promise<{ width: number; height: number; duration: number }>((resolve, reject) => {
+    const v = document.createElement("video");
+    v.preload = "metadata";
+    v.muted = true;
+    v.onloadedmetadata = () => resolve({ width: v.videoWidth, height: v.videoHeight, duration: v.duration });
+    v.onerror = () => reject(new Error("Could not read this video"));
+    v.src = previewUrl;
+  });
+  return { data: await toBase64(file), type: file.type, name: file.name, previewUrl, ...meta };
+}

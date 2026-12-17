@@ -1,7 +1,8 @@
 import Image from "next/image";
 import { ButtonLink } from "@/components/site/button";
 import { SocialRow } from "@/components/site/socials";
-import { initials, profile, projects, site, visibleSocials } from "@/lib/content";
+import { initials, profile, site, visibleSocials } from "@/lib/content";
+import { Skills } from "@/components/home/skills";
 
 function Words({ text }: { text: string }) {
   return (
@@ -16,7 +17,6 @@ function Words({ text }: { text: string }) {
 }
 
 export function Hero() {
-  const tech = Array.from(new Set(projects.flatMap((p) => p.stack))).slice(0, 28);
   return (
     <section aria-labelledby="hero-title" className="relative overflow-hidden">
       <div className="container-page grid items-center gap-14 pb-16 pt-14 md:pt-24 lg:grid-cols-12 lg:gap-10">
@@ -83,16 +83,7 @@ export function Hero() {
         ))}
       </div>
 
-      <div className="marquee overflow-hidden border-y border-line bg-surface py-4" aria-label="Technologies I use">
-        <ul className="marquee-track flex w-max gap-10 whitespace-nowrap">
-          {[...tech, ...tech].map((t, i) => (
-            <li key={i} aria-hidden={i >= tech.length} className="flex items-center gap-10 font-serif text-xl text-muted md:text-2xl">
-              {t}
-              <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
-            </li>
-          ))}
-        </ul>
-      </div>
+      <Skills skills={site.skills} />
     </section>
   );
 }

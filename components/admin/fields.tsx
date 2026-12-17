@@ -155,6 +155,9 @@ export function AdminImg({ src, alt = "", className }: { src: string; alt?: stri
   const { imageSrc, repoRawBase } = useAdmin();
   const [fallback, setFallback] = useState(false);
   const resolved = fallback && src.startsWith("/") ? `${repoRawBase}/public${src}` : imageSrc(src);
+  if (/\.(mp4|webm)$/i.test(src)) {
+    return <video src={resolved} aria-label={alt} className={className} muted loop autoPlay playsInline onError={() => !fallback && setFallback(true)} />;
+  }
   return <img src={resolved} alt={alt} className={className} onError={() => !fallback && setFallback(true)} />;
 }
 

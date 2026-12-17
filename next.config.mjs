@@ -8,6 +8,12 @@ const nextConfig = {
       { protocol: "https", hostname: "**" }
     ]
   },
+  async redirects() {
+    return [
+      { source: "/work/maapkathi", destination: "/work/studio-profile", permanent: true },
+      { source: "/work/maapkathi-wordpress", destination: "/work/studio-profile", permanent: true }
+    ];
+  },
   experimental: {
     optimizePackageImports: ["lucide-react", "framer-motion"]
   }

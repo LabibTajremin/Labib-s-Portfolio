@@ -5,6 +5,8 @@ import Link from "next/link";
 import { ArrowUpRight, Star } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ProjectMedia } from "@/components/site/project-media";
+import { ProjectDetails } from "@/components/site/project-details";
+import { liveLinksOf } from "@/lib/project-links";
 import type { Project } from "@/types";
 import { cn } from "@/lib/utils";
 
@@ -84,6 +86,21 @@ export function ProjectsBrowser({ projects }: { projects: Project[] }) {
                 <p className="mt-2 text-[15px] leading-relaxed text-muted">{p.summary}</p>
                 <p className="mt-3 text-sm font-medium text-accent">{p.stack.slice(0, 3).join(" \u00b7 ")}</p>
               </Link>
+              <div className="mt-4 flex flex-wrap items-center gap-2">
+                <ProjectDetails project={p} />
+                {liveLinksOf(p).map((l) => (
+                  <a
+                    key={l.url}
+                    href={l.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-sm text-muted transition-colors hover:text-fg"
+                  >
+                    {l.host}
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+                  </a>
+                ))}
+              </div>
             </motion.li>
           ))}
         </AnimatePresence>

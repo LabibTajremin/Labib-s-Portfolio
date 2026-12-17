@@ -16,10 +16,24 @@ type Props = {
   interval?: number;
   priority?: boolean;
   className?: string;
+  /**
+   * Passive mode for cards that are themselves links: slides still play on
+   * their own, but nothing inside is clickable and there is no lightbox.
+   */
+  passive?: boolean;
 };
 
 /** Slide height and horizontal step, both in % of the gallery width (bigger on phones). */
-const SIZES = { wide: { h: 44, step: 36 }, narrow: { h: 56, step: 40 } };
+const SIZES = {
+  wide: { h: 44, step: 36, max: 66 },
+  narrow: { h: 56, step: 40, max: 80 },
+  card: { h: 56, step: 38, max: 78 }
+};
+
+/** A video slide that never ends (or fails) still moves on after this long. */
+const VIDEO_FALLBACK = 12000;
+
+const isVideo = (img: Screenshot) => img.kind === "video" || /\.(mp4|webm)$/i.test(img.src);
 
 function useNarrow() {
   const [narrow, setNarrow] = useState(false);
@@ -50,14 +64,15 @@ function usePrefersReducedMotion() {
  * its own while on screen, pauses on hover/focus, and opens any image in a
  * lightbox on click. Dots underneath, no numbers.
  */
-export function Gallery({ images, label, interval = 3200, priority, className }: Props) {
+export function Gallery({ images, label, interval = 3200, priority, className, passive = false }: Props) {
   const n = images.length;
   const [active, setActive] = useState(0);
   const [inView, setInView] = useState(false);
   const [paused, setPaused] = useState(false);
   const [zoomed, setZoomed] = useState<number | null>(null);
   const reduced = usePrefersReducedMotion();
-  const { h: SLIDE_H, step: STEP } = SIZES[useNarrow() ? "narrow" : "wide"];
+  const narrow = useNarrow();
+  const { h: SLIDE_H, step: STEP, max: MAX_W } = SIZES[passive ? "card" : narrow ? "narrow" : "wide"];
   const rootRef = useRef<HTMLDivElement>(null);
   const dragStart = useRef<number | null>(null);
 
@@ -73,11 +88,15 @@ export function Gallery({ images, label, interval = 3200, priority, className }:
     return () => io.disconnect();
   }, []);
 
+  const playing = n > 1 && inView && !paused && !reduced && zoomed === null;
+  const activeIsVideo = n > 0 && isVideo(images[active]!);
+
   useEffect(() => {
-    if (n < 2 || !inView || paused || reduced || zoomed !== null) return;
-    const t = window.setTimeout(next, interval);
+    if (!playing) return;
+    // A video slide advances when the clip ends; the timer is only a safety net.
+    const t = window.setTimeout(next, activeIsVideo ? VIDEO_FALLBACK : interval);
     return () => window.clearTimeout(t);
-  }, [n, inView, paused, reduced, zoomed, next, interval, active]);
+  }, [playing, activeIsVideo, next, interval, active]);
 
   if (n === 0) return null;
 
@@ -92,7 +111,7 @@ export function Gallery({ images, label, interval = 3200, priority, className }:
   return (
     <div
       ref={rootRef}
-      className={cn("select-none", className)}
+      className={cn("isolate select-none", className)}
       role="region"
       aria-roledescription="carousel"
       aria-label={`${label} screenshots`}
@@ -106,7 +125,10 @@ export function Gallery({ images, label, interval = 3200, priority, className }:
       }}
     >
       <div
-        className="relative aspect-[16/13] w-full touch-pan-y overflow-hidden rounded-3xl bg-surface md:aspect-[16/9.5]"
+        className={cn(
+          "relative w-full touch-pan-y overflow-hidden rounded-3xl bg-surface",
+          passive ? "aspect-[16/11] border border-line" : "aspect-[16/13] md:aspect-[16/9.5]"
+        )}
         onPointerDown={(e) => (dragStart.current = e.clientX)}
         onPointerUp={(e) => {
           if (dragStart.current === null) return;
@@ -121,18 +143,17 @@ export function Gallery({ images, label, interval = 3200, priority, className }:
           const isCenter = d === 0;
           // Every slide is the same height; width follows the image's own shape.
           const ratio = (img.width || 16) / (img.height || 10);
-          const width = Math.min(SLIDE_H > 50 ? 80 : 66, SLIDE_H * ratio);
+          const width = Math.min(MAX_W, SLIDE_H * ratio);
           return (
-            <button
+            <SlideFrame
               key={img.src + i}
-              type="button"
+              passive={passive}
               onClick={() => (isCenter ? setZoomed(i) : go(i))}
-              aria-label={isCenter ? `Zoom in: ${img.alt}` : `Show image: ${img.alt}`}
-              aria-hidden={!visible}
-              tabIndex={visible ? 0 : -1}
+              label={isCenter ? `Zoom in: ${img.alt}` : `Show image: ${img.alt}`}
+              visible={visible}
               className={cn(
                 "absolute top-1/2 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]",
-                isCenter ? "cursor-zoom-in" : "cursor-pointer"
+                !passive && (isCenter ? "cursor-zoom-in" : "cursor-pointer")
               )}
               style={{
                 width: `${width}%`,
@@ -151,22 +172,43 @@ export function Gallery({ images, label, interval = 3200, priority, className }:
                 )}
                 style={{ aspectRatio: `${img.width || 16} / ${img.height || 10}` }}
               >
-                <Image
-                  src={img.src}
-                  alt={img.alt}
-                  fill
-                  sizes={img.device === "phone" ? "(min-width: 1024px) 260px, 30vw" : "(min-width: 1024px) 720px, 70vw"}
-                  priority={priority && i === 0}
-                  draggable={false}
-                  className="object-cover object-top"
-                />
+                {isVideo(img) ? (
+                  <SlideVideo img={img} play={isCenter && playing} onEnded={next} />
+                ) : (
+                  <Image
+                    src={img.src}
+                    alt={img.alt}
+                    fill
+                    sizes={
+                      passive
+                        ? "(min-width: 1024px) 300px, 70vw"
+                        : img.device === "phone"
+                          ? "(min-width: 1024px) 260px, 30vw"
+                          : "(min-width: 1024px) 720px, 70vw"
+                    }
+                    priority={priority && i === 0}
+                    draggable={false}
+                    className="object-cover object-top"
+                  />
+                )}
               </span>
-            </button>
+            </SlideFrame>
           );
         })}
       </div>
 
-      {n > 1 && (
+      {n > 1 && passive && (
+        <div className="mt-3 flex items-center justify-center gap-1.5" aria-hidden>
+          {images.map((img, i) => (
+            <span
+              key={img.src + "dot" + i}
+              className={cn("block h-1.5 rounded-full transition-all duration-500", i === active ? "w-5 bg-accent" : "w-1.5 bg-line")}
+            />
+          ))}
+        </div>
+      )}
+
+      {n > 1 && !passive && (
         <div className="mt-5 flex items-center justify-center gap-2" role="tablist" aria-label="Choose image">
           {images.map((img, i) => (
             <button
@@ -189,8 +231,72 @@ export function Gallery({ images, label, interval = 3200, priority, className }:
         </div>
       )}
 
-      <Lightbox images={images} index={zoomed} onClose={() => setZoomed(null)} onIndex={setZoomed} />
+      {!passive && <Lightbox images={images} index={zoomed} onClose={() => setZoomed(null)} onIndex={setZoomed} />}
     </div>
+  );
+}
+
+/** A clickable slide, or a plain one inside link cards. */
+function SlideFrame({
+  passive,
+  onClick,
+  label,
+  visible,
+  className,
+  style,
+  children
+}: {
+  passive: boolean;
+  onClick: () => void;
+  label: string;
+  visible: boolean;
+  className: string;
+  style: React.CSSProperties;
+  children: React.ReactNode;
+}) {
+  if (passive) {
+    return (
+      <span aria-hidden={!visible} className={className} style={style}>
+        {children}
+      </span>
+    );
+  }
+  return (
+    <button type="button" onClick={onClick} aria-label={label} aria-hidden={!visible} tabIndex={visible ? 0 : -1} className={className} style={style}>
+      {children}
+    </button>
+  );
+}
+
+/**
+ * Short muted clip. Plays from the start while it is the centre slide and the
+ * gallery is playing; tells the gallery when it ends so the slide moves on.
+ */
+function SlideVideo({ img, play, onEnded }: { img: Screenshot; play: boolean; onEnded: () => void }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    if (play) {
+      v.currentTime = 0;
+      v.play().catch(() => {});
+    } else {
+      v.pause();
+    }
+  }, [play]);
+  return (
+    <video
+      ref={ref}
+      // "#t=0.1" makes browsers paint the first frame when there is no poster.
+      src={img.poster ? img.src : `${img.src}#t=0.1`}
+      poster={img.poster}
+      muted
+      playsInline
+      preload="metadata"
+      aria-label={img.alt}
+      onEnded={() => play && onEnded()}
+      className="absolute inset-0 h-full w-full object-cover object-top"
+    />
   );
 }
 
@@ -257,15 +363,31 @@ function Lightbox({
             transition={{ type: "spring", stiffness: 260, damping: 26 }}
             onClick={(e) => e.stopPropagation()}
           >
-            <Image
-              src={img.src}
-              alt={img.alt}
-              width={img.width || 1600}
-              height={img.height || 1000}
-              sizes="(min-width: 1200px) 1150px, 100vw"
-              priority
-              className="mx-auto h-auto max-h-[82vh] w-auto max-w-full rounded-xl object-contain shadow-2xl"
-            />
+            {isVideo(img) ? (
+              <video
+                src={img.src}
+                poster={img.poster}
+                width={img.width || 1600}
+                height={img.height || 1000}
+                autoPlay
+                muted
+                loop
+                playsInline
+                controls
+                aria-label={img.alt}
+                className="mx-auto h-auto max-h-[82vh] w-auto max-w-full rounded-xl object-contain shadow-2xl"
+              />
+            ) : (
+              <Image
+                src={img.src}
+                alt={img.alt}
+                width={img.width || 1600}
+                height={img.height || 1000}
+                sizes="(min-width: 1200px) 1150px, 100vw"
+                priority
+                className="mx-auto h-auto max-h-[82vh] w-auto max-w-full rounded-xl object-contain shadow-2xl"
+              />
+            )}
             <p className="mt-4 text-center text-sm text-white/75">{img.alt}</p>
           </motion.div>
 

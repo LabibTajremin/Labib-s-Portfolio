@@ -38,10 +38,31 @@ export interface SocialLink {
   avatar: string;
 }
 
-export interface StackArea {
-  area: string;
-  /** One short line, no proficiency levels. */
-  line: string;
+/** Skills: category → groups → items. Names only, no versions or levels. */
+export interface SkillGroup {
+  name: string;
+  items: string[];
+}
+
+export interface SkillCategory {
+  id: string;
+  title: string;
+  /** Short line under the title, e.g. "Languages and frameworks". */
+  note: string;
+  groups: SkillGroup[];
+}
+
+/** A client quote, shown on that project only, and only once approved. */
+export interface Testimonial {
+  quote: string;
+  author: string;
+  role: string;
+  company: string;
+  url: string;
+  /** Stars out of 5. */
+  rating: number;
+  /** Off = hidden on the site (e.g. until the client has OK'd the wording). */
+  approved: boolean;
 }
 
 /** Who the work was for. Drives labels such as "Built at a company". */
@@ -72,6 +93,10 @@ export interface Screenshot {
   height: number;
   /** Frame hint: wide screens vs. phone screens. */
   device: "browser" | "phone";
+  /** "video" = short muted clip (mp4/webm). The slide advances when it ends. */
+  kind?: "image" | "video";
+  /** Still frame shown before a video plays. */
+  poster?: string;
 }
 
 export interface Project {
@@ -92,11 +117,15 @@ export interface Project {
   previewUrl?: string;
   repoUrl?: string;
   liveUrl?: string;
+  /** Live sites running this project (e.g. each client's site). Shown in "Show more" and on the case study. */
+  liveLinks?: { label: string; url: string }[];
   /** Real screenshots. When empty, an illustrative preview is shown instead. */
   screenshots?: Screenshot[];
   /** Note shown under real screenshots (e.g. "sample data"). */
   screenshotNote?: string;
   caseStudy?: CaseStudy;
+  /** Client quotes, shown on this project only. */
+  testimonials?: Testimonial[];
 }
 
 export interface ExperienceItem {
@@ -132,7 +161,7 @@ export interface ProcessStep {
 export interface SiteContent {
   profile: Profile;
   socials: SocialLink[];
-  stack: StackArea[];
+  skills: SkillCategory[];
   services: Service[];
   process: ProcessStep[];
   experience: ExperienceItem[];

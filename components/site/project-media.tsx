@@ -10,14 +10,14 @@ import {
   MaapkathiStudioPreview,
   RootLogicCommercePreview
 } from "@/components/project-previews";
-import type { Project, Screenshot } from "@/types";
+import type { Project } from "@/types";
 import { cn } from "@/lib/utils";
 import { Gallery } from "@/components/site/gallery";
 
 /** Illustrative previews, used until real screenshots can be shown. */
 const previews: Record<string, () => JSX.Element> = {
   "root-logic-commerce": RootLogicCommercePreview,
-  maapkathi: MaapkathiStudioPreview,
+  "studio-profile": MaapkathiStudioPreview,
   "academic-lab-platform": AcademicLabPreview,
   "decentralized-delivery": DecentralizedDeliveryPreview,
   "ecommerce-saas": EcommerceSaasPreview,
@@ -69,6 +69,9 @@ export function ProjectMedia({
   compact?: boolean;
 }) {
   const shots = project.screenshots ?? [];
+  if (shots.length > 1 && compact) {
+    return <Gallery images={shots} label={project.title} passive />;
+  }
   if (shots.length && !compact) {
     return (
       <figure>
@@ -78,16 +81,20 @@ export function ProjectMedia({
     );
   }
   if (shots.length) {
-    const s = shots.find((x) => x.device === "browser") ?? shots[0]!;
+    const s = shots[0]!;
     return (
       <div className="relative aspect-[16/11] overflow-hidden rounded-3xl border border-line bg-surface">
-        <Image
-          src={s.src}
-          alt={s.alt}
-          fill
-          sizes="(min-width: 1024px) 380px, 90vw"
-          className={cn("transition-transform duration-700 group-hover:scale-[1.04]", s.device === "phone" ? "object-contain py-4" : "object-cover object-top")}
-        />
+        {s.kind === "video" ? (
+          <video src={s.src} poster={s.poster} muted loop autoPlay playsInline aria-label={s.alt} className="h-full w-full object-cover object-top" />
+        ) : (
+          <Image
+            src={s.src}
+            alt={s.alt}
+            fill
+            sizes="(min-width: 1024px) 380px, 90vw"
+            className={cn("transition-transform duration-700 group-hover:scale-[1.04]", s.device === "phone" ? "object-contain py-4" : "object-cover object-top")}
+          />
+        )}
       </div>
     );
   }
