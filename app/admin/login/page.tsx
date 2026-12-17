@@ -1,11 +1,18 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Loader2, Lock } from "lucide-react";
 
 export default function AdminLogin() {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+
+  // Errors from the no-script form fallback come back as ?error=…
+  useEffect(() => {
+    const code = new URLSearchParams(window.location.search).get("error");
+    if (code === "wrong") setError("Wrong username or password");
+    if (code === "setup") setError("Admin is not set up yet. Add the environment variables in Vercel.");
+  }, []);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -30,7 +37,7 @@ export default function AdminLogin() {
 
   return (
     <main className="grid min-h-screen place-items-center px-6">
-      <form onSubmit={onSubmit} className="w-full max-w-sm rounded-3xl border border-line bg-bg p-8 shadow-sm">
+      <form method="post" action="/api/admin/login" onSubmit={onSubmit} className="w-full max-w-sm rounded-3xl border border-line bg-bg p-8 shadow-sm">
         <span className="grid h-12 w-12 place-items-center rounded-full bg-surface">
           <Lock className="h-5 w-5" />
         </span>
