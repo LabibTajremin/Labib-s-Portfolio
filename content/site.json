@@ -99,7 +99,8 @@
   ],
   "settings": {
     "skillsInterval": 7,
-    "testimonialsInterval": 20
+    "testimonialsInterval": 20,
+    "socialsInterval": 3
   },
   "skills": [
     {
@@ -355,7 +356,8 @@
         "Azure Functions",
         "Azure DevOps",
         "SQL Server"
-      ]
+      ],
+      "logo": "/uploads/428672350-846209597308250-26170214555776-mxs0kb27.webp"
     },
     {
       "id": "relisource",
@@ -368,7 +370,8 @@
         "ASP.NET Core",
         "Angular",
         "SQL Server"
-      ]
+      ],
+      "logo": "/uploads/907799345-1726978159437077-2441009754866-mxs0kgo1.webp"
     },
     {
       "id": "adipster",
@@ -380,7 +383,8 @@
         ".NET",
         "C#",
         "SQL Server"
-      ]
+      ],
+      "logo": "/uploads/1630662902081-mxs0klr8.webp"
     }
   ],
   "education": [
@@ -388,7 +392,8 @@
       "degree": "BSc in Computer Science & Engineering",
       "school": "United International University",
       "period": "2016 — 2020",
-      "grade": "CGPA 3.87"
+      "grade": "CGPA 3.87",
+      "logo": "/uploads/312308865-507861781367882-36672331836806-mxs0kr29.webp"
     }
   ]
 }
