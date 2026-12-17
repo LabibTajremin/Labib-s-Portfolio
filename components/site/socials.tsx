@@ -111,25 +111,3 @@ export function SocialCards({ links, className }: { links: SocialLink[]; classNa
     </ul>
   );
 }
-
-/** Small round icon links (footer, hero). */
-export function SocialRow({ links, className }: { links: SocialLink[]; className?: string }) {
-  return (
-    <ul className={cn("flex flex-wrap items-center gap-2", className)}>
-      {links.map((l) => (
-        <li key={l.id}>
-          <a
-            href={l.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={l.name}
-            title={l.name}
-            className="grid h-10 w-10 place-items-center rounded-full border border-line-strong text-muted transition duration-300 hover:-translate-y-0.5 hover:border-fg hover:bg-fg hover:text-bg"
-          >
-            <SocialIcon id={l.id} className="h-4 w-4" />
-          </a>
-        </li>
-      ))}
-    </ul>
-  );
-}
