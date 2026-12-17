@@ -16,8 +16,8 @@ export function Footer() {
           <Link href="/work" className="draw-line hover:text-fg">
             All projects
           </Link>
-          <a href="/resume.pdf" className="draw-line hover:text-fg">
-            Résumé (PDF)
+          <a href={profile.resume || "/resume.pdf"} target="_blank" rel="noopener noreferrer" className="draw-line hover:text-fg">
+            Resume (PDF)
           </a>
           <SocialRow links={visibleSocials} />
         </div>

@@ -36,6 +36,13 @@ function toBase64(blob: Blob): Promise<string> {
 /** Videos are uploaded as-is (no re-encoding), so keep them short: 3 MB fits Vercel's request limit after base64. */
 export const MAX_VIDEO_BYTES = 3 * 1024 * 1024;
 
+/** A PDF is stored as is: no resizing, just a size check. */
+export async function readPdf(file: File): Promise<Compressed> {
+  if (file.type !== "application/pdf") throw new Error("Use a PDF file");
+  if (file.size > 3 * 1024 * 1024) throw new Error("The PDF must be under 3 MB. Export it again with smaller images, or use “Reduce file size”.");
+  return { data: await toBase64(file), type: file.type, name: file.name, previewUrl: URL.createObjectURL(file), width: 0, height: 0 };
+}
+
 export async function readVideo(file: File): Promise<Compressed & { duration: number }> {
   if (!/^video\/(mp4|webm)$/.test(file.type)) throw new Error("Use an MP4 or WebM video");
   if (file.size > MAX_VIDEO_BYTES) throw new Error("Videos must be under 3 MB. A 3–5 second clip at 1280 px wide is plenty.");

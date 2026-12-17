@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { ArrowDown, ArrowUp, ImagePlus, Loader2, Plus, Trash2, Undo2 } from "lucide-react";
+import { ArrowDown, ArrowUp, ExternalLink, FileText, FileUp, ImagePlus, Loader2, Plus, Trash2, Undo2 } from "lucide-react";
 import { AdminImg, Area, Card, ImageField, Lines, Tags, Text, Toggle, useAdmin } from "@/components/admin/fields";
 import { cn } from "@/lib/utils";
 import { initials } from "@/lib/initials";
@@ -122,7 +122,82 @@ function AddButton({ onClick, children }: { onClick: () => void; children: React
   );
 }
 
-export function ProfileEditor({ site, onChange, publishedPhoto = "" }: Props & { publishedPhoto?: string }) {
+const DEFAULT_RESUME = "/resume.pdf";
+const fileName = (src: string) => decodeURIComponent(src.split("/").pop() || src);
+
+/** Resume PDF behind the footer link: what is live now, and the new upload before it is published. */
+function ResumeField({ value, published, onChange }: { value: string; published: string; onChange: (src: string) => void }) {
+  const { upload, imageSrc } = useAdmin();
+  const ref = useRef<HTMLInputElement>(null);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState("");
+  const live = published || DEFAULT_RESUME;
+  const changed = value !== published;
+  const row = (src: string, caption: string, tone: "live" | "new", href: string) => (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="flex min-w-0 flex-1 items-center gap-3 rounded-lg border border-line bg-elevated px-3.5 py-3 text-sm transition-colors hover:border-fg"
+    >
+      <FileText className="h-5 w-5 shrink-0 text-accent" aria-hidden />
+      <span className="min-w-0 flex-1">
+        <span className="block truncate font-medium">{fileName(src)}</span>
+        <span className={cn("flex items-center gap-1.5 text-xs", tone === "live" ? "text-muted" : "text-highlight")}>
+          <span className={cn("h-1.5 w-1.5 rounded-full", tone === "live" ? "bg-accent" : "bg-highlight")} />
+          {caption}
+        </span>
+      </span>
+      <ExternalLink className="h-4 w-4 shrink-0 text-muted" aria-hidden />
+    </a>
+  );
+  return (
+    <div className="rounded-xl border border-line p-4">
+      <p className="text-sm font-medium">Resume (PDF)</p>
+      <p className="mt-0.5 text-xs text-muted">Opens from “Resume (PDF)” in the footer. PDF only, under 3 MB.</p>
+      <div className="mt-4 flex flex-col gap-2 sm:flex-row">
+        {row(live, "Live on the site now", "live", live)}
+        {changed && value && row(value, "New, not published yet", "new", imageSrc(value))}
+      </div>
+      <div className="mt-4 flex flex-wrap gap-2">
+        <button type="button" onClick={() => ref.current?.click()} disabled={busy} className="inline-flex items-center gap-1.5 rounded-full bg-fg px-3.5 py-1.5 text-sm text-bg hover:bg-accent">
+          {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <FileUp className="h-4 w-4" />}
+          {busy ? "Uploading…" : "Upload new resume"}
+        </button>
+        {changed && (
+          <button type="button" onClick={() => onChange(published)} className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-sm hover:border-fg">
+            <Undo2 className="h-4 w-4" /> Keep the current one
+          </button>
+        )}
+      </div>
+      {changed && <p className="mt-2 text-xs text-highlight">Click “Save &amp; publish” at the top to put the new resume live.</p>}
+      {err && <p className="mt-2 text-xs text-danger">{err}</p>}
+      <input
+        ref={ref}
+        type="file"
+        accept="application/pdf"
+        className="hidden"
+        onChange={async (e) => {
+          const f = e.target.files?.[0];
+          e.target.value = "";
+          if (!f) return;
+          setErr("");
+          setBusy(true);
+          try {
+            const r = await upload(f, "uploads");
+            onChange(r.src);
+          } catch (x) {
+            setErr((x as Error).message);
+          } finally {
+            setBusy(false);
+          }
+        }}
+      />
+    </div>
+  );
+}
+
+export function ProfileEditor({ site, onChange, publishedPhoto = "", publishedResume = "" }: Props & { publishedPhoto?: string; publishedResume?: string }) {
   const p = site.profile;
   const set = (patch: Partial<typeof p>) => onChange({ ...site, profile: { ...p, ...patch } });
   return (
@@ -147,6 +222,11 @@ export function ProfileEditor({ site, onChange, publishedPhoto = "" }: Props & {
           <Text label="Email" value={p.email} onChange={(v) => set({ email: v })} />
           <Text label="Phone" value={p.phone} onChange={(v) => set({ phone: v })} hint="Leave empty to hide it on the site." />
         </div>
+        <ResumeField
+          value={p.resume ?? ""}
+          published={publishedResume}
+          onChange={(v) => onChange((st) => ({ ...st, profile: { ...st.profile, resume: v } }))}
+        />
       </Card>
       <Card title="About" description="Short first-person paragraphs.">
         <Lines label="Paragraphs" value={p.about} onChange={(v) => set({ about: v })} rows={6} hint="One paragraph per line." />
