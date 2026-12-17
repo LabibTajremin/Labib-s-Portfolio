@@ -36,7 +36,7 @@ export function Hero() {
               See my work
             </ButtonLink>
             <ButtonLink href="#contact" variant="secondary">
-              Book a call
+              Get in touch
             </ButtonLink>
             <SocialRow links={visibleSocials} className="ml-1" />
           </div>

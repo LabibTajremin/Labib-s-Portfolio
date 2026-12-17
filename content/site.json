@@ -1,9 +1,9 @@
 {
   "profile": {
     "name": "Labib Tajremin",
-    "title": "Software engineer and entrepreneur",
-    "headline": "I build the software your business runs on.",
-    "intro": "Websites, online stores, POS and fintech systems, HR tools, SaaS products and mobile apps, designed, built, secured and supported by one accountable partner. Five years of shipping production software.",
+    "title": "Software Engineer",
+    "headline": "I build software that teams and businesses rely on.",
+    "intro": "Software engineer with five years in product teams, currently at VivaSoft. Outside the day job I build for clients too: web platforms, online stores, POS and fintech systems, HR tools and mobile apps, designed, built, secured and supported after launch.",
     "about": [
       "I’m a software engineer in Dhaka with five years of building production software, most of it inside product teams. At VivaSoft I’m part of the team behind a multi-tenant SaaS platform on .NET and Azure, where every client’s data lives in its own database.",
       "The work I enjoy most is the part that keeps software healthy after launch: clear architecture, careful reviews, security that is designed in rather than bolted on, and code the next engineer can pick up without a walkthrough.",
@@ -12,7 +12,7 @@
     "location": "Dhaka, Bangladesh",
     "email": "ltajremin@gmail.com",
     "phone": "+880 1911 294876",
-    "availability": "Taking on new projects",
+    "availability": "Open to new opportunities",
     "photo": ""
   },
   "socials": [
