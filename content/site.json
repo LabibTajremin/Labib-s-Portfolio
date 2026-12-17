@@ -83,9 +83,17 @@
     {
       "id": "fiverr",
       "name": "Fiverr",
+      "url": "https://www.threads.com/@labib_taz",
+      "handle": "labib_taz",
+      "enabled": true,
+      "avatar": "/uploads/whatsapp-image-2026-09-19-at-3-13-22-pm-mxrul80v.webp"
+    },
+    {
+      "id": "threads",
+      "name": "Threads",
       "url": "",
       "handle": "",
-      "enabled": false,
+      "enabled": true,
       "avatar": ""
     }
   ],
