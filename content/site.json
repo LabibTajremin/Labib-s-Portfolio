@@ -97,6 +97,10 @@
       "avatar": "/uploads/gemini-generated-image-6ec08555a50ce697-mxrvbn3v.webp"
     }
   ],
+  "settings": {
+    "skillsInterval": 7,
+    "testimonialsInterval": 20
+  },
   "skills": [
     {
       "id": "engineering",
