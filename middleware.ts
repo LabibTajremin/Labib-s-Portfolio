@@ -3,9 +3,19 @@ import { SESSION_COOKIE, verifySession } from "@/lib/admin/session";
 
 export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
-  if (pathname === "/admin/login" || pathname === "/api/admin/login") return NextResponse.next();
+  if (pathname === "/api/admin/login") return NextResponse.next();
 
   const ok = await verifySession(req.cookies.get(SESSION_COOKIE)?.value);
+
+  // The login page: already signed in goes straight to the admin, otherwise show the form.
+  if (pathname === "/admin/login") {
+    if (!ok) return NextResponse.next();
+    const url = req.nextUrl.clone();
+    url.pathname = "/admin";
+    url.search = "";
+    return NextResponse.redirect(url);
+  }
+
   if (ok) return NextResponse.next();
 
   if (pathname.startsWith("/api/")) {
