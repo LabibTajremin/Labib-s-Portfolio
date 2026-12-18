@@ -398,11 +398,12 @@
       {
         "quote": "Our website finally feels like our studio: the work comes first, and it looks great on a phone. With the admin panel we add new projects, photos and text ourselves, without calling a developer. Labib was clear about timelines and easy to work with from the first draft to launch.",
         "author": "",
-        "role": "",
+        "role": "Co-Founder",
         "company": "Maapkathi",
         "url": "https://maapkathi.com",
         "rating": 5,
-        "approved": true
+        "approved": true,
+        "logo": "/uploads/admin-ajax-mxtftnj9.webp"
       },
       {
         "quote": "We wanted a website that feels as considered as our interiors, and Studio Profile delivered it quickly. Our team manages every project page from the admin panel, and the site was set up on our own hosting. Communication was clear throughout.",
@@ -411,7 +412,8 @@
         "company": "Bhumimatra",
         "url": "https://bhumimatra.com",
         "rating": 4,
-        "approved": true
+        "approved": true,
+        "logo": "/uploads/picture1-mxtftw24.webp"
       }
     ]
   },
