@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Star } from "lucide-react";
 import { FadeUp } from "@/components/site/fade-up";
 import type { Testimonial } from "@/types";
@@ -11,6 +12,27 @@ export function Stars({ rating, className }: { rating: number; className?: strin
       {[1, 2, 3, 4, 5].map((i) => (
         <Star key={i} aria-hidden className={cn("h-4 w-4", i <= rating ? "fill-accent text-accent" : "text-line-strong")} />
       ))}
+    </span>
+  );
+}
+
+/**
+ * The client's mark beside their name: their uploaded logo on a light tile
+ * (light in both themes, so the logo keeps its real colours), or the first
+ * letter of the company when there is no logo.
+ */
+export function ClientMark({ t, size = "md" }: { t: Testimonial; size?: "sm" | "md" }) {
+  const box = size === "sm" ? "h-10 w-10" : "h-11 w-11";
+  if (t.logo) {
+    return (
+      <span aria-hidden className={cn("grid shrink-0 place-items-center overflow-hidden rounded-xl border border-line bg-white p-1.5 dark:border-transparent dark:bg-[#F6F4EF]", box)}>
+        <Image src={t.logo} alt="" width={88} height={88} sizes="44px" className="h-full w-full object-contain" />
+      </span>
+    );
+  }
+  return (
+    <span aria-hidden className={cn("grid shrink-0 place-items-center rounded-full bg-accent font-serif text-on-accent", box, size === "sm" ? "text-base" : "text-lg")}>
+      {(t.company || t.author).charAt(0)}
     </span>
   );
 }
@@ -40,9 +62,7 @@ export function Testimonials({ items }: { items?: Testimonial[] }) {
                 <p>&ldquo;{t.quote}&rdquo;</p>
               </blockquote>
               <figcaption className="mt-8 flex items-center gap-4 border-t border-line pt-5">
-                <span aria-hidden className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-accent font-serif text-lg text-on-accent">
-                  {(t.company || t.author).charAt(0)}
-                </span>
+                <ClientMark t={t} />
                 <span className="text-sm">
                   <span className="block font-medium">{[t.author, t.company].filter(Boolean).join(", ")}</span>
                   <span className="block text-muted">

@@ -66,6 +66,8 @@ export interface Testimonial {
   rating: number;
   /** Off = hidden on the site (e.g. until the client has OK'd the wording). */
   approved: boolean;
+  /** Client's logo, shown beside their name instead of the initial. */
+  logo?: string;
 }
 
 /** Who the work was for. Drives labels such as "Built at a company". */
@@ -139,7 +141,7 @@ export interface ExperienceItem {
   /** One line for the timeline. */
   summary: string;
   stack: string[];
-  /** Company logo, shown faintly behind the row on hover. */
+  /** Company logo, shown small beside the name on hover. */
   logo?: string;
 }
 

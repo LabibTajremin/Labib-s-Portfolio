@@ -107,7 +107,8 @@ function testimonial(t: NonNullable<Project["testimonials"]>[number] | undefined
     company: str(t.company, "Testimonial company", 120),
     url: url(t.url, `${label} testimonial link`),
     rating: Math.min(5, Math.max(1, Math.round(Number(t.rating) || 5))),
-    approved: Boolean(t.approved)
+    approved: Boolean(t.approved),
+    logo: opt(url(t.logo, "Testimonial logo"))
   };
 }
 

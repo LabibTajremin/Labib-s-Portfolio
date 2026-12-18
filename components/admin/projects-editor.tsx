@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ExternalLink, ImagePlus, Loader2, Plus, Star, Trash2 } from "lucide-react";
 import { AdminImg, Area, Card, Lines, Select, Tags, Text, Toggle, input, useAdmin } from "@/components/admin/fields";
+import { TestimonialFields, blankTestimonial } from "@/components/admin/testimonials-editor";
 import type { ArchitectureDiagram, Project, Screenshot } from "@/types";
 import { cn } from "@/lib/utils";
 
@@ -242,19 +243,14 @@ function ProjectForm({ project: p, update, onDelete }: { project: Project; updat
 
 function TestimonialsEditor({ project: p, update }: { project: Project; update: (patch: Patch) => void }) {
   const list = p.testimonials ?? [];
-  type T = NonNullable<Project["testimonials"]>[number];
-  const set = (i: number, patch: Partial<T>) =>
-    update((x) => ({ testimonials: (x.testimonials ?? []).map((t, j) => (j === i ? { ...t, ...patch } : t)) }));
   return (
     <Card
       title="Client testimonials"
-      description="Shown on this project’s page (and as a star line on Home if it’s featured). Only items switched on are shown."
+      description="Shown on this project’s page and in the Home page reviews. Only items switched on are shown. All reviews are also listed together on the Testimonials tab."
       actions={
         <button
           type="button"
-          onClick={() =>
-            update((x) => ({ testimonials: [...(x.testimonials ?? []), { quote: "", author: "", role: "", company: "", url: "", rating: 5, approved: false }] }))
-          }
+          onClick={() => update((x) => ({ testimonials: [...(x.testimonials ?? []), blankTestimonial()] }))}
           className="inline-flex shrink-0 items-center gap-1 rounded-full border border-line px-3 py-1.5 text-sm hover:border-fg"
         >
           <Plus className="h-4 w-4" /> Add
@@ -263,36 +259,12 @@ function TestimonialsEditor({ project: p, update }: { project: Project; update: 
     >
       {list.length === 0 && <p className="text-sm text-muted">No testimonials yet.</p>}
       {list.map((t, i) => (
-        <div key={i} className="space-y-3 rounded-xl border border-line p-4">
-          <Area label="Quote" value={t.quote} onChange={(v) => set(i, { quote: v })} rows={3} />
-          <div className="grid gap-3 md:grid-cols-2">
-            <Text label="Company" value={t.company} onChange={(v) => set(i, { company: v })} />
-            <Text label="Link (their website)" value={t.url} onChange={(v) => set(i, { url: v })} placeholder="https://" />
-            <Text label="Person’s name (optional)" value={t.author} onChange={(v) => set(i, { author: v })} />
-            <Text label="Person’s role (optional)" value={t.role} onChange={(v) => set(i, { role: v })} placeholder="Founder" />
-          </div>
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <label className="flex items-center gap-2 text-sm">
-              Rating
-              <select value={t.rating} onChange={(e) => set(i, { rating: Number(e.target.value) })} className="rounded-md border border-field bg-elevated px-2 py-1">
-                {[5, 4, 3, 2, 1].map((r) => (
-                  <option key={r} value={r}>
-                    {"\u2605".repeat(r)} ({r})
-                  </option>
-                ))}
-              </select>
-            </label>
-            <Toggle label="Show on the site" checked={t.approved} onChange={(v) => set(i, { approved: v })} />
-            <button
-              type="button"
-              aria-label="Remove testimonial"
-              onClick={() => update((x) => ({ testimonials: (x.testimonials ?? []).filter((_, j) => j !== i) }))}
-              className="grid h-8 w-8 place-items-center rounded text-danger hover:bg-surface"
-            >
-              <Trash2 className="h-4 w-4" />
-            </button>
-          </div>
-        </div>
+        <TestimonialFields
+          key={i}
+          t={t}
+          onChange={(patch) => update((x) => ({ testimonials: (x.testimonials ?? []).map((y, j) => (j === i ? { ...y, ...patch } : y)) }))}
+          onRemove={() => update((x) => ({ testimonials: (x.testimonials ?? []).filter((_, j) => j !== i) }))}
+        />
       ))}
     </Card>
   );

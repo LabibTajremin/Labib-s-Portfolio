@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { Stars } from "@/components/site/testimonials";
+import { ClientMark, Stars } from "@/components/site/testimonials";
 import type { Testimonial } from "@/types";
 import { cn } from "@/lib/utils";
 
@@ -133,9 +133,7 @@ export function ClientVoices({ items, interval = 30 }: { items: Voice[]; /** Sec
                 data-center={center}
               >
                 <figcaption className="flex items-center gap-3 border-b border-line pb-4">
-                  <span aria-hidden className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-accent font-serif text-base text-on-accent">
-                    {(t.company || t.author).charAt(0)}
-                  </span>
+                  <ClientMark t={t} size="sm" />
                   <span className="min-w-0 flex-1 text-sm">
                     <span className="block truncate font-medium">{[t.author, t.company].filter(Boolean).join(", ")}</span>
                     <span className="block truncate text-[13px] text-muted">
