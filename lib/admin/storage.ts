@@ -119,6 +119,8 @@ export async function commitChanges(changes: Change[], message: string): Promise
 }
 
 /** Every image path under /public that the content points at. */
+// Every image field the admin can upload to must be listed here: on save, an
+// upload that nothing here points at is dropped instead of committed.
 export function referencedImages(site: SiteContent, projects: Project[]): Set<string> {
   const out = new Set<string>();
   const add = (src?: string) => {
@@ -129,12 +131,13 @@ export function referencedImages(site: SiteContent, projects: Project[]): Set<st
   site.socials.forEach((s) => add(s.avatar));
   site.experience.forEach((e) => add(e.logo));
   site.education.forEach((e) => add(e.logo));
-  projects.forEach((p) =>
+  projects.forEach((p) => {
     p.screenshots?.forEach((s) => {
       add(s.src);
       add(s.poster);
-    })
-  );
+    });
+    p.testimonials?.forEach((t) => add(t.logo));
+  });
   return out;
 }
 
