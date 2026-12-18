@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { Check, ExternalLink, Loader2, LogOut, RotateCcw, Save } from "lucide-react";
 import { AdminContext, type AdminCtx, compressImage } from "@/components/admin/fields";
-import { readPdf, readVideo } from "@/components/admin/image-utils";
+import { prepareLogo, readPdf, readVideo } from "@/components/admin/image-utils";
 import { ProjectsEditor } from "@/components/admin/projects-editor";
 import { ExperienceEditor, ProfileEditor, ServicesEditor, SkillsEditor, SocialsEditor } from "@/components/admin/site-editors";
 import type { Project, SiteContent } from "@/types";
@@ -67,9 +67,15 @@ export function AdminApp() {
     () => ({
       repoRawBase: loaded ? `https://raw.githubusercontent.com/${loaded.repo}/${loaded.branch}` : "",
       imageSrc: (src) => previews.current.get(src) ?? src,
-      upload: async (file, folder, maxDim = 2000) => {
+      upload: async (file, folder, maxDim = 2000, opts) => {
         const c =
-          file.type === "application/pdf" ? await readPdf(file) : file.type.startsWith("video/") ? await readVideo(file) : await compressImage(file, maxDim);
+          file.type === "application/pdf"
+            ? await readPdf(file)
+            : file.type.startsWith("video/")
+              ? await readVideo(file)
+              : opts?.logo
+                ? await prepareLogo(file, maxDim)
+                : await compressImage(file, maxDim);
         const res = await fetch("/api/admin/upload", {
           method: "POST",
           headers: { "Content-Type": "application/json" },

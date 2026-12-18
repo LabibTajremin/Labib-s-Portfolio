@@ -61,3 +61,9 @@ fetches to prove this — it's a policy block, not a flaky failure.
   avatar-prompt.md, untracked) and uploads it as the profile photo. He did
   not want a hand-drawn SVG avatar — don't rebuild one.
 
+- Experience/education logos (Dec 2026): shown small, in colour, right after
+  the name's last word on row hover (always faint on touch; light tile in dark
+  mode) — `components/home/experience.tsx`. Admin logo uploads go through
+  `prepareLogo` (`lib/logo-cutout.ts`): edge-connected background removed,
+  cropped to the mark, saved as transparent WebP. Don't go back to the big
+  grayscale watermark behind the row.

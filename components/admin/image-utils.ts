@@ -1,5 +1,7 @@
 // Resize + compress in the browser before upload (keeps requests well under Vercel's 4.5 MB limit).
 
+import { removeBackground, visibleBounds } from "@/lib/logo-cutout";
+
 export type Compressed = { data: string; type: string; width: number; height: number; name: string; previewUrl: string };
 
 export async function compressImage(file: File, maxDim = 2000, quality = 0.85): Promise<Compressed> {
@@ -22,6 +24,39 @@ export async function compressImage(file: File, maxDim = 2000, quality = 0.85): 
   if (!blob || blob.type !== "image/webp") blob = await new Promise<Blob | null>((r) => canvas.toBlob(r, "image/jpeg", quality));
   if (!blob) throw new Error("Could not read this image");
   return { data: await toBase64(blob), type: blob.type, width, height, name: file.name, previewUrl: URL.createObjectURL(blob) };
+}
+
+/**
+ * Logos: make the solid background around the mark transparent and crop to
+ * the mark, so it can sit next to text in its real colours. Saved as WebP
+ * (keeps transparency), or PNG where the browser can't encode WebP.
+ */
+export async function prepareLogo(file: File, maxDim = 400): Promise<Compressed> {
+  if (file.type === "image/gif") return compressImage(file, maxDim);
+  const bmp = await createImageBitmap(file);
+  // Work at a bounded size: big enough for clean edges, small enough to be quick.
+  const work = Math.min(1, 1000 / Math.max(bmp.width, bmp.height));
+  const src = document.createElement("canvas");
+  src.width = Math.round(bmp.width * work);
+  src.height = Math.round(bmp.height * work);
+  const sctx = src.getContext("2d", { willReadFrequently: true })!;
+  sctx.drawImage(bmp, 0, 0, src.width, src.height);
+  const pixels = sctx.getImageData(0, 0, src.width, src.height);
+  removeBackground(pixels);
+  sctx.putImageData(pixels, 0, 0);
+  const box = visibleBounds(pixels);
+  const scale = Math.min(1, maxDim / Math.max(box.width, box.height));
+  const out = document.createElement("canvas");
+  out.width = Math.max(1, Math.round(box.width * scale));
+  out.height = Math.max(1, Math.round(box.height * scale));
+  const octx = out.getContext("2d")!;
+  octx.imageSmoothingQuality = "high";
+  octx.drawImage(src, box.x, box.y, box.width, box.height, 0, 0, out.width, out.height);
+  let blob = await new Promise<Blob | null>((r) => out.toBlob(r, "image/webp", 0.9));
+  if (!blob || blob.type !== "image/webp") blob = await new Promise<Blob | null>((r) => out.toBlob(r, "image/png"));
+  if (!blob) throw new Error("Could not read this image");
+  const name = file.name.replace(/\.[^.]+$/, "") + (blob.type === "image/png" ? ".png" : ".webp");
+  return { data: await toBase64(blob), type: blob.type, width: out.width, height: out.height, name, previewUrl: URL.createObjectURL(blob) };
 }
 
 function toBase64(blob: Blob): Promise<string> {
