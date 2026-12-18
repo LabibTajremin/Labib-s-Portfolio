@@ -219,7 +219,7 @@ export function AdminApp() {
             </Banner>
           )}
 
-          {tab === "projects" && <ProjectsEditor projects={projects} onChange={setProjects as React.Dispatch<React.SetStateAction<Project[]>>} />}
+          {tab === "projects" && <ProjectsEditor projects={projects} onChange={setProjects as React.Dispatch<React.SetStateAction<Project[]>>} onOpenTestimonials={() => setTab("testimonials")} />}
           <div className="mx-auto max-w-4xl">
             {tab === "testimonials" && <AllTestimonialsEditor projects={projects} onChange={setProjects as React.Dispatch<React.SetStateAction<Project[]>>} />}
             {tab === "profile" && <ProfileEditor site={site} publishedPhoto={loaded?.site.profile.photo ?? ""} publishedResume={loaded?.site.profile.resume ?? ""} onChange={setSite as React.Dispatch<React.SetStateAction<SiteContent>>} />}

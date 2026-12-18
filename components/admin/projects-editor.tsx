@@ -3,7 +3,6 @@
 import { useRef, useState } from "react";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ExternalLink, ImagePlus, Loader2, Plus, Star, Trash2 } from "lucide-react";
 import { AdminImg, Area, Card, Lines, Select, Tags, Text, Toggle, input, useAdmin } from "@/components/admin/fields";
-import { TestimonialFields, blankTestimonial } from "@/components/admin/testimonials-editor";
 import type { ArchitectureDiagram, Project, Screenshot } from "@/types";
 import { cn } from "@/lib/utils";
 
@@ -24,7 +23,15 @@ function move<T>(arr: T[], from: number, to: number) {
 
 type Patch = Partial<Project> | ((p: Project) => Partial<Project>);
 
-export function ProjectsEditor({ projects, onChange }: { projects: Project[]; onChange: React.Dispatch<React.SetStateAction<Project[]>> }) {
+export function ProjectsEditor({
+  projects,
+  onChange,
+  onOpenTestimonials
+}: {
+  projects: Project[];
+  onChange: React.Dispatch<React.SetStateAction<Project[]>>;
+  onOpenTestimonials?: () => void;
+}) {
   const [selected, setSelected] = useState(projects[0]?.id ?? "");
   const idx = projects.findIndex((p) => p.id === selected);
   const current = projects[idx];
@@ -101,6 +108,7 @@ export function ProjectsEditor({ projects, onChange }: { projects: Project[]; on
           key={current.id + idx}
           project={current}
           update={update}
+          onOpenTestimonials={onOpenTestimonials}
           onDelete={() => {
             if (!confirm(`Delete “${current.title}”? Its uploaded images are removed when you save.`)) return;
             const next = projects.filter((_, i) => i !== idx);
@@ -115,7 +123,17 @@ export function ProjectsEditor({ projects, onChange }: { projects: Project[]; on
   );
 }
 
-function ProjectForm({ project: p, update, onDelete }: { project: Project; update: (patch: Patch) => void; onDelete: () => void }) {
+function ProjectForm({
+  project: p,
+  update,
+  onDelete,
+  onOpenTestimonials
+}: {
+  project: Project;
+  update: (patch: Patch) => void;
+  onDelete: () => void;
+  onOpenTestimonials?: () => void;
+}) {
   const cs = p.caseStudy ?? {};
   const setCs = (patch: Partial<NonNullable<Project["caseStudy"]>>) => update({ caseStudy: { ...cs, ...patch } });
   const [slug, setSlug] = useState(p.id);
@@ -199,7 +217,7 @@ function ProjectForm({ project: p, update, onDelete }: { project: Project; updat
 
       <GalleryEditor project={p} update={update} />
 
-      <TestimonialsEditor project={p} update={update} />
+      <TestimonialsNote project={p} onOpen={onOpenTestimonials} />
 
       <Card title="Case study" description="Everything here is optional. Empty sections are hidden on the page.">
         <Area label="The problem" value={cs.problem} onChange={(v) => setCs({ problem: v })} rows={3} />
@@ -241,31 +259,19 @@ function ProjectForm({ project: p, update, onDelete }: { project: Project; updat
   );
 }
 
-function TestimonialsEditor({ project: p, update }: { project: Project; update: (patch: Patch) => void }) {
-  const list = p.testimonials ?? [];
+/** Reviews are edited on the Testimonials tab; this just says how many this project has. */
+function TestimonialsNote({ project: p, onOpen }: { project: Project; onOpen?: () => void }) {
+  const n = p.testimonials?.length ?? 0;
   return (
-    <Card
-      title="Client testimonials"
-      description="Shown on this project’s page and in the Home page reviews. Only items switched on are shown. All reviews are also listed together on the Testimonials tab."
-      actions={
-        <button
-          type="button"
-          onClick={() => update((x) => ({ testimonials: [...(x.testimonials ?? []), blankTestimonial()] }))}
-          className="inline-flex shrink-0 items-center gap-1 rounded-full border border-line px-3 py-1.5 text-sm hover:border-fg"
-        >
-          <Plus className="h-4 w-4" /> Add
-        </button>
-      }
-    >
-      {list.length === 0 && <p className="text-sm text-muted">No testimonials yet.</p>}
-      {list.map((t, i) => (
-        <TestimonialFields
-          key={i}
-          t={t}
-          onChange={(patch) => update((x) => ({ testimonials: (x.testimonials ?? []).map((y, j) => (j === i ? { ...y, ...patch } : y)) }))}
-          onRemove={() => update((x) => ({ testimonials: (x.testimonials ?? []).filter((_, j) => j !== i) }))}
-        />
-      ))}
+    <Card title="Client testimonials" description="Reviews are added and edited on the Testimonials tab, where you pick the project each one belongs to.">
+      <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
+        <span className="text-muted">{n ? `${n} ${n > 1 ? "reviews" : "review"} for this project.` : "No reviews for this project yet."}</span>
+        {onOpen && (
+          <button type="button" onClick={onOpen} className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 hover:border-fg">
+            Open Testimonials <ArrowRight className="h-4 w-4" />
+          </button>
+        )}
+      </div>
     </Card>
   );
 }

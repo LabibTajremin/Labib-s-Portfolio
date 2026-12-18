@@ -1,25 +1,28 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { Plus, Trash2 } from "lucide-react";
 import { Area, Card, ImageField, Select, Text, Toggle } from "@/components/admin/fields";
 import type { Project, Testimonial } from "@/types";
 
 export const blankTestimonial = (): Testimonial => ({ quote: "", author: "", role: "", company: "", url: "", rating: 5, approved: false });
 
-/** The form for one testimonial. `header` goes above the fields (the project picker on the All testimonials tab). */
+/** The form for one testimonial; `header` (the project picker) goes above the fields. */
 export function TestimonialFields({
   t,
   onChange,
   onRemove,
-  header
+  header,
+  id
 }: {
+  id?: string;
   t: Testimonial;
   onChange: (patch: Partial<Testimonial>) => void;
   onRemove: () => void;
   header?: React.ReactNode;
 }) {
   return (
-    <div className="space-y-3 rounded-xl border border-line p-4">
+    <div data-review={id} className="space-y-3 rounded-xl border border-line p-4">
       {header}
       <Area label="Quote" value={t.quote} onChange={(v) => onChange({ quote: v })} rows={3} />
       <div className="grid gap-3 md:grid-cols-2">
@@ -82,26 +85,51 @@ export function AllTestimonialsEditor({ projects, onChange }: { projects: Projec
       });
     });
 
+  // New reviews go to the project picked next to the Add button.
+  const [addTo, setAddTo] = useState(projects[0]?.id ?? "");
+  const target = projects.some((p) => p.id === addTo) ? addTo : projects[0]?.id ?? "";
+  const [focus, setFocus] = useState("");
   const add = () => {
-    const first = projects[0]?.id;
-    if (!first) return;
-    onChange((prev) => prev.map((p) => (p.id === first ? { ...p, testimonials: [...(p.testimonials ?? []), blankTestimonial()] } : p)));
+    if (!target) return;
+    const index = projects.find((p) => p.id === target)?.testimonials?.length ?? 0;
+    onChange((prev) => prev.map((p) => (p.id === target ? { ...p, testimonials: [...(p.testimonials ?? []), blankTestimonial()] } : p)));
+    setFocus(`${target}-${index}`);
   };
+  useEffect(() => {
+    if (!focus) return;
+    document.querySelector(`[data-review="${CSS.escape(focus)}"]`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+    setFocus("");
+  }, [focus]);
 
   return (
     <Card
       title="All testimonials"
-      description="Every client review in one place. Pick the project each one belongs to: it shows on that project’s page and in the Home page reviews. Only reviews switched on are shown."
+      description="All client reviews are added and edited here. Pick the project a review belongs to: it shows on that project’s page and in the Home page reviews. Only reviews switched on are shown."
       actions={
-        <button type="button" onClick={add} disabled={!projects.length} className="inline-flex shrink-0 items-center gap-1 rounded-full border border-line px-3 py-1.5 text-sm hover:border-fg">
-          <Plus className="h-4 w-4" /> Add
-        </button>
+        <div className="flex shrink-0 items-center gap-2">
+          <select
+            aria-label="Project for the new review"
+            value={target}
+            onChange={(e) => setAddTo(e.target.value)}
+            className="max-w-[12rem] rounded-full border border-field bg-elevated px-3 py-1.5 text-sm"
+          >
+            {options.map((o) => (
+              <option key={o.value} value={o.value}>
+                {o.label}
+              </option>
+            ))}
+          </select>
+          <button type="button" onClick={add} disabled={!projects.length} className="inline-flex items-center gap-1 rounded-full border border-line px-3 py-1.5 text-sm hover:border-fg">
+            <Plus className="h-4 w-4" /> Add
+          </button>
+        </div>
       }
     >
       {rows.length === 0 && <p className="text-sm text-muted">No testimonials yet.</p>}
       {rows.map(({ t, projectId, index }) => (
         <TestimonialFields
           key={`${projectId}-${index}`}
+          id={`${projectId}-${index}`}
           t={t}
           onChange={(patch) => edit(projectId, index, patch)}
           onRemove={() => remove(projectId, index)}
