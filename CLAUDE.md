@@ -67,3 +67,8 @@ fetches to prove this — it's a policy block, not a flaky failure.
   `prepareLogo` (`lib/logo-cutout.ts`): edge-connected background removed,
   cropped to the mark, saved as transparent WebP. Don't go back to the big
   grayscale watermark behind the row.
+- Testimonials can have a `logo` (same `prepareLogo` cut-out), shown via
+  `ClientMark` (`components/site/testimonials.tsx`) on the project page, the
+  Home carousel and the project details panel; letter circle is the fallback.
+  Admin has a "Testimonials" tab listing all reviews with a Project picker
+  (data still lives in each project's `testimonials`).

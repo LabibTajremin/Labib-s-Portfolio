@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Plus, Star, X } from "lucide-react";
 import type { Project } from "@/types";
 import { liveLinksOf } from "@/lib/project-links";
+import { ClientMark } from "@/components/site/testimonials";
 import { cn } from "@/lib/utils";
 
 const contextLabel: Record<Project["context"], string> = { client: "Client work", own: "Personal", company: "Company work" };
@@ -155,7 +156,10 @@ export function ProjectDetails({ project: p, className }: { project: Project; cl
                             ))}
                           </span>
                           <blockquote className="mt-3 font-serif text-lg leading-snug">&ldquo;{t.quote}&rdquo;</blockquote>
-                          <figcaption className="mt-3 text-sm text-muted">{[t.author, t.company].filter(Boolean).join(", ")}</figcaption>
+                          <figcaption className="mt-4 flex items-center gap-3 text-sm text-muted">
+                            <ClientMark t={t} size="sm" />
+                            {[t.author, t.company].filter(Boolean).join(", ")}
+                          </figcaption>
                         </figure>
                       ))}
                     </section>
