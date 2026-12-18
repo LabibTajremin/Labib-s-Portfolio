@@ -70,5 +70,7 @@ fetches to prove this — it's a policy block, not a flaky failure.
 - Testimonials can have a `logo` (same `prepareLogo` cut-out), shown via
   `ClientMark` (`components/site/testimonials.tsx`) on the project page, the
   Home carousel and the project details panel; letter circle is the fallback.
-  Admin has a "Testimonials" tab listing all reviews with a Project picker
-  (data still lives in each project's `testimonials`).
+  Reviews are added/edited ONLY on admin's "Testimonials" tab (Project
+  picker per review, project chosen next to Add); the Projects tab just shows
+  a count + link. Data still lives in each project's `testimonials`, so a
+  review shows on the details of the project it's assigned to.
