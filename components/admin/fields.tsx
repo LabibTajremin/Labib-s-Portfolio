@@ -11,7 +11,7 @@ export const input =
 
 /** Shared admin context: uploads + where to load not-yet-deployed images from. */
 export type AdminCtx = {
-  upload: (file: File, folder: string, maxDim?: number) => Promise<{ src: string; width: number; height: number }>;
+  upload: (file: File, folder: string, maxDim?: number, opts?: { logo?: boolean }) => Promise<{ src: string; width: number; height: number }>;
   imageSrc: (src: string) => string;
   repoRawBase: string;
 };
@@ -170,6 +170,7 @@ export function ImageField({
   maxDim = 600,
   round,
   contain,
+  logo,
   hint
 }: {
   label: string;
@@ -180,6 +181,8 @@ export function ImageField({
   round?: boolean;
   /** Show the whole image (logos) instead of cropping it. */
   contain?: boolean;
+  /** Cut the background out of the uploaded image and crop to the mark. */
+  logo?: boolean;
   hint?: string;
 }) {
   const { upload } = useAdmin();
@@ -216,7 +219,7 @@ export function ImageField({
             setBusy(true);
             setErr("");
             try {
-              const r = await upload(f, folder, maxDim);
+              const r = await upload(f, folder, maxDim, { logo });
               onChange(r.src);
             } catch (x) {
               setErr((x as Error).message);
